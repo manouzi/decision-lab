@@ -1,0 +1,30 @@
+{
+  "question": "Comment Théo Brun peut-il stabiliser son activité d'indépendant sans s'épuiser ?",
+  "objectif": "Revenu plus régulier, charge de travail soutenable",
+  "horizon": "2 ans",
+  "contexte": "Théo Brun est un personnage fictif : graphiste indépendant, utilisé pour illustrer le journal des décisions. Toutes ses décisions, prévisions et résultats sont inventés.",
+  "fictif": true,
+  "etiquettes": [
+    "journal",
+    "indépendant"
+  ],
+  "liens": {
+    "carte": null,
+    "decision": null,
+    "futurs": null,
+    "strategie": null,
+    "critique": [],
+    "journal": [
+      "ex-theo-brun-journal-mission-longue",
+      "ex-theo-brun-journal-velo",
+      "ex-theo-brun-journal-tarif",
+      "ex-theo-brun-journal-formation",
+      "ex-theo-brun-journal-bureau",
+      "ex-theo-brun-journal-client-delai",
+      "ex-theo-brun-journal-newsletter",
+      "ex-theo-brun-journal-ordinateur",
+      "ex-theo-brun-journal-abonnement",
+      "ex-theo-brun-journal-demenagement"
+    ]
+  }
+}

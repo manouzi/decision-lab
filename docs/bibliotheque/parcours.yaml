@@ -1,0 +1,23 @@
+# Parcours de lecture de la page d'accueil (propriété : pédagogie).
+# Chaque page est désignée par « NN-dossier/nom » ; une page inconnue fait échouer --verifier.
+- id: cinq-minutes
+  titre: "Cinq minutes"
+  duree: 5
+  description: "L'essentiel : cinq idées qui traversent le laboratoire, et où les éprouver."
+  pages: [01-mieux-reflechir/l-essentiel]
+- id: quinze-minutes
+  titre: "Quinze minutes"
+  duree: 15
+  description: "Juger une décision sur son processus, puis voir un modèle mental en action."
+  pages: [01-mieux-reflechir/bonne-decision, 06-modeles-mentaux/raisonnement-bayesien]
+- id: une-heure
+  titre: "Une heure"
+  duree: 60
+  description: "Décider, modéliser, douter : un parcours complet, avec les expériences à la main."
+  pages:
+    - 01-mieux-reflechir/bonne-decision
+    - 06-modeles-mentaux/regression-moyenne
+    - 06-modeles-mentaux/goodhart
+    - 07-biais-cognitifs/ce-qui-tient
+    - 11-interactions-humaines/decider-a-plusieurs
+    - 12-limites-des-modeles/tous-les-modeles-sont-faux

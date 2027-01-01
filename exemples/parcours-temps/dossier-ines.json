@@ -1,0 +1,10 @@
+{
+  "question": "Comment Inès Marchal peut-elle répartir dix heures par semaine entre apprendre et réaliser ses projets ?",
+  "objectif": "Livrer ses projets sans renoncer à apprendre ni s'épuiser",
+  "horizon": "12 mois",
+  "contexte": "Inès Marchal est un personnage fictif : parcours de référence de Decision Lab. Cinq façons de s'organiser sont simulées sur des milliers de futurs ; le classement dépend des hypothèses, que le parcours fait varier.",
+  "fictif": true,
+  "etiquettes": ["temps", "parcours", "simulation"],
+  "parcours": "temps",
+  "liens": {"carte": "ex-parcours-temps-carte", "decision": "ex-parcours-temps-decision", "futurs": null, "strategie": null, "critique": [], "journal": []}
+}

@@ -1,0 +1,99 @@
+{
+  "dossier": "ex-theo-brun-dossier-theo",
+  "informations": [
+    "Liste d'environ 120 contacts ayant donné leur accord"
+  ],
+  "hypotheses": [
+    {
+      "texte": "Théo tiendra un rythme mensuel",
+      "statut": "hypothese"
+    },
+    {
+      "texte": "Au moins 40 % des destinataires ouvriront la lettre",
+      "statut": "hypothese"
+    }
+  ],
+  "options": [
+    {
+      "id": "o1",
+      "libelle": "Mensuelle"
+    },
+    {
+      "id": "o2",
+      "libelle": "Trimestrielle"
+    },
+    {
+      "id": "o3",
+      "libelle": "Ne pas lancer"
+    }
+  ],
+  "raisons": [
+    "Faible coût",
+    "Test limité dans le temps"
+  ],
+  "risques": [
+    "Temps pris sur la production"
+  ],
+  "resultat": {
+    "date": "2026-12-01",
+    "description": "Quatre numéros envoyés. Taux d'ouverture moyen de 52 %. Aucune demande de devis identifiée.",
+    "ecart": "Rythme non tenu pendant la fin de la mission."
+  },
+  "diagnostic": {
+    "reponses": {
+      "resultat": "contraire",
+      "meme_decision": "non",
+      "hypothese_fausse": "oui",
+      "element_connaissable": "oui",
+      "element_ignore": "oui",
+      "erreur_raisonnement": "oui",
+      "contexte_change": "non",
+      "hasard": "non"
+    },
+    "hypotheses_fausses": [
+      0
+    ],
+    "categories_retenues": [
+      "erreur_raisonnement",
+      "hypothese_incorrecte"
+    ],
+    "lecon": "La charge de la fin de mission était connue : le rythme mensuel était optimiste.",
+    "date": "2026-12-01"
+  },
+  "etiquettes": [],
+  "titre": "Lancer une lettre d'information mensuelle",
+  "date": "2026-05-04",
+  "situation": "Envie de rester visible auprès d'anciens clients sans prospection directe.",
+  "option_choisie": "o1",
+  "decision": "Lettre mensuelle pendant 6 mois, puis bilan.",
+  "confiance": "faible",
+  "resultats_anticipes": "Quelques demandes de devis entrantes.",
+  "previsions": [
+    {
+      "id": "p1",
+      "evenement": "Six numéros envoyés d'ici novembre",
+      "probabilite": 0.7,
+      "echeance": "2026-11-30",
+      "issue": false,
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "evenement": "Taux d'ouverture moyen d'au moins 40 %",
+      "probabilite": 0.5,
+      "echeance": "2026-11-30",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p3",
+      "evenement": "Au moins une demande de devis attribuée à la lettre",
+      "probabilite": 0.4,
+      "echeance": "2026-11-30",
+      "issue": false,
+      "note": ""
+    }
+  ],
+  "date_reevaluation": "2026-11-30",
+  "fictif": true
+}

@@ -1,0 +1,118 @@
+id: marge-securite
+titre: Marge de sécurité
+famille: decision
+fictif: true
+accroche: "Prévoir plus que le nécessaire, parce que l'estimation du nécessaire est elle-même incertaine."
+
+introduction: |
+  Un pont est conçu pour supporter bien plus que la charge prévue ; on part à la gare en
+  avance ; on garde quelques mois de dépenses de côté. Dans chaque cas, on paie un peu
+  d'efficacité pour se protéger contre l'erreur. Cet écart volontaire entre ce que l'on
+  prévoit et ce que l'on juge nécessaire s'appelle la **marge de sécurité**.
+
+explication: |
+  En investissement, Benjamin Graham a fait de la [[marge-securite]] le principe central de
+  la prudence : n'acheter qu'avec un écart confortable entre le prix payé et la valeur
+  estimée, pour que les erreurs d'estimation et la malchance ne suffisent pas à provoquer
+  une perte sérieuse [@graham-1949]. En ingénierie, l'idée équivalente est le coefficient
+  de sécurité : dimensionner au-delà de la charge attendue.
+
+  La logique est la même dans les deux cas. **On ne se protège pas contre la situation
+  prévue, mais contre l'erreur de prévision.** Trois éléments déterminent la marge utile :
+
+  1. **L'incertitude** : plus l'estimation est fragile, plus la marge doit être grande.
+     Une marge fixe (« toujours 10 % ») ignore ce point.
+  2. **Le coût de la défaillance** : un retard de train ne se traite pas comme
+     l'effondrement d'un pont. Quand l'échec est grave ou [[reversibilite|irréversible]],
+     une marge large se justifie même si elle semble coûteuse.
+  3. **Le coût de la marge** : capacité inutilisée, argent immobilisé, temps d'attente.
+     La marge n'est jamais gratuite ; elle se choisit en comparant ces coûts.
+
+  Un point contre-intuitif : la probabilité de défaillance ne diminue pas linéairement avec
+  la marge. Avec une incertitude de forme « normale », les premières unités de marge
+  réduisent fortement le risque, les suivantes de moins en moins : on retrouve des
+  [[rendements-decroissants]]. À l'inverse, si les écarts extrêmes sont plus fréquents que
+  ne le suppose la courbe normale, une marge calculée sur cette courbe peut donner une
+  confiance excessive [@taleb-2007].
+
+  La marge de sécurité s'érode aussi avec le temps : dans une organisation qui cherche
+  l'efficacité, toute réserve inutilisée ressemble à un gaspillage, et on la réduit par
+  petites touches, jusqu'au jour où elle manque. On peut interpréter cette érosion comme
+  une forme d'[[optimisation-locale]] : chaque réduction est rationnelle isolément, la
+  somme fragilise le système.
+
+illustration:
+  type: courbes
+  legende: "Forme fictive : probabilité qu'une demande incertaine dépasse la capacité, selon la marge prévue. Autour de zéro, chaque unité de marge réduit beaucoup le risque ; au-delà, de moins en moins."
+  series:
+    - {libelle: "Probabilité de défaillance (%)", formule: marge-echec}
+  axe_x: "marge prévue (unités fictives)"
+  axe_y: "probabilité (%)"
+  y_min: 0
+
+exemple_professionnel: |
+  L'Atelier Ferrand (fictif) promet des délais de livraison calculés sur la durée **médiane**
+  des commandes précédentes. Une commande sur deux arrive donc en retard, par construction.
+  (Promettre la durée *moyenne* ne change pas grand-chose : les délais sont asymétriques, quelques
+  commandes très longues tirent la moyenne vers le haut, et une bonne part des commandes, un peu
+  moins de la moitié, dépasse encore le délai promis.)
+  Inès Marchal propose d'annoncer le délai médian plus une marge proportionnelle à la
+  variabilité observée : les délais annoncés sont un peu plus longs, mais presque tous
+  tenus, et les clients sont plus satisfaits qu'avec des promesses plus courtes mais
+  souvent manquées.
+
+exemple_quotidien: |
+  Théo Brun (fictif) met vingt-cinq minutes pour aller à la gare, parfois quarante. Partir
+  vingt-cinq minutes avant le train revient à accepter de le manquer régulièrement. Pour un
+  train ordinaire, il prend dix minutes de marge ; pour un vol international, il en prend
+  bien plus : le coût de l'échec n'est pas le même.
+
+experience:
+  composant: marge-securite
+  niveau: simple
+  titre: "Combien de marge ?"
+  consigne: |
+    Une demande fictive est incertaine autour d'une valeur attendue de 100. Choisissez la
+    capacité prévue (donc la marge), l'incertitude de la demande, et le coût d'une
+    défaillance comparé au coût d'une unité de capacité. Observez la probabilité de
+    défaillance et le coût total attendu.
+  prediction: "Si l'incertitude double, faut-il doubler la marge pour garder le même risque ?"
+
+exercice: |
+  Un traiteur fictif doit préparer des repas pour une réception. Le client annonce
+  « environ 80 invités, peut-être jusqu'à 100 ». Un repas préparé en trop coûte 15 € ;
+  un invité sans repas coûte très cher à la réputation du traiteur.
+
+  1. Faut-il préparer 80 repas ? Pourquoi ?
+  2. Quels éléments feraient préparer une marge plus large ou plus étroite ?
+
+correction: |
+  1. Non : préparer exactement la valeur annoncée revient à manquer de repas dès que le
+     nombre réel dépasse 80, ce qui arrive souvent avec une estimation incertaine. Le coût
+     d'un manque étant bien supérieur à 15 €, une marge se justifie.
+  2. *Marge plus large* : incertitude plus grande (client peu fiable), coût de la
+     défaillance plus élevé (client important), impossibilité de compléter sur place.
+     *Marge plus étroite* : repas en trop réutilisables, possibilité d'un plan de secours
+     (plats simples préparés au dernier moment), estimation confirmée par des inscriptions.
+  3. *Pour aller plus loin* : il existe une règle exacte (problème dit « du vendeur de
+     journaux »). Notez $c_m$ le coût d'un invité sans repas et $c_s = 15$ € le coût d'un repas
+     en trop. Le nombre de repas qui minimise le coût attendu est le quantile de la demande de
+     rang $c_m / (c_m + c_s)$. Si un manque coûte 135 €, ce rang vaut 0,9 : préparer de quoi
+     couvrir 90 % des cas. Et si la demande suit à peu près une loi normale, la marge est
+     proportionnelle à l'écart-type : **doubler l'incertitude double la marge** pour garder
+     le même risque, contrairement à l'intuition des rendements décroissants.
+
+limites:
+  - "**Elle suppose de connaître l'incertitude.** Une marge calculée sur une variabilité sous-estimée donne une fausse impression de sécurité."
+  - "**Elle a un coût réel.** Capacité inutilisée, argent immobilisé ou délais allongés pèsent en permanence ; une marge excessive peut être un mauvais choix."
+  - "**Elle incite à prendre plus de risques.** Se savoir protégé pousse parfois à consommer la marge (rouler plus vite avec de meilleurs freins), ce qui réduit la protection effective."
+  - "**Elle ne protège pas contre l'imprévu total.** Une marge couvre les écarts sur une variable connue, pas les événements qui changent la nature du problème."
+
+associes:
+  - {id: resilience, relation: "absorber les chocs"}
+  - {id: reversibilite, relation: "quand l'échec est irréversible"}
+  - {id: pensee-probabiliste, relation: "raisonner sur une distribution"}
+  - {id: erreur-planification, relation: "estimations trop optimistes"}
+  - {id: rendements-decroissants, relation: "chaque unité de marge protège moins"}
+
+sources: [graham-1949, taleb-2007]

@@ -1,0 +1,32 @@
+{
+  "titre": "Atelier Ferrand : acheter une seconde machine de découpe ?",
+  "question": "L'achat d'une seconde machine sera-t-il rentabilisé en trois ans ?",
+  "fictif": true,
+  "description": "Atelier Ferrand est une petite menuiserie fictive. Tous les chiffres sont inventés pour l'exemple.",
+  "variables": [
+    {"id": "commandes", "libelle": "Commandes supplémentaires par an", "unite": "commandes",
+     "distribution": {"type": "pert", "min": 20, "mode": 60, "max": 110}, "statut": "hypothese",
+     "justification": "Estimation du gérant à partir des devis refusés faute de capacité l'an dernier.",
+     "alternative": {"type": "pert", "min": 5, "mode": 35, "max": 80}},
+    {"id": "marge", "libelle": "Marge par commande", "unite": "€",
+     "distribution": {"type": "normale", "moyenne": 900, "ecart_type": 150}, "statut": "observation",
+     "justification": "Moyenne observée sur les commandes de l'an dernier."},
+    {"id": "prix_machine", "libelle": "Prix de la machine installée", "unite": "€",
+     "distribution": {"type": "triangulaire", "min": 95000, "mode": 105000, "max": 130000}, "statut": "observation"},
+    {"id": "entretien", "libelle": "Entretien annuel", "unite": "€",
+     "distribution": {"type": "lognormale", "mediane": 4000, "sigma": 0.4}, "statut": "intuition"}
+  ],
+  "evenements": [
+    {"id": "panne", "libelle": "Panne majeure dans les trois ans", "probabilite": 0.15, "statut": "intuition"},
+    {"id": "gros_client", "libelle": "Perte du principal client", "probabilite": 0.1, "statut": "hypothese"}
+  ],
+  "correlations": [{"a": "commandes", "b": "marge", "rho": -0.3}],
+  "calculs": [
+    {"id": "gain_annuel", "libelle": "Gain annuel", "expression": "commandes * marge * (0.6 if gros_client else 1) - entretien", "unite": "€"},
+    {"id": "bilan", "libelle": "Bilan sur trois ans", "expression": "3 * gain_annuel - prix_machine - 25000 * panne", "unite": "€"}
+  ],
+  "sortie": "bilan",
+  "reussite": {"expression": "bilan > 0", "libelle": "Machine rentabilisée en trois ans"},
+  "evenement_rare": {"expression": "bilan < -80000", "libelle": "Perte de plus de 80 000 € sur trois ans"},
+  "scenarios": [{"id": "prudent", "libelle": "Scénario du banquier : 40 commandes, marge 800 €", "valeurs": {"commandes": 40, "marge": 800}}]
+}

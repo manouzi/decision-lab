@@ -1,0 +1,95 @@
+{
+  "dossier": "ex-theo-brun-dossier-theo",
+  "informations": [
+    "Budget confortable",
+    "Aucun délai négociable selon le client"
+  ],
+  "hypotheses": [
+    {
+      "texte": "Accepter dégraderait la qualité pour les clients existants",
+      "statut": "hypothese"
+    },
+    {
+      "texte": "Le client reviendra plus tard avec un délai normal",
+      "statut": "intuition"
+    }
+  ],
+  "options": [
+    {
+      "id": "o1",
+      "libelle": "Accepter"
+    },
+    {
+      "id": "o2",
+      "libelle": "Refuser en proposant une date"
+    },
+    {
+      "id": "o3",
+      "libelle": "Sous-traiter une partie"
+    }
+  ],
+  "raisons": [
+    "Qualité",
+    "Fatigue déjà élevée"
+  ],
+  "risques": [
+    "Manque à gagner"
+  ],
+  "resultat": {
+    "date": "2026-12-20",
+    "description": "Le client a refusé la date, puis est revenu en octobre pour une brochure, avec un délai de 4 semaines.",
+    "ecart": "Retour du client plus rapide que prévu."
+  },
+  "diagnostic": {
+    "reponses": {
+      "resultat": "conforme",
+      "meme_decision": "oui",
+      "hypothese_fausse": "non",
+      "element_connaissable": "aucun",
+      "element_ignore": "non",
+      "erreur_raisonnement": "non",
+      "contexte_change": "non",
+      "hasard": "incertain"
+    },
+    "hypotheses_fausses": [],
+    "categories_retenues": [],
+    "lecon": "Refuser avec une contre-proposition n'a pas fermé la porte.",
+    "date": "2026-12-20"
+  },
+  "etiquettes": [],
+  "titre": "Refuser une commande au délai irréaliste",
+  "date": "2026-03-03",
+  "situation": "Nouveau client : identité visuelle complète en 10 jours, pendant la mission longue.",
+  "option_choisie": "o2",
+  "decision": "Refuser en proposant une date à 5 semaines.",
+  "confiance": "forte",
+  "resultats_anticipes": "Commande perdue, réputation préservée.",
+  "previsions": [
+    {
+      "id": "p1",
+      "evenement": "Le client accepte la date proposée",
+      "probabilite": 0.2,
+      "echeance": "2026-03-10",
+      "issue": false,
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "evenement": "Le client revient avec une autre commande dans l'année",
+      "probabilite": 0.3,
+      "echeance": "2026-12-31",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p3",
+      "evenement": "Aucun retard sur les clients existants en mars",
+      "probabilite": 0.9,
+      "echeance": "2026-03-31",
+      "issue": true,
+      "note": ""
+    }
+  ],
+  "date_reevaluation": "2026-12-31",
+  "fictif": true
+}

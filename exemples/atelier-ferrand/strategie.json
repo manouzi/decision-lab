@@ -1,0 +1,379 @@
+{
+  "fictif": true,
+  "titre": "Atelier Ferrand : cinq ans pour se spécialiser",
+  "personnage": "Atelier Ferrand (organisation fictive : menuiserie de 4 personnes)",
+  "objectif_lointain": "Dans 5 ans, tirer au moins 40 % du chiffre d'affaires de la rénovation de menuiseries anciennes, sans fragiliser l'équipe.",
+  "horizon_mois": 60,
+  "objectifs": [
+    {
+      "id": "o0",
+      "libelle": "40 % du chiffre d'affaires en rénovation de menuiseries anciennes",
+      "parent": null,
+      "echeance_mois": 60,
+      "critere_reussite": "Part du chiffre d'affaires mesurée sur l'année 5"
+    },
+    {
+      "id": "o1",
+      "libelle": "Maîtriser les techniques de restauration",
+      "parent": "o0",
+      "echeance_mois": 24
+    },
+    {
+      "id": "o2",
+      "libelle": "Être connu des architectes et des propriétaires de bâtiments anciens",
+      "parent": "o0",
+      "echeance_mois": 36
+    },
+    {
+      "id": "o3",
+      "libelle": "Chiffrer juste les chantiers de rénovation",
+      "parent": "o0",
+      "echeance_mois": 24
+    },
+    {
+      "id": "o4",
+      "libelle": "Garder une équipe stable et transmettre le savoir-faire",
+      "parent": "o0",
+      "echeance_mois": 60
+    }
+  ],
+  "capacites": [
+    {
+      "id": "restauration",
+      "libelle": "Techniques de restauration",
+      "niveau_actuel": 2,
+      "niveau_requis": 4,
+      "prerequis": []
+    },
+    {
+      "id": "materiaux",
+      "libelle": "Matériaux biosourcés",
+      "niveau_actuel": 1,
+      "niveau_requis": 3,
+      "prerequis": []
+    },
+    {
+      "id": "chiffrage",
+      "libelle": "Chiffrage de chantiers de rénovation",
+      "niveau_actuel": 2,
+      "niveau_requis": 4,
+      "prerequis": [
+        "restauration"
+      ]
+    },
+    {
+      "id": "reseau",
+      "libelle": "Relations avec les architectes",
+      "niveau_actuel": 1,
+      "niveau_requis": 3,
+      "prerequis": [
+        "restauration"
+      ]
+    },
+    {
+      "id": "en_ligne",
+      "libelle": "Présence en ligne",
+      "niveau_actuel": 1,
+      "niveau_requis": 2,
+      "prerequis": []
+    },
+    {
+      "id": "encadrement",
+      "libelle": "Encadrement d'une équipe de 6",
+      "niveau_actuel": 2,
+      "niveau_requis": 3,
+      "prerequis": []
+    }
+  ],
+  "etapes": [
+    {
+      "id": "e1",
+      "libelle": "Formation restauration (2 personnes)",
+      "type": "action",
+      "duree_mois": 6,
+      "heures": 240,
+      "euros": 4000,
+      "requiert": [],
+      "apporte": {
+        "restauration": 1
+      },
+      "reversible": true,
+      "objectif": "o1"
+    },
+    {
+      "id": "e2",
+      "libelle": "Site vitrine et portfolio",
+      "type": "action",
+      "duree_mois": 3,
+      "pas_avant_mois": 2,
+      "heures": 80,
+      "euros": 1500,
+      "requiert": [],
+      "apporte": {
+        "en_ligne": 1
+      },
+      "reversible": true,
+      "objectif": "o2"
+    },
+    {
+      "id": "e3",
+      "libelle": "Essais de matériaux biosourcés",
+      "type": "action",
+      "duree_mois": 6,
+      "pas_avant_mois": 3,
+      "heures": 150,
+      "euros": 2000,
+      "requiert": [],
+      "apporte": {
+        "materiaux": 2
+      },
+      "reversible": true,
+      "objectif": "o1"
+    },
+    {
+      "id": "e4",
+      "libelle": "Chantier-pilote avec un architecte",
+      "type": "action",
+      "duree_mois": 4,
+      "heures": 300,
+      "euros": 500,
+      "requiert": [
+        "e1"
+      ],
+      "apporte": {
+        "reseau": 1,
+        "chiffrage": 1
+      },
+      "reversible": true,
+      "reevaluation_mois": 10,
+      "condition_abandon": "Si la marge du chantier-pilote est négative de plus de 20 %, revoir la méthode de chiffrage avant tout nouveau chantier.",
+      "objectif": "o3"
+    },
+    {
+      "id": "e5",
+      "libelle": "Décision : embaucher un compagnon",
+      "type": "decision",
+      "duree_mois": 1,
+      "pas_avant_mois": 12,
+      "heures": 40,
+      "euros": 3000,
+      "requiert": [
+        "e4"
+      ],
+      "apporte": {
+        "encadrement": 1
+      },
+      "reversible": false,
+      "reevaluation_mois": 12,
+      "condition_abandon": "Ne pas embaucher si le carnet de commandes en rénovation couvre moins de 4 mois.",
+      "objectif": "o4"
+    },
+    {
+      "id": "e6",
+      "libelle": "Décision : acheter une machine à commande numérique",
+      "type": "decision",
+      "duree_mois": 1,
+      "pas_avant_mois": 12,
+      "heures": 60,
+      "euros": 45000,
+      "requiert": [
+        "e2"
+      ],
+      "apporte": {},
+      "reversible": false,
+      "reevaluation_mois": 12,
+      "condition_abandon": "Renoncer si les prévisions de vente en ligne restent sous 30 pièces par mois après 6 mois de test."
+    },
+    {
+      "id": "e7",
+      "libelle": "Partenariat avec un réseau d'architectes",
+      "type": "action",
+      "duree_mois": 12,
+      "heures": 200,
+      "euros": 1000,
+      "requiert": [
+        "e4"
+      ],
+      "apporte": {
+        "reseau": 1
+      },
+      "reversible": true,
+      "reevaluation_mois": 24,
+      "condition_abandon": "Arrêter si moins de 3 chantiers en 12 mois viennent du réseau.",
+      "objectif": "o2"
+    },
+    {
+      "id": "e8",
+      "libelle": "Vente en ligne de petites menuiseries",
+      "type": "action",
+      "duree_mois": 10,
+      "heures": 400,
+      "euros": 6000,
+      "requiert": [
+        "e2",
+        "e6"
+      ],
+      "apporte": {
+        "en_ligne": 1
+      },
+      "reversible": true,
+      "reevaluation_mois": 24
+    },
+    {
+      "id": "e9",
+      "libelle": "Réponse aux appels d'offres de rénovation patrimoniale",
+      "type": "action",
+      "duree_mois": 12,
+      "heures": 500,
+      "euros": 2000,
+      "requiert": [
+        "e7",
+        "e5"
+      ],
+      "apporte": {
+        "chiffrage": 1,
+        "restauration": 1
+      },
+      "reversible": true,
+      "reevaluation_mois": 36,
+      "objectif": "o3"
+    },
+    {
+      "id": "e10",
+      "libelle": "Ouvrir un atelier-école (apprentis)",
+      "type": "decision",
+      "duree_mois": 18,
+      "heures": 900,
+      "euros": 15000,
+      "requiert": [
+        "e5",
+        "e9"
+      ],
+      "apporte": {
+        "encadrement": 1
+      },
+      "reversible": false,
+      "condition_abandon": "Reporter si l'équipe n'a pas été stable pendant 2 ans.",
+      "objectif": "o4"
+    }
+  ],
+  "trajectoires": [
+    {
+      "id": "patrimoine",
+      "libelle": "Patrimoine d'abord",
+      "etapes": [
+        "e1",
+        "e3",
+        "e4",
+        "e5",
+        "e7",
+        "e9"
+      ],
+      "description": "Tout miser sur la restauration et le réseau d'architectes."
+    },
+    {
+      "id": "industrie",
+      "libelle": "Industrialiser et vendre en ligne",
+      "etapes": [
+        "e2",
+        "e6",
+        "e8"
+      ],
+      "description": "Produire en série de petites menuiseries et les vendre en ligne."
+    },
+    {
+      "id": "prudente",
+      "libelle": "Tronc commun puis choix à 12 mois",
+      "etapes": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e7"
+      ],
+      "description": "Faire d'abord ce qui sert à toutes les trajectoires, décider au mois 12 avec plus d'informations."
+    },
+    {
+      "id": "transmission",
+      "libelle": "Transmission (atelier-école)",
+      "etapes": [
+        "e1",
+        "e3",
+        "e4",
+        "e5",
+        "e7",
+        "e9",
+        "e10"
+      ],
+      "description": "Aller jusqu'à former des apprentis."
+    }
+  ],
+  "ressources": {
+    "heures_par_mois": 70,
+    "budget_euros": 40000
+  },
+  "scenarios": [
+    {
+      "id": "forte",
+      "libelle": "Forte demande de rénovation (aides maintenues)"
+    },
+    {
+      "id": "stable",
+      "libelle": "Demande stable"
+    },
+    {
+      "id": "crise",
+      "libelle": "Crise du bâtiment"
+    }
+  ],
+  "probabilites": [
+    0.35,
+    0.45,
+    0.2
+  ],
+  "statut_probabilites": "intuition",
+  "evaluations": {
+    "patrimoine": {
+      "forte": 85,
+      "stable": 60,
+      "crise": 30
+    },
+    "industrie": {
+      "forte": 55,
+      "stable": 58,
+      "crise": 45
+    },
+    "prudente": {
+      "forte": 76,
+      "stable": 60,
+      "crise": 43
+    },
+    "transmission": {
+      "forte": 90,
+      "stable": 55,
+      "crise": 20
+    }
+  },
+  "unite_evaluations": "indice de réussite à 5 ans (0-100), jugement de l'équipe",
+  "flexibilite": {
+    "tronc_commun": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "point_de_choix_mois": 12,
+    "revelation": 0.7,
+    "cout_attente": 3,
+    "trajectoires": [
+      "patrimoine",
+      "industrie",
+      "transmission"
+    ],
+    "explication": "En faisant d'abord les étapes communes, l'atelier repousse au mois 12 le choix entre les trajectoires engageantes. À ce moment, il saura mieux (7 chances sur 10) quel scénario se dessine. Le retard coûte environ 3 points."
+  },
+  "hypotheses": [
+    "Les durées sont celles qu'estime l'équipe, sans marge de sécurité.",
+    "Les valeurs par scénario sont des jugements collectifs, pas des prévisions."
+  ]
+}

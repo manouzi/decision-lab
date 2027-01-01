@@ -1,0 +1,89 @@
+id: biais-survivance
+titre: Biais de survivance
+famille: biais
+vedette: true
+fictif: true
+accroche: "On n'entend jamais parler de ceux qui ont disparu."
+
+introduction: |
+  Le **biais de survivance** consiste à tirer des conclusions à partir des seuls cas encore
+  visibles, en oubliant ceux qui ont disparu en route. Les entreprises qui ont réussi, les
+  fonds d'investissement encore ouverts, les vieux bâtiments encore debout : ils ont passé un
+  filtre. Étudier seulement les survivants fait croire que leurs points communs expliquent
+  leur succès.
+
+explication: |
+  L'histoire la plus citée concerne le statisticien Abraham Wald, pendant la Seconde Guerre
+  mondiale : pour renforcer les avions, il fallait regarder où les appareils **revenus** de
+  mission n'étaient *pas* touchés, car les avions touchés à ces endroits-là n'étaient pas
+  revenus. Le travail réel de Wald, plus technique, consistait à estimer la vulnérabilité à
+  partir des dégâts observés sur les survivants ; il est présenté par Mangel et Samaniego
+  [@mangel-samaniego-1984]. Les versions populaires en simplifient beaucoup le contenu.
+
+  Le biais de survivance est un cas particulier de [[biais-selection|biais de sélection]].
+  Il est bien documenté en finance : les bases de données de fonds qui ne conservent que les
+  fonds encore existants surestiment la performance moyenne, car les fonds fermés étaient
+  surtout des fonds peu performants [@brown-1992; @elton-gruber-blake-1996]. Même quand aucun
+  gérant n'a de talent particulier, les survivants d'une longue période semblent en avoir.
+
+  Questions qui protègent :
+  - *Qui manque dans les données, et pourquoi ?*
+  - *Combien ont essayé la même chose et échoué ?*
+  - *Le filtre qui a sélectionné les cas visibles est-il lié à ce que je mesure ?*
+
+illustration:
+  type: barres
+  legende: "Simulation fictive de 1 000 fonds sans aucun talent (rendements purement aléatoires, moyenne nulle). Les fonds qui perdent trop ferment. Après dix ans (seuil 70 %, volatilité 15 %, graine 1950), la moyenne des survivants paraît nettement positive ; l’ampleur dépend des paramètres."
+  unite: "rendement annuel moyen (%)"
+  series:
+    - {libelle: "Tous les fonds de départ", valeur: 0}
+    - {libelle: "Survivants après 10 ans", valeur: 3.1}
+
+exemple_professionnel: |
+  Un cabinet fictif publie « les 7 habitudes des entreprises qui réussissent » à partir
+  d'entretiens avec vingt dirigeants d'entreprises florissantes. Sans savoir combien
+  d'entreprises disparues avaient les mêmes habitudes, l'étude ne permet aucune conclusion :
+  ces habitudes sont peut-être aussi fréquentes chez les entreprises qui ont échoué.
+
+exemple_quotidien: |
+  « Les objets d'avant étaient plus solides : la machine à coudre de ma grand-mère marche
+  encore. » Inès (fictive) ne voit que les objets anciens qui ont survécu ; ceux qui sont
+  tombés en panne ont été jetés il y a longtemps. La comparaison juste porterait sur tous
+  les objets fabriqués à l'époque.
+
+experience:
+  composant: biais-survivance
+  niveau: riche
+  titre: "Le cimetière des fonds"
+  consigne: |
+    Mille fonds fictifs tirent chaque année un rendement au hasard, sans aucun talent. Un fonds
+    dont la valeur chute sous un seuil ferme. Faites avancer le temps, réglez le seuil de
+    fermeture, et comparez la moyenne des survivants à celle de tous les fonds. La graine est
+    affichée pour rejouer exactement le même tirage.
+  prediction: "Sans aucun talent, quel rendement annuel moyen affichent les survivants au bout de dix ans ?"
+
+exercice: |
+  Un article fictif affirme : « Les musiciens professionnels ont commencé la musique avant
+  six ans ; commencez tôt pour réussir. » Quelles données manquent pour évaluer cette
+  affirmation ? Proposez une étude qui éviterait le biais de survivance.
+
+correction: |
+  Il manque toutes les personnes qui ont commencé avant six ans et ne sont pas devenues
+  professionnelles, et la proportion de professionnels parmi ceux qui ont commencé plus tard.
+  Une étude plus juste suivrait une cohorte d'enfants dès le début de leur apprentissage,
+  en notant l'âge de départ, et comparerait les taux de réussite selon l'âge — en tenant
+  compte des facteurs qui expliquent à la fois un départ précoce et la réussite (soutien
+  familial, moyens, motivation).
+
+limites:
+  - "**Les données complètes sont souvent introuvables.** Les échecs laissent peu de traces ; reconnaître le biais ne suffit pas toujours à le corriger."
+  - "**Les survivants ne sont pas forcément chanceux.** Le biais impose de vérifier, pas de nier tout mérite ; le talent et le hasard se mêlent."
+  - "**Le récit de Wald est souvent enjolivé** : l'utiliser comme parabole, pas comme preuve historique détaillée."
+
+associes:
+  - {id: regression-moyenne, relation: "effet de sélection"}
+  - {id: biais-confirmation, relation: "on retient ce qui confirme"}
+  - {id: raisonnement-bayesien, relation: "combien ont essayé ?"}
+  - {id: pensee-probabiliste, relation: "la chance des survivants"}
+
+sources: [mangel-samaniego-1984, brown-1992, elton-gruber-blake-1996]

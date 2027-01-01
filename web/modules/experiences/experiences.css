@@ -1,0 +1,28 @@
+/* Simulation Playground — styles propres au module. */
+.xp-grille { display: grid; grid-template-columns: minmax(340px, 5fr) 7fr; gap: var(--e-5); align-items: start; }
+.xp-grille > div > * + * { margin-top: var(--e-4); }
+@media (max-width: 1050px) { .xp-grille { grid-template-columns: 1fr; } }
+.xp-chiffres { display: flex; flex-wrap: wrap; gap: var(--e-4) var(--e-5); margin-bottom: var(--e-3); }
+.xp-commentaire { font-family: var(--police-titre); font-size: 1.05rem; }
+.xp-figure { margin: var(--e-4) 0; }
+.xp-figure figcaption { font-size: 0.9rem; font-weight: 600; margin-bottom: var(--e-2); }
+.xp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.xp-table th, .xp-table td { text-align: left; padding: var(--e-2); border-bottom: 1px solid var(--trait); vertical-align: top; }
+.xp-table th { font-size: 0.76rem; color: var(--encre-2); font-weight: 600; }
+.xp-lancer { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: end; margin-top: var(--e-3); }
+.xp-lancer .dl-champ { width: 9em; }
+.xp-choix { display: flex; flex-direction: column; gap: var(--e-2); margin: var(--e-3) 0; }
+.xp-jour { border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); padding: var(--e-5) 0; margin: var(--e-5) 0 var(--e-6); }
+.xp-jour h2 { font-family: var(--police-titre); font-weight: 400; font-size: 2rem; margin: var(--e-2) 0; }
+.xp-jour h2 a { color: inherit; text-decoration: none; }
+.xp-jour h2 a:hover { text-decoration: underline; }
+.xp-famille { margin: var(--e-6) 0; }
+.xp-famille h2 { font-family: var(--police-titre); font-weight: 400; font-size: 1.6rem; margin: 0; }
+.xp-famille-q { font-family: var(--police-titre); font-style: italic; color: var(--encre-2); margin: var(--e-1) 0 var(--e-3); }
+.xp-lignes { list-style: none; padding: 0; margin: 0; }
+.xp-ligne { display: grid; grid-template-columns: 3rem 1fr; gap: var(--e-3); padding: var(--e-3) 0; border-top: 1px solid var(--trait); }
+.xp-num { font-size: 1rem; color: var(--encre-3); padding-top: 0.3rem; }
+.xp-titre { font-family: var(--police-titre); font-size: 21px; color: inherit; text-decoration: none; }
+.xp-titre:hover { text-decoration: underline; }
+.xp-q { margin: var(--e-1) 0; }
+.xp-ligne .meta { margin: 0; }

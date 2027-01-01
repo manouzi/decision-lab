@@ -1,0 +1,1611 @@
+# Références de la bibliothèque Decision Lab (propriété : pédagogie).
+#
+# Règle : aucune référence inventée. Une entrée n'est ajoutée que si elle est
+# vérifiable : auteurs, titre, année, et au moins un DOI, un ISBN, une URL
+# officielle, un éditeur ou une revue. Dans le doute, ne pas citer.
+# Les numéros de pages sont omis quand ils ne sont pas certains.
+#
+# Format : cle: {type: livre|article|chapitre|rapport, auteurs: ["Nom, Prénom"], titre, annee,
+#                revue, volume, numero, pages, editeur, doi, isbn, url, note}
+# Cité dans une page par [@cle] ou [@cle, p. 12].
+
+# --------------------------------------------------------------- jugement et biais
+tversky-kahneman-1974:
+  type: article
+  auteurs: ["Tversky, Amos", "Kahneman, Daniel"]
+  titre: "Judgment under Uncertainty: Heuristics and Biases"
+  annee: 1974
+  revue: Science
+  volume: 185
+  numero: 4157
+  pages: "1124–1131"
+  doi: 10.1126/science.185.4157.1124
+
+tversky-kahneman-1973:
+  type: article
+  auteurs: ["Tversky, Amos", "Kahneman, Daniel"]
+  titre: "Availability: A heuristic for judging frequency and probability"
+  annee: 1973
+  revue: Cognitive Psychology
+  volume: 5
+  numero: 2
+  pages: "207–232"
+  doi: 10.1016/0010-0285(73)90033-9
+
+kahneman-tversky-1973:
+  type: article
+  auteurs: ["Kahneman, Daniel", "Tversky, Amos"]
+  titre: "On the psychology of prediction"
+  annee: 1973
+  revue: Psychological Review
+  volume: 80
+  numero: 4
+  pages: "237–251"
+  doi: 10.1037/h0034747
+
+kahneman-tversky-1979:
+  type: article
+  auteurs: ["Kahneman, Daniel", "Tversky, Amos"]
+  titre: "Prospect Theory: An Analysis of Decision under Risk"
+  annee: 1979
+  revue: Econometrica
+  volume: 47
+  numero: 2
+  pages: "263–291"
+  doi: 10.2307/1914185
+
+tversky-kahneman-1981:
+  type: article
+  auteurs: ["Tversky, Amos", "Kahneman, Daniel"]
+  titre: "The framing of decisions and the psychology of choice"
+  annee: 1981
+  revue: Science
+  volume: 211
+  numero: 4481
+  pages: "453–458"
+  doi: 10.1126/science.7455683
+
+tversky-kahneman-1983:
+  type: article
+  auteurs: ["Tversky, Amos", "Kahneman, Daniel"]
+  titre: "Extensional versus intuitive reasoning: The conjunction fallacy in probability judgment"
+  annee: 1983
+  revue: Psychological Review
+  volume: 90
+  numero: 4
+  pages: "293–315"
+  doi: 10.1037/0033-295X.90.4.293
+
+kahneman-2011:
+  type: livre
+  auteurs: ["Kahneman, Daniel"]
+  titre: "Thinking, Fast and Slow"
+  annee: 2011
+  editeur: Farrar, Straus and Giroux
+  note: "Traduction française : Système 1 / Système 2. Les deux vitesses de la pensée, Flammarion, 2012."
+
+kahneman-slovic-tversky-1982:
+  type: livre
+  auteurs: ["Kahneman, Daniel", "Slovic, Paul", "Tversky, Amos"]
+  titre: "Judgment under Uncertainty: Heuristics and Biases"
+  annee: 1982
+  editeur: Cambridge University Press
+  note: "Ouvrage collectif (direction)."
+
+kahneman-sibony-sunstein-2021:
+  type: livre
+  auteurs: ["Kahneman, Daniel", "Sibony, Olivier", "Sunstein, Cass R."]
+  titre: "Noise: A Flaw in Human Judgment"
+  annee: 2021
+  editeur: Little, Brown Spark
+
+kahneman-klein-2009:
+  type: article
+  auteurs: ["Kahneman, Daniel", "Klein, Gary"]
+  titre: "Conditions for intuitive expertise: A failure to disagree"
+  annee: 2009
+  revue: American Psychologist
+  volume: 64
+  numero: 6
+  pages: "515–526"
+  doi: 10.1037/a0016755
+
+kahneman-lovallo-1993:
+  type: article
+  auteurs: ["Kahneman, Daniel", "Lovallo, Dan"]
+  titre: "Timid choices and bold forecasts: A cognitive perspective on risk taking"
+  annee: 1993
+  revue: Management Science
+  volume: 39
+  numero: 1
+  pages: "17–31"
+  doi: 10.1287/mnsc.39.1.17
+
+kahneman-knetsch-thaler-1991:
+  type: article
+  auteurs: ["Kahneman, Daniel", "Knetsch, Jack L.", "Thaler, Richard H."]
+  titre: "Anomalies: The endowment effect, loss aversion, and status quo bias"
+  annee: 1991
+  revue: Journal of Economic Perspectives
+  volume: 5
+  numero: 1
+  pages: "193–206"
+  doi: 10.1257/jep.5.1.193
+
+gal-rucker-2018:
+  type: article
+  auteurs: ["Gal, David", "Rucker, Derek D."]
+  titre: "The loss of loss aversion: Will it loom larger than its gain?"
+  annee: 2018
+  revue: Journal of Consumer Psychology
+  volume: 28
+  numero: 3
+  pages: "497–516"
+  doi: 10.1002/jcpy.1047
+
+nickerson-1998:
+  type: article
+  auteurs: ["Nickerson, Raymond S."]
+  titre: "Confirmation bias: A ubiquitous phenomenon in many guises"
+  annee: 1998
+  revue: Review of General Psychology
+  volume: 2
+  numero: 2
+  pages: "175–220"
+  doi: 10.1037/1089-2680.2.2.175
+
+wason-1960:
+  type: article
+  auteurs: ["Wason, Peter C."]
+  titre: "On the failure to eliminate hypotheses in a conceptual task"
+  annee: 1960
+  revue: Quarterly Journal of Experimental Psychology
+  volume: 12
+  numero: 3
+  pages: "129–140"
+  doi: 10.1080/17470216008416717
+
+lord-ross-lepper-1979:
+  type: article
+  auteurs: ["Lord, Charles G.", "Ross, Lee", "Lepper, Mark R."]
+  titre: "Biased assimilation and attitude polarization: The effects of prior theories on subsequently considered evidence"
+  annee: 1979
+  revue: Journal of Personality and Social Psychology
+  volume: 37
+  numero: 11
+  pages: "2098–2109"
+  doi: 10.1037/0022-3514.37.11.2098
+
+lord-lepper-preston-1984:
+  type: article
+  auteurs: ["Lord, Charles G.", "Lepper, Mark R.", "Preston, Elizabeth"]
+  titre: "Considering the opposite: A corrective strategy for social judgment"
+  annee: 1984
+  revue: Journal of Personality and Social Psychology
+  volume: 47
+  numero: 6
+  pages: "1231–1243"
+  doi: 10.1037/0022-3514.47.6.1231
+
+koriat-lichtenstein-fischhoff-1980:
+  type: article
+  auteurs: ["Koriat, Asher", "Lichtenstein, Sarah", "Fischhoff, Baruch"]
+  titre: "Reasons for confidence"
+  annee: 1980
+  revue: "Journal of Experimental Psychology: Human Learning and Memory"
+  volume: 6
+  numero: 2
+  pages: "107–118"
+  doi: 10.1037/0278-7393.6.2.107
+
+kunda-1990:
+  type: article
+  auteurs: ["Kunda, Ziva"]
+  titre: "The case for motivated reasoning"
+  annee: 1990
+  revue: Psychological Bulletin
+  volume: 108
+  numero: 3
+  pages: "480–498"
+  doi: 10.1037/0033-2909.108.3.480
+
+mercier-sperber-2011:
+  type: article
+  auteurs: ["Mercier, Hugo", "Sperber, Dan"]
+  titre: "Why do humans reason? Arguments for an argumentative theory"
+  annee: 2011
+  revue: Behavioral and Brain Sciences
+  volume: 34
+  numero: 2
+  pages: "57–74"
+  doi: 10.1017/S0140525X10000968
+
+fischhoff-1975:
+  type: article
+  auteurs: ["Fischhoff, Baruch"]
+  titre: "Hindsight ≠ foresight: The effect of outcome knowledge on judgment under uncertainty"
+  annee: 1975
+  revue: "Journal of Experimental Psychology: Human Perception and Performance"
+  volume: 1
+  numero: 3
+  pages: "288–299"
+  doi: 10.1037/0096-1523.1.3.288
+
+baron-hershey-1988:
+  type: article
+  auteurs: ["Baron, Jonathan", "Hershey, John C."]
+  titre: "Outcome bias in decision evaluation"
+  annee: 1988
+  revue: Journal of Personality and Social Psychology
+  volume: 54
+  numero: 4
+  pages: "569–579"
+  doi: 10.1037/0022-3514.54.4.569
+
+moore-healy-2008:
+  type: article
+  auteurs: ["Moore, Don A.", "Healy, Paul J."]
+  titre: "The trouble with overconfidence"
+  annee: 2008
+  revue: Psychological Review
+  volume: 115
+  numero: 2
+  pages: "502–517"
+  doi: 10.1037/0033-295X.115.2.502
+
+pronin-lin-ross-2002:
+  type: article
+  auteurs: ["Pronin, Emily", "Lin, Daniel Y.", "Ross, Lee"]
+  titre: "The bias blind spot: Perceptions of bias in self versus others"
+  annee: 2002
+  revue: Personality and Social Psychology Bulletin
+  volume: 28
+  numero: 3
+  pages: "369–381"
+  doi: 10.1177/0146167202286008
+
+samuelson-zeckhauser-1988:
+  type: article
+  auteurs: ["Samuelson, William", "Zeckhauser, Richard"]
+  titre: "Status quo bias in decision making"
+  annee: 1988
+  revue: Journal of Risk and Uncertainty
+  volume: 1
+  numero: 1
+  pages: "7–59"
+  doi: 10.1007/BF00055564
+
+gilovich-vallone-tversky-1985:
+  type: article
+  auteurs: ["Gilovich, Thomas", "Vallone, Robert", "Tversky, Amos"]
+  titre: "The hot hand in basketball: On the misperception of random sequences"
+  annee: 1985
+  revue: Cognitive Psychology
+  volume: 17
+  numero: 3
+  pages: "295–314"
+  doi: 10.1016/0010-0285(85)90010-6
+
+miller-sanjurjo-2018:
+  type: article
+  auteurs: ["Miller, Joshua B.", "Sanjurjo, Adam"]
+  titre: "Surprised by the hot hand fallacy? A truth in the law of small numbers"
+  annee: 2018
+  revue: Econometrica
+  volume: 86
+  numero: 6
+  pages: "2019–2047"
+  doi: 10.3982/ECTA14943
+
+mussweiler-strack-pfeiffer-2000:
+  type: article
+  auteurs: ["Mussweiler, Thomas", "Strack, Fritz", "Pfeiffer, Tim"]
+  titre: "Overcoming the inevitable anchoring effect: Considering the opposite compensates for selective accessibility"
+  annee: 2000
+  revue: Personality and Social Psychology Bulletin
+  volume: 26
+  numero: 9
+  pages: "1142–1150"
+  doi: 10.1177/01461672002611010
+
+klein-manylabs-2014:
+  type: article
+  auteurs: ["Klein, Richard A.", "Ratliff, Kate A.", "Vianello, Michelangelo"]
+  titre: "Investigating variation in replicability: A “Many Labs” replication project"
+  annee: 2014
+  revue: Social Psychology
+  volume: 45
+  numero: 3
+  pages: "142–152"
+  doi: 10.1027/1864-9335/a000178
+  note: "Article collectif ; seuls les trois premiers auteurs sont indiqués."
+
+open-science-2015:
+  type: article
+  auteurs: ["Open Science Collaboration"]
+  titre: "Estimating the reproducibility of psychological science"
+  annee: 2015
+  revue: Science
+  volume: 349
+  numero: 6251
+  doi: 10.1126/science.aac4716
+
+hagger-2016:
+  type: article
+  auteurs: ["Hagger, Martin S.", "Chatzisarantis, Nikos L. D."]
+  titre: "A multilab preregistered replication of the ego-depletion effect"
+  annee: 2016
+  revue: Perspectives on Psychological Science
+  volume: 11
+  numero: 4
+  pages: "546–573"
+  doi: 10.1177/1745691616652873
+  note: "Article collectif ; seuls les deux premiers auteurs sont indiqués."
+
+evans-stanovich-2013:
+  type: article
+  auteurs: ["Evans, Jonathan St. B. T.", "Stanovich, Keith E."]
+  titre: "Dual-process theories of higher cognition: Advancing the debate"
+  annee: 2013
+  revue: Perspectives on Psychological Science
+  volume: 8
+  numero: 3
+  pages: "223–241"
+  doi: 10.1177/1745691612460685
+
+gigerenzer-gaissmaier-2011:
+  type: article
+  auteurs: ["Gigerenzer, Gerd", "Gaissmaier, Wolfgang"]
+  titre: "Heuristic decision making"
+  annee: 2011
+  revue: Annual Review of Psychology
+  volume: 62
+  pages: "451–482"
+  doi: 10.1146/annurev-psych-120709-145346
+
+morewedge-2015:
+  type: article
+  auteurs: ["Morewedge, Carey K.", "Yoon, Haewon", "Scopelliti, Irene", "Symborski, Carl W.", "Korris, James H.", "Kassam, Karim S."]
+  titre: "Debiasing decisions: Improved decision making with a single training intervention"
+  annee: 2015
+  revue: Policy Insights from the Behavioral and Brain Sciences
+  volume: 2
+  numero: 1
+  doi: 10.1177/2372732215600886
+
+sellier-2019:
+  type: article
+  auteurs: ["Sellier, Anne-Laure", "Scopelliti, Irene", "Morewedge, Carey K."]
+  titre: "Debiasing training improves decision making in the field"
+  annee: 2019
+  revue: Psychological Science
+  volume: 30
+  numero: 9
+  doi: 10.1177/0956797619861429
+
+slovic-1987:
+  type: article
+  auteurs: ["Slovic, Paul"]
+  titre: "Perception of risk"
+  annee: 1987
+  revue: Science
+  volume: 236
+  numero: 4799
+  pages: "280–285"
+  doi: 10.1126/science.3563507
+
+# --------------------------------------------------------------- planification, prévision, calibration
+buehler-griffin-ross-1994:
+  type: article
+  auteurs: ["Buehler, Roger", "Griffin, Dale", "Ross, Michael"]
+  titre: "Exploring the “planning fallacy”: Why people underestimate their task completion times"
+  annee: 1994
+  revue: Journal of Personality and Social Psychology
+  volume: 67
+  numero: 3
+  pages: "366–381"
+  doi: 10.1037/0022-3514.67.3.366
+
+flyvbjerg-2006:
+  type: article
+  auteurs: ["Flyvbjerg, Bent"]
+  titre: "From Nobel Prize to project management: Getting risks right"
+  annee: 2006
+  revue: Project Management Journal
+  volume: 37
+  numero: 3
+  pages: "5–15"
+  doi: 10.1177/875697280603700302
+
+tetlock-2005:
+  type: livre
+  auteurs: ["Tetlock, Philip E."]
+  titre: "Expert Political Judgment: How Good Is It? How Can We Know?"
+  annee: 2005
+  editeur: Princeton University Press
+
+tetlock-gardner-2015:
+  type: livre
+  auteurs: ["Tetlock, Philip E.", "Gardner, Dan"]
+  titre: "Superforecasting: The Art and Science of Prediction"
+  annee: 2015
+  editeur: Crown
+
+brier-1950:
+  type: article
+  auteurs: ["Brier, Glenn W."]
+  titre: "Verification of forecasts expressed in terms of probability"
+  annee: 1950
+  revue: Monthly Weather Review
+  volume: 78
+  numero: 1
+  pages: "1–3"
+  doi: 10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2
+
+klein-2007:
+  type: article
+  auteurs: ["Klein, Gary"]
+  titre: "Performing a project premortem"
+  annee: 2007
+  revue: Harvard Business Review
+  volume: 85
+  numero: 9
+
+mitchell-russo-pennington-1989:
+  type: article
+  auteurs: ["Mitchell, Deborah J.", "Russo, J. Edward", "Pennington, Nancy"]
+  titre: "Back to the future: Temporal perspective in the explanation of events"
+  annee: 1989
+  revue: Journal of Behavioral Decision Making
+  volume: 2
+  numero: 1
+  pages: "25–38"
+  doi: 10.1002/bdm.3960020103
+
+duke-2018:
+  type: livre
+  auteurs: ["Duke, Annie"]
+  titre: "Thinking in Bets: Making Smarter Decisions When You Don't Have All the Facts"
+  annee: 2018
+  editeur: Portfolio
+
+howard-1988:
+  type: article
+  auteurs: ["Howard, Ronald A."]
+  titre: "Decision analysis: Practice and promise"
+  annee: 1988
+  revue: Management Science
+  volume: 34
+  numero: 6
+  pages: "679–695"
+  doi: 10.1287/mnsc.34.6.679
+
+hammond-keeney-raiffa-1999:
+  type: livre
+  auteurs: ["Hammond, John S.", "Keeney, Ralph L.", "Raiffa, Howard"]
+  titre: "Smart Choices: A Practical Guide to Making Better Decisions"
+  annee: 1999
+  editeur: Harvard Business School Press
+
+keeney-raiffa-1976:
+  type: livre
+  auteurs: ["Keeney, Ralph L.", "Raiffa, Howard"]
+  titre: "Decisions with Multiple Objectives: Preferences and Value Tradeoffs"
+  annee: 1976
+  editeur: Wiley
+
+dawes-1979:
+  type: article
+  auteurs: ["Dawes, Robyn M."]
+  titre: "The robust beauty of improper linear models in decision making"
+  annee: 1979
+  revue: American Psychologist
+  volume: 34
+  numero: 7
+  pages: "571–582"
+  doi: 10.1037/0003-066X.34.7.571
+
+# --------------------------------------------------------------- probabilités et statistique
+bayes-1763:
+  type: article
+  auteurs: ["Bayes, Thomas"]
+  titre: "An essay towards solving a problem in the doctrine of chances"
+  annee: 1763
+  revue: Philosophical Transactions of the Royal Society of London
+  volume: 53
+  pages: "370–418"
+  doi: 10.1098/rstl.1763.0053
+  note: "Publication posthume, présentée par Richard Price."
+
+laplace-1814:
+  type: livre
+  auteurs: ["Laplace, Pierre-Simon"]
+  titre: "Essai philosophique sur les probabilités"
+  annee: 1814
+  editeur: Courcier
+
+gigerenzer-hoffrage-1995:
+  type: article
+  auteurs: ["Gigerenzer, Gerd", "Hoffrage, Ulrich"]
+  titre: "How to improve Bayesian reasoning without instruction: Frequency formats"
+  annee: 1995
+  revue: Psychological Review
+  volume: 102
+  numero: 4
+  pages: "684–704"
+  doi: 10.1037/0033-295X.102.4.684
+
+hoffrage-2000:
+  type: article
+  auteurs: ["Hoffrage, Ulrich", "Lindsey, Samuel", "Hertwig, Ralph", "Gigerenzer, Gerd"]
+  titre: "Communicating statistical information"
+  annee: 2000
+  revue: Science
+  volume: 290
+  numero: 5500
+  pages: "2261–2262"
+  doi: 10.1126/science.290.5500.2261
+
+jaynes-2003:
+  type: livre
+  auteurs: ["Jaynes, Edwin T."]
+  titre: "Probability Theory: The Logic of Science"
+  annee: 2003
+  editeur: Cambridge University Press
+
+mcelreath-2020:
+  type: livre
+  auteurs: ["McElreath, Richard"]
+  titre: "Statistical Rethinking: A Bayesian Course with Examples in R and Stan (2e éd.)"
+  annee: 2020
+  editeur: CRC Press
+
+galton-1886:
+  type: article
+  auteurs: ["Galton, Francis"]
+  titre: "Regression towards mediocrity in hereditary stature"
+  annee: 1886
+  revue: Journal of the Anthropological Institute of Great Britain and Ireland
+  volume: 15
+  pages: "246–263"
+  doi: 10.2307/2841583
+
+galton-1907:
+  type: article
+  auteurs: ["Galton, Francis"]
+  titre: "Vox populi"
+  annee: 1907
+  revue: Nature
+  volume: 75
+  pages: "450–451"
+  doi: 10.1038/075450a0
+
+stigler-1997:
+  type: article
+  auteurs: ["Stigler, Stephen M."]
+  titre: "Regression towards the mean, historically considered"
+  annee: 1997
+  revue: Statistical Methods in Medical Research
+  volume: 6
+  numero: 2
+  pages: "103–114"
+  doi: 10.1177/096228029700600202
+
+simpson-1951:
+  type: article
+  auteurs: ["Simpson, Edward H."]
+  titre: "The interpretation of interaction in contingency tables"
+  annee: 1951
+  revue: "Journal of the Royal Statistical Society, Series B"
+  volume: 13
+  numero: 2
+  pages: "238–241"
+  doi: 10.1111/j.2517-6161.1951.tb00088.x
+
+bickel-1975:
+  type: article
+  auteurs: ["Bickel, Peter J.", "Hammel, Eugene A.", "O'Connell, J. William"]
+  titre: "Sex bias in graduate admissions: Data from Berkeley"
+  annee: 1975
+  revue: Science
+  volume: 187
+  numero: 4175
+  pages: "398–404"
+  doi: 10.1126/science.187.4175.398
+
+pearl-mackenzie-2018:
+  type: livre
+  auteurs: ["Pearl, Judea", "Mackenzie, Dana"]
+  titre: "The Book of Why: The New Science of Cause and Effect"
+  annee: 2018
+  editeur: Basic Books
+
+mangel-samaniego-1984:
+  type: article
+  auteurs: ["Mangel, Marc", "Samaniego, Francisco J."]
+  titre: "Abraham Wald's work on aircraft survivability"
+  annee: 1984
+  revue: Journal of the American Statistical Association
+  volume: 79
+  numero: 386
+  pages: "259–267"
+  doi: 10.1080/01621459.1984.10478038
+
+brown-1992:
+  type: article
+  auteurs: ["Brown, Stephen J.", "Goetzmann, William", "Ibbotson, Roger G.", "Ross, Stephen A."]
+  titre: "Survivorship bias in performance studies"
+  annee: 1992
+  revue: Review of Financial Studies
+  volume: 5
+  numero: 4
+  pages: "553–580"
+  doi: 10.1093/rfs/5.4.553
+
+elton-gruber-blake-1996:
+  type: article
+  auteurs: ["Elton, Edwin J.", "Gruber, Martin J.", "Blake, Christopher R."]
+  titre: "Survivorship bias and mutual fund performance"
+  annee: 1996
+  revue: Review of Financial Studies
+  volume: 9
+  numero: 4
+  pages: "1097–1120"
+  doi: 10.1093/rfs/9.4.1097
+
+ioannidis-2005:
+  type: article
+  auteurs: ["Ioannidis, John P. A."]
+  titre: "Why most published research findings are false"
+  annee: 2005
+  revue: PLoS Medicine
+  volume: 2
+  numero: 8
+  doi: 10.1371/journal.pmed.0020124
+
+simmons-2011:
+  type: article
+  auteurs: ["Simmons, Joseph P.", "Nelson, Leif D.", "Simonsohn, Uri"]
+  titre: "False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant"
+  annee: 2011
+  revue: Psychological Science
+  volume: 22
+  numero: 11
+  pages: "1359–1366"
+  doi: 10.1177/0956797611417632
+
+silberzahn-2018:
+  type: article
+  auteurs: ["Silberzahn, Raphael", "Uhlmann, Eric L."]
+  titre: "Many analysts, one data set: Making transparent how variations in analytic choices affect results"
+  annee: 2018
+  revue: Advances in Methods and Practices in Psychological Science
+  volume: 1
+  numero: 3
+  pages: "337–356"
+  doi: 10.1177/2515245917747646
+  note: "Article collectif ; seuls les deux premiers auteurs sont indiqués."
+
+spiegelhalter-2019:
+  type: livre
+  auteurs: ["Spiegelhalter, David"]
+  titre: "The Art of Statistics: Learning from Data"
+  annee: 2019
+  editeur: Pelican
+
+spiegelhalter-pearson-short-2011:
+  type: article
+  auteurs: ["Spiegelhalter, David", "Pearson, Mike", "Short, Ian"]
+  titre: "Visualizing uncertainty about the future"
+  annee: 2011
+  revue: Science
+  volume: 333
+  numero: 6048
+  pages: "1393–1400"
+  doi: 10.1126/science.1191181
+
+savage-2009:
+  type: livre
+  auteurs: ["Savage, Sam L."]
+  titre: "The Flaw of Averages: Why We Underestimate Risk in the Face of Uncertainty"
+  annee: 2009
+  editeur: Wiley
+
+knight-1921:
+  type: livre
+  auteurs: ["Knight, Frank H."]
+  titre: "Risk, Uncertainty and Profit"
+  annee: 1921
+  editeur: Houghton Mifflin
+
+taleb-2007:
+  type: livre
+  auteurs: ["Taleb, Nassim Nicholas"]
+  titre: "The Black Swan: The Impact of the Highly Improbable"
+  annee: 2007
+  editeur: Random House
+
+taleb-2012:
+  type: livre
+  auteurs: ["Taleb, Nassim Nicholas"]
+  titre: "Antifragile: Things That Gain from Disorder"
+  annee: 2012
+  editeur: Random House
+
+box-1976:
+  type: article
+  auteurs: ["Box, George E. P."]
+  titre: "Science and statistics"
+  annee: 1976
+  revue: Journal of the American Statistical Association
+  volume: 71
+  numero: 356
+  pages: "791–799"
+  doi: 10.1080/01621459.1976.10480949
+
+oreskes-1994:
+  type: article
+  auteurs: ["Oreskes, Naomi", "Shrader-Frechette, Kristin", "Belitz, Kenneth"]
+  titre: "Verification, validation, and confirmation of numerical models in the earth sciences"
+  annee: 1994
+  revue: Science
+  volume: 263
+  numero: 5147
+  pages: "641–646"
+  doi: 10.1126/science.263.5147.641
+
+saltelli-2020:
+  type: article
+  auteurs: ["Saltelli, Andrea", "Bammer, Gabriele"]
+  titre: "Five ways to ensure that models serve society: a manifesto"
+  annee: 2020
+  revue: Nature
+  volume: 582
+  pages: "482–484"
+  doi: 10.1038/d41586-020-01812-9
+  note: "Article collectif ; seuls les deux premiers auteurs sont indiqués."
+
+lucas-1976:
+  type: article
+  auteurs: ["Lucas, Robert E."]
+  titre: "Econometric policy evaluation: A critique"
+  annee: 1976
+  revue: Carnegie-Rochester Conference Series on Public Policy
+  volume: 1
+  pages: "19–46"
+  doi: 10.1016/S0167-2231(76)80003-6
+
+popper-1959:
+  type: livre
+  auteurs: ["Popper, Karl R."]
+  titre: "The Logic of Scientific Discovery"
+  annee: 1959
+  editeur: Hutchinson
+  note: "Première édition allemande : Logik der Forschung, 1934."
+
+descartes-1637:
+  type: livre
+  auteurs: ["Descartes, René"]
+  titre: "Discours de la méthode pour bien conduire sa raison et chercher la vérité dans les sciences"
+  annee: 1637
+  editeur: Ian Maire (Leyde)
+
+# --------------------------------------------------------------- systèmes et complexité
+meadows-2008:
+  type: livre
+  auteurs: ["Meadows, Donella H."]
+  titre: "Thinking in Systems: A Primer"
+  annee: 2008
+  editeur: Chelsea Green Publishing
+
+meadows-1999:
+  type: rapport
+  auteurs: ["Meadows, Donella H."]
+  titre: "Leverage Points: Places to Intervene in a System"
+  annee: 1999
+  editeur: The Sustainability Institute
+
+sterman-2000:
+  type: livre
+  auteurs: ["Sterman, John D."]
+  titre: "Business Dynamics: Systems Thinking and Modeling for a Complex World"
+  annee: 2000
+  editeur: Irwin/McGraw-Hill
+
+forrester-1961:
+  type: livre
+  auteurs: ["Forrester, Jay W."]
+  titre: "Industrial Dynamics"
+  annee: 1961
+  editeur: MIT Press
+
+merton-1936:
+  type: article
+  auteurs: ["Merton, Robert K."]
+  titre: "The unanticipated consequences of purposive social action"
+  annee: 1936
+  revue: American Sociological Review
+  volume: 1
+  numero: 6
+  pages: "894–904"
+  doi: 10.2307/2084615
+
+anderson-1972:
+  type: article
+  auteurs: ["Anderson, Philip W."]
+  titre: "More is different"
+  annee: 1972
+  revue: Science
+  volume: 177
+  numero: 4047
+  pages: "393–396"
+  doi: 10.1126/science.177.4047.393
+
+simon-1962:
+  type: article
+  auteurs: ["Simon, Herbert A."]
+  titre: "The architecture of complexity"
+  annee: 1962
+  revue: Proceedings of the American Philosophical Society
+  volume: 106
+  numero: 6
+  pages: "467–482"
+
+holland-1998:
+  type: livre
+  auteurs: ["Holland, John H."]
+  titre: "Emergence: From Chaos to Order"
+  annee: 1998
+  editeur: Addison-Wesley
+
+mitchell-2009:
+  type: livre
+  auteurs: ["Mitchell, Melanie"]
+  titre: "Complexity: A Guided Tour"
+  annee: 2009
+  editeur: Oxford University Press
+
+schelling-1978:
+  type: livre
+  auteurs: ["Schelling, Thomas C."]
+  titre: "Micromotives and Macrobehavior"
+  annee: 1978
+  editeur: W. W. Norton
+
+holling-1973:
+  type: article
+  auteurs: ["Holling, Crawford S."]
+  titre: "Resilience and stability of ecological systems"
+  annee: 1973
+  revue: Annual Review of Ecology and Systematics
+  volume: 4
+  pages: "1–23"
+  doi: 10.1146/annurev.es.04.110173.000245
+
+walker-salt-2006:
+  type: livre
+  auteurs: ["Walker, Brian", "Salt, David"]
+  titre: "Resilience Thinking: Sustaining Ecosystems and People in a Changing World"
+  annee: 2006
+  editeur: Island Press
+
+scheffer-2001:
+  type: article
+  auteurs: ["Scheffer, Marten", "Carpenter, Steve", "Foley, Jonathan A.", "Folke, Carl", "Walker, Brian"]
+  titre: "Catastrophic shifts in ecosystems"
+  annee: 2001
+  revue: Nature
+  volume: 413
+  pages: "591–596"
+  doi: 10.1038/35098000
+
+granovetter-1978:
+  type: article
+  auteurs: ["Granovetter, Mark"]
+  titre: "Threshold models of collective behavior"
+  annee: 1978
+  revue: American Journal of Sociology
+  volume: 83
+  numero: 6
+  pages: "1420–1443"
+  doi: 10.1086/226707
+
+arthur-1989:
+  type: article
+  auteurs: ["Arthur, W. Brian"]
+  titre: "Competing technologies, increasing returns, and lock-in by historical events"
+  annee: 1989
+  revue: The Economic Journal
+  volume: 99
+  numero: 394
+  pages: "116–131"
+  doi: 10.2307/2234208
+
+david-1985:
+  type: article
+  auteurs: ["David, Paul A."]
+  titre: "Clio and the economics of QWERTY"
+  annee: 1985
+  revue: American Economic Review
+  volume: 75
+  numero: 2
+  pages: "332–337"
+
+kauffman-1993:
+  type: livre
+  auteurs: ["Kauffman, Stuart A."]
+  titre: "The Origins of Order: Self-Organization and Selection in Evolution"
+  annee: 1993
+  editeur: Oxford University Press
+
+levinthal-1997:
+  type: article
+  auteurs: ["Levinthal, Daniel A."]
+  titre: "Adaptation on rugged landscapes"
+  annee: 1997
+  revue: Management Science
+  volume: 43
+  numero: 7
+  pages: "934–950"
+  doi: 10.1287/mnsc.43.7.934
+
+goldratt-cox-1984:
+  type: livre
+  auteurs: ["Goldratt, Eliyahu M.", "Cox, Jeff"]
+  titre: "The Goal: A Process of Ongoing Improvement"
+  annee: 1984
+  editeur: North River Press
+
+lorenz-1963:
+  type: article
+  auteurs: ["Lorenz, Edward N."]
+  titre: "Deterministic nonperiodic flow"
+  annee: 1963
+  revue: Journal of the Atmospheric Sciences
+  volume: 20
+  numero: 2
+  pages: "130–141"
+  doi: 10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2
+
+bartlett-1978:
+  type: article
+  auteurs: ["Bartlett, Albert A."]
+  titre: "Forgotten fundamentals of the energy crisis"
+  annee: 1978
+  revue: American Journal of Physics
+  volume: 46
+  numero: 9
+  pages: "876–888"
+  doi: 10.1119/1.11509
+
+wagenaar-sagaria-1975:
+  type: article
+  auteurs: ["Wagenaar, Willem A.", "Sagaria, Sabato D."]
+  titre: "Misperception of exponential growth"
+  annee: 1975
+  revue: Perception & Psychophysics
+  volume: 17
+  numero: 4
+  pages: "416–422"
+  doi: 10.3758/BF03204114
+
+stango-zinman-2009:
+  type: article
+  auteurs: ["Stango, Victor", "Zinman, Jonathan"]
+  titre: "Exponential growth bias and household finance"
+  annee: 2009
+  revue: Journal of Finance
+  volume: 64
+  numero: 6
+  pages: "2807–2849"
+  doi: 10.1111/j.1540-6261.2009.01518.x
+
+# --------------------------------------------------------------- économie, incitations, jeux
+bastiat-1850:
+  type: livre
+  auteurs: ["Bastiat, Frédéric"]
+  titre: "Ce qu'on voit et ce qu'on ne voit pas"
+  annee: 1850
+  editeur: Guillaumin
+
+buchanan-1969:
+  type: livre
+  auteurs: ["Buchanan, James M."]
+  titre: "Cost and Choice: An Inquiry in Economic Theory"
+  annee: 1969
+  editeur: Markham
+
+ricardo-1817:
+  type: livre
+  auteurs: ["Ricardo, David"]
+  titre: "On the Principles of Political Economy and Taxation"
+  annee: 1817
+  editeur: John Murray
+
+marshall-1890:
+  type: livre
+  auteurs: ["Marshall, Alfred"]
+  titre: "Principles of Economics"
+  annee: 1890
+  editeur: Macmillan
+
+graham-1949:
+  type: livre
+  auteurs: ["Graham, Benjamin"]
+  titre: "The Intelligent Investor"
+  annee: 1949
+  editeur: Harper & Brothers
+
+dixit-pindyck-1994:
+  type: livre
+  auteurs: ["Dixit, Avinash K.", "Pindyck, Robert S."]
+  titre: "Investment under Uncertainty"
+  annee: 1994
+  editeur: Princeton University Press
+
+arrow-fisher-1974:
+  type: article
+  auteurs: ["Arrow, Kenneth J.", "Fisher, Anthony C."]
+  titre: "Environmental preservation, uncertainty, and irreversibility"
+  annee: 1974
+  revue: Quarterly Journal of Economics
+  volume: 88
+  numero: 2
+  pages: "312–319"
+  doi: 10.2307/1883074
+
+goodhart-1984:
+  type: livre
+  auteurs: ["Goodhart, Charles A. E."]
+  titre: "Monetary Theory and Practice: The UK Experience"
+  annee: 1984
+  editeur: Macmillan
+  note: "Reprend l'article de 1975 « Problems of Monetary Management: The U.K. Experience », où figure la loi."
+
+strathern-1997:
+  type: article
+  auteurs: ["Strathern, Marilyn"]
+  titre: "‘Improving ratings’: audit in the British University system"
+  annee: 1997
+  revue: European Review
+  volume: 5
+  numero: 3
+  note: "Source de la formulation courante : « quand une mesure devient une cible, elle cesse d'être une bonne mesure »."
+
+campbell-1979:
+  type: article
+  auteurs: ["Campbell, Donald T."]
+  titre: "Assessing the impact of planned social change"
+  annee: 1979
+  revue: Evaluation and Program Planning
+  volume: 2
+  numero: 1
+  pages: "67–90"
+  doi: 10.1016/0149-7189(79)90048-X
+
+muller-2018:
+  type: livre
+  auteurs: ["Muller, Jerry Z."]
+  titre: "The Tyranny of Metrics"
+  annee: 2018
+  editeur: Princeton University Press
+
+manheim-garrabrant-2018:
+  type: article
+  auteurs: ["Manheim, David", "Garrabrant, Scott"]
+  titre: "Categorizing variants of Goodhart's Law"
+  annee: 2018
+  revue: arXiv
+  url: https://arxiv.org/abs/1803.04585
+
+kerr-1975:
+  type: article
+  auteurs: ["Kerr, Steven"]
+  titre: "On the folly of rewarding A, while hoping for B"
+  annee: 1975
+  revue: Academy of Management Journal
+  volume: 18
+  numero: 4
+  pages: "769–783"
+  doi: 10.5465/255378
+
+gneezy-rustichini-2000:
+  type: article
+  auteurs: ["Gneezy, Uri", "Rustichini, Aldo"]
+  titre: "A fine is a price"
+  annee: 2000
+  revue: Journal of Legal Studies
+  volume: 29
+  numero: 1
+  pages: "1–17"
+  doi: 10.1086/468061
+
+jensen-meckling-1976:
+  type: article
+  auteurs: ["Jensen, Michael C.", "Meckling, William H."]
+  titre: "Theory of the firm: Managerial behavior, agency costs and ownership structure"
+  annee: 1976
+  revue: Journal of Financial Economics
+  volume: 3
+  numero: 4
+  pages: "305–360"
+  doi: 10.1016/0304-405X(76)90026-X
+
+holmstrom-1979:
+  type: article
+  auteurs: ["Holmström, Bengt"]
+  titre: "Moral hazard and observability"
+  annee: 1979
+  revue: Bell Journal of Economics
+  volume: 10
+  numero: 1
+  pages: "74–91"
+  doi: 10.2307/3003320
+
+holmstrom-milgrom-1991:
+  type: article
+  auteurs: ["Holmström, Bengt", "Milgrom, Paul"]
+  titre: "Multitask principal-agent analyses: Incentive contracts, asset ownership, and job design"
+  annee: 1991
+  revue: "Journal of Law, Economics, & Organization"
+  volume: 7
+  pages: "24–52"
+  doi: 10.1093/jleo/7.special_issue.24
+
+pigou-1920:
+  type: livre
+  auteurs: ["Pigou, Arthur C."]
+  titre: "The Economics of Welfare"
+  annee: 1920
+  editeur: Macmillan
+
+coase-1960:
+  type: article
+  auteurs: ["Coase, Ronald H."]
+  titre: "The problem of social cost"
+  annee: 1960
+  revue: Journal of Law and Economics
+  volume: 3
+  pages: "1–44"
+  doi: 10.1086/466560
+
+hardin-1968:
+  type: article
+  auteurs: ["Hardin, Garrett"]
+  titre: "The tragedy of the commons"
+  annee: 1968
+  revue: Science
+  volume: 162
+  numero: 3859
+  pages: "1243–1248"
+  doi: 10.1126/science.162.3859.1243
+
+ostrom-1990:
+  type: livre
+  auteurs: ["Ostrom, Elinor"]
+  titre: "Governing the Commons: The Evolution of Institutions for Collective Action"
+  annee: 1990
+  editeur: Cambridge University Press
+
+olson-1965:
+  type: livre
+  auteurs: ["Olson, Mancur"]
+  titre: "The Logic of Collective Action"
+  annee: 1965
+  editeur: Harvard University Press
+
+katz-shapiro-1985:
+  type: article
+  auteurs: ["Katz, Michael L.", "Shapiro, Carl"]
+  titre: "Network externalities, competition, and compatibility"
+  annee: 1985
+  revue: American Economic Review
+  volume: 75
+  numero: 3
+  pages: "424–440"
+
+shapiro-varian-1999:
+  type: livre
+  auteurs: ["Shapiro, Carl", "Varian, Hal R."]
+  titre: "Information Rules: A Strategic Guide to the Network Economy"
+  annee: 1999
+  editeur: Harvard Business School Press
+
+von-neumann-morgenstern-1944:
+  type: livre
+  auteurs: ["von Neumann, John", "Morgenstern, Oskar"]
+  titre: "Theory of Games and Economic Behavior"
+  annee: 1944
+  editeur: Princeton University Press
+
+nash-1950:
+  type: article
+  auteurs: ["Nash, John F."]
+  titre: "Equilibrium points in n-person games"
+  annee: 1950
+  revue: Proceedings of the National Academy of Sciences
+  volume: 36
+  numero: 1
+  pages: "48–49"
+  doi: 10.1073/pnas.36.1.48
+
+axelrod-1984:
+  type: livre
+  auteurs: ["Axelrod, Robert"]
+  titre: "The Evolution of Cooperation"
+  annee: 1984
+  editeur: Basic Books
+
+schelling-1960:
+  type: livre
+  auteurs: ["Schelling, Thomas C."]
+  titre: "The Strategy of Conflict"
+  annee: 1960
+  editeur: Harvard University Press
+
+osborne-2004:
+  type: livre
+  auteurs: ["Osborne, Martin J."]
+  titre: "An Introduction to Game Theory"
+  annee: 2004
+  editeur: Oxford University Press
+
+guth-1982:
+  type: article
+  auteurs: ["Güth, Werner", "Schmittberger, Rolf", "Schwarze, Bernd"]
+  titre: "An experimental analysis of ultimatum bargaining"
+  annee: 1982
+  revue: Journal of Economic Behavior & Organization
+  volume: 3
+  numero: 4
+  pages: "367–388"
+  doi: 10.1016/0167-2681(82)90011-7
+
+fehr-gachter-2000:
+  type: article
+  auteurs: ["Fehr, Ernst", "Gächter, Simon"]
+  titre: "Cooperation and punishment in public goods experiments"
+  annee: 2000
+  revue: American Economic Review
+  volume: 90
+  numero: 4
+  pages: "980–994"
+  doi: 10.1257/aer.90.4.980
+
+thaler-1980:
+  type: article
+  auteurs: ["Thaler, Richard H."]
+  titre: "Toward a positive theory of consumer choice"
+  annee: 1980
+  revue: Journal of Economic Behavior & Organization
+  volume: 1
+  numero: 1
+  pages: "39–60"
+  doi: 10.1016/0167-2681(80)90051-7
+
+arkes-blumer-1985:
+  type: article
+  auteurs: ["Arkes, Hal R.", "Blumer, Catherine"]
+  titre: "The psychology of sunk cost"
+  annee: 1985
+  revue: Organizational Behavior and Human Decision Processes
+  volume: 35
+  numero: 1
+  pages: "124–140"
+  doi: 10.1016/0749-5978(85)90049-4
+
+staw-1976:
+  type: article
+  auteurs: ["Staw, Barry M."]
+  titre: "Knee-deep in the big muddy: A study of escalating commitment to a chosen course of action"
+  annee: 1976
+  revue: Organizational Behavior and Human Performance
+  volume: 16
+  numero: 1
+  pages: "27–44"
+  doi: 10.1016/0030-5073(76)90005-2
+
+thaler-sunstein-2008:
+  type: livre
+  auteurs: ["Thaler, Richard H.", "Sunstein, Cass R."]
+  titre: "Nudge: Improving Decisions About Health, Wealth, and Happiness"
+  annee: 2008
+  editeur: Yale University Press
+
+# --------------------------------------------------------------- groupes et interactions
+janis-1972:
+  type: livre
+  auteurs: ["Janis, Irving L."]
+  titre: "Victims of Groupthink"
+  annee: 1972
+  editeur: Houghton Mifflin
+
+asch-1956:
+  type: article
+  auteurs: ["Asch, Solomon E."]
+  titre: "Studies of independence and conformity: I. A minority of one against a unanimous majority"
+  annee: 1956
+  revue: "Psychological Monographs: General and Applied"
+  volume: 70
+  numero: 9
+  pages: "1–70"
+  doi: 10.1037/h0093718
+
+edmondson-1999:
+  type: article
+  auteurs: ["Edmondson, Amy"]
+  titre: "Psychological safety and learning behavior in work teams"
+  annee: 1999
+  revue: Administrative Science Quarterly
+  volume: 44
+  numero: 2
+  pages: "350–383"
+  doi: 10.2307/2666999
+
+surowiecki-2004:
+  type: livre
+  auteurs: ["Surowiecki, James"]
+  titre: "The Wisdom of Crowds"
+  annee: 2004
+  editeur: Doubleday
+
+fisher-ury-1981:
+  type: livre
+  auteurs: ["Fisher, Roger", "Ury, William"]
+  titre: "Getting to Yes: Negotiating Agreement Without Giving In"
+  annee: 1981
+  editeur: Houghton Mifflin
+
+cialdini-1984:
+  type: livre
+  auteurs: ["Cialdini, Robert B."]
+  titre: "Influence: The Psychology of Persuasion"
+  annee: 1984
+  editeur: William Morrow
+
+sunstein-hastie-2015:
+  type: livre
+  auteurs: ["Sunstein, Cass R.", "Hastie, Reid"]
+  titre: "Wiser: Getting Beyond Groupthink to Make Groups Smarter"
+  annee: 2015
+  editeur: Harvard Business Review Press
+
+# --------------------------------------------------------------- long terme, stratégie
+frederick-2002:
+  type: article
+  auteurs: ["Frederick, Shane", "Loewenstein, George", "O'Donoghue, Ted"]
+  titre: "Time discounting and time preference: A critical review"
+  annee: 2002
+  revue: Journal of Economic Literature
+  volume: 40
+  numero: 2
+  pages: "351–401"
+  doi: 10.1257/002205102320161311
+
+laibson-1997:
+  type: article
+  auteurs: ["Laibson, David"]
+  titre: "Golden eggs and hyperbolic discounting"
+  annee: 1997
+  revue: Quarterly Journal of Economics
+  volume: 112
+  numero: 2
+  pages: "443–478"
+  doi: 10.1162/003355397555253
+
+watts-2018:
+  type: article
+  auteurs: ["Watts, Tyler W.", "Duncan, Greg J.", "Quan, Haonan"]
+  titre: "Revisiting the marshmallow test: A conceptual replication investigating links between early delay of gratification and later outcomes"
+  annee: 2018
+  revue: Psychological Science
+  volume: 29
+  numero: 7
+  pages: "1159–1177"
+  doi: 10.1177/0956797618761661
+
+wack-1985:
+  type: article
+  auteurs: ["Wack, Pierre"]
+  titre: "Scenarios: Uncharted waters ahead"
+  annee: 1985
+  revue: Harvard Business Review
+  volume: 63
+  numero: 5
+
+schwartz-1991:
+  type: livre
+  auteurs: ["Schwartz, Peter"]
+  titre: "The Art of the Long View"
+  annee: 1991
+  editeur: Doubleday
+
+gilbert-wilson-2007:
+  type: article
+  auteurs: ["Gilbert, Daniel T.", "Wilson, Timothy D."]
+  titre: "Prospection: Experiencing the future"
+  annee: 2007
+  revue: Science
+  volume: 317
+  numero: 5843
+  pages: "1351–1354"
+  doi: 10.1126/science.1144161
+
+rumelt-2011:
+  type: livre
+  auteurs: ["Rumelt, Richard P."]
+  titre: "Good Strategy Bad Strategy: The Difference and Why It Matters"
+  annee: 2011
+  editeur: Crown Business
+
+tufte-1983:
+  type: livre
+  auteurs: ["Tufte, Edward R."]
+  titre: "The Visual Display of Quantitative Information"
+  annee: 1983
+  editeur: Graphics Press
+
+# --------------------------------------------------------------- ajouts du directeur (vision)
+howard-1966:
+  type: chapitre
+  auteurs: ["Howard, Ronald A."]
+  titre: "Decision Analysis: Applied Decision Theory"
+  annee: 1966
+  editeur: "Wiley (Proceedings of the Fourth International Conference on Operational Research)"
+  note: "Texte fondateur de l'analyse de la décision ; distingue décision et résultat."
+
+spetzler-2016:
+  type: livre
+  auteurs: ["Spetzler, Carl", "Winter, Hannah", "Meyer, Jennifer"]
+  titre: "Decision Quality: Value Creation from Better Business Decisions"
+  annee: 2016
+  editeur: Wiley
+
+saltelli-2008:
+  type: livre
+  auteurs: ["Saltelli, Andrea", "Ratto, Marco", "Andres, Terry", "Campolongo, Francesca", "Cariboni, Jessica", "Gatelli, Debora", "Saisana, Michaela", "Tarantola, Stefano"]
+  titre: "Global Sensitivity Analysis: The Primer"
+  annee: 2008
+  editeur: Wiley
+
+gigerenzer-2014:
+  type: livre
+  auteurs: ["Gigerenzer, Gerd"]
+  titre: "Risk Savvy: How to Make Good Decisions"
+  annee: 2014
+  editeur: Viking
+
+# --------------------------------------------------------------- esprit critique
+heuer-1999:
+  type: livre
+  auteurs: ["Heuer, Richards J., Jr."]
+  titre: "Psychology of Intelligence Analysis"
+  annee: 1999
+  editeur: Center for the Study of Intelligence, Central Intelligence Agency
+  note: "Présente l'analyse des hypothèses concurrentes (ACH)."
+
+dewar-2002:
+  type: livre
+  auteurs: ["Dewar, James A."]
+  titre: "Assumption-Based Planning: A Tool for Reducing Avoidable Surprises"
+  annee: 2002
+  editeur: Cambridge University Press
+
+liebowitz-margolis-1990:
+  type: article
+  auteurs: ["Liebowitz, Stan J.", "Margolis, Stephen E."]
+  titre: "The Fable of the Keys"
+  annee: 1990
+  revue: Journal of Law and Economics
+  volume: 33
+  numero: 1
+  pages: "1-25"
+  doi: 10.1086/467198
+  note: "Conteste l'exemple du clavier QWERTY comme verrouillage inefficace."
+
+kahneman-tversky-1979b:
+  type: chapitre
+  auteurs: ["Kahneman, Daniel", "Tversky, Amos"]
+  titre: "Intuitive Prediction: Biases and Corrective Procedures"
+  annee: 1979
+  revue: TIMS Studies in Management Science
+  volume: 12
+  pages: "313-327"
+  note: "Introduit l'expression « planning fallacy » et la vue extérieure."
+
+# --------------------------------------------------------------- calibration et sources de faits (demandes d'architecture)
+murphy-1973:
+  type: article
+  auteurs: ["Murphy, Allan H."]
+  titre: "A New Vector Partition of the Probability Score"
+  annee: 1973
+  revue: Journal of Applied Meteorology
+  volume: 12
+  numero: 4
+  pages: "595-600"
+  doi: "10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2"
+  note: "Décompose le score de Brier en fiabilité, résolution et incertitude."
+
+wilson-1927:
+  type: article
+  auteurs: ["Wilson, Edwin B."]
+  titre: "Probable Inference, the Law of Succession, and Statistical Inference"
+  annee: 1927
+  revue: Journal of the American Statistical Association
+  volume: 22
+  numero: 158
+  pages: "209-212"
+  doi: 10.1080/01621459.1927.10502953
+  note: "Intervalle de confiance de Wilson pour une proportion."
+
+bipm-si-2019:
+  type: rapport
+  auteurs: ["Bureau international des poids et mesures"]
+  titre: "Le Système international d'unités (SI)"
+  annee: 2019
+  editeur: "BIPM, Sèvres (9e édition)"
+  url: https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf
+  note: "Définitions des sept unités de base fondées sur des constantes fixées (révision de 2019)."
+
+uai-2006-b5-b6:
+  type: rapport
+  auteurs: ["Union astronomique internationale"]
+  titre: "Resolutions B5 and B6: Definition of a Planet in the Solar System; Pluto"
+  annee: 2006
+  editeur: "Union astronomique internationale, XXVIe Assemblée générale, Prague"
+  url: https://iau.org/Iau/Publications/List-of-Resolutions
+  note: "Définition d'une planète ; Pluton reclassée planète naine. Texte listé sur la page officielle des résolutions."
+
+uai-2012-b2:
+  type: rapport
+  auteurs: ["Union astronomique internationale"]
+  titre: "Resolution B2: Re-definition of the astronomical unit of length"
+  annee: 2012
+  editeur: "Union astronomique internationale, XXVIIIe Assemblée générale, Pékin"
+  url: https://iau.org/Iau/Publications/List-of-Resolutions
+  note: "L'unité astronomique vaut exactement 149 597 870 700 m."
+
+constitution-1958:
+  type: texte-officiel
+  auteurs: ["République française"]
+  titre: "Constitution du 4 octobre 1958"
+  annee: 1958
+  editeur: "Journal officiel de la République française, 5 octobre 1958"
+
+loi-1905:
+  type: texte-officiel
+  auteurs: ["République française"]
+  titre: "Loi du 9 décembre 1905 concernant la séparation des Églises et de l'État"
+  annee: 1905
+  editeur: "Journal officiel de la République française, 11 décembre 1905"
+
+ddhc-1789:
+  type: texte-officiel
+  auteurs: ["Assemblée nationale constituante"]
+  titre: "Déclaration des droits de l'homme et du citoyen du 26 août 1789"
+  annee: 1789
+  editeur: "Assemblée nationale constituante ; intégrée au bloc de constitutionnalité par le préambule de la Constitution de 1958"
+
+ferraro-taylor-2005:
+  type: article
+  auteurs: ["Ferraro, Paul J.", "Taylor, Laura O."]
+  titre: "Do Economists Recognize an Opportunity Cost When They See One? A Dismal Performance from the Dismal Science"
+  annee: 2005
+  revue: Contributions in Economic Analysis & Policy
+  volume: 4
+  numero: 1
+  pages: "1-12"
+  doi: 10.2202/1538-0645.1469
+  note: "Question du billet gratuit posée à des économistes : une minorité donne la réponse attendue."
+
+potter-sanders-2012:
+  type: article
+  auteurs: ["Potter, Joel", "Sanders, Shane"]
+  titre: "Do Economists Recognize an Opportunity Cost When They See One? A Dismal Performance or an Arbitrary Concept?"
+  annee: 2012
+  revue: Southern Economic Journal
+  volume: 79
+  numero: 2
+  pages: "248-256"
+  doi: 10.4284/0038-4038-2011.218
+  note: "Répond que la question se prête à plusieurs définitions du coût d'opportunité."

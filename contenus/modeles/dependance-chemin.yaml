@@ -1,0 +1,114 @@
+id: dependance-chemin
+titre: Dépendance au chemin
+famille: systemes
+fictif: true
+accroche: "Avec les mêmes règles, de petits hasards du début peuvent décider durablement de l'issue."
+
+introduction: |
+  Pourquoi une technologie, une norme ou une habitude s'impose-t-elle plutôt qu'une autre ?
+  On suppose spontanément que c'est la meilleure qui gagne. La **dépendance au chemin**
+  rappelle une autre possibilité : ce qui est arrivé tôt, parfois par hasard, conditionne ce
+  qui devient possible ensuite. L'état présent s'explique alors par l'histoire autant que
+  par les mérites.
+
+explication: |
+  Arthur a formalisé le mécanisme pour des technologies concurrentes en présence de
+  **rendements croissants** : plus une technologie est adoptée, plus elle devient
+  attrayante (apprentissage, compatibilité, réseau d'utilisateurs) [@arthur-1989]. Dans ce
+  cadre, les premiers choix, influencés par de petits événements fortuits, sont amplifiés
+  par une [[boucle-retroaction]] amplificatrice. Le marché finit **verrouillé** sur une
+  option, sans garantie que ce soit la meilleure, et l'on ne peut pas prévoir laquelle à
+  partir des seules préférences initiales.
+
+  David a popularisé l'idée avec l'histoire du clavier QWERTY : une disposition conçue dans
+  les contraintes des premières machines à écrire serait restée en place parce que
+  dactylos, écoles et fabricants s'étaient coordonnés autour d'elle [@david-1985]. Cet
+  exemple précis est discuté par d'autres historiens de l'économie, qui contestent
+  l'infériorité supposée de QWERTY [@liebowitz-margolis-1990] ; le mécanisme général, lui, est largement admis.
+
+  Trois ingrédients rendent un système dépendant du chemin :
+
+  - **Des rendements croissants** ou des [[effets-reseau]] : chaque adoption renforce la suivante.
+  - **Des coûts de changement** : formation, équipements, habitudes, contrats.
+  - **Une forte sensibilité aux débuts** : les premiers choix pèsent davantage que les
+    suivants, parce qu'ils orientent tous ceux qui viennent après.
+
+  [[dependance-chemin|La dépendance au chemin]] a deux conséquences pour la décision. D'abord,
+  **les moments de bascule sont précoces** : c'est au début qu'un petit effort change
+  l'issue, plus tard il faut un effort énorme. Ensuite, **on ne peut pas juger une option à
+  sa seule domination actuelle** : le succès d'une norme ne prouve pas qu'elle soit
+  supérieure, il peut refléter l'ordre d'arrivée. On peut y voir une parenté avec le
+  [[biais-survivance]] : on observe le résultat du chemin, pas les chemins possibles.
+
+  Tout ce qui persiste n'est pas pour autant verrouillé par erreur : une option peut aussi
+  dominer parce qu'elle est réellement meilleure. Distinguer les deux demande de regarder
+  les mécanismes, pas seulement l'issue.
+
+illustration:
+  type: boucle
+  legende: "Boucle amplificatrice des rendements croissants : chaque adoption rend l'option plus attrayante, ce qui attire de nouveaux adoptants. Les coûts de changement retiennent ceux qui ont déjà choisi."
+  noeuds: ["Adoptants", "Attrait de l'option", "Nouvelles adoptions", "Coûts de changement"]
+  liens:
+    - ["Adoptants", "Attrait de l'option", "+"]
+    - ["Attrait de l'option", "Nouvelles adoptions", "+"]
+    - ["Nouvelles adoptions", "Adoptants", "+"]
+    - ["Adoptants", "Coûts de changement", "+"]
+    - ["Coûts de changement", "Adoptants", "+"]
+  boucles: [{libelle: "R", noeuds: ["Adoptants", "Attrait de l'option", "Nouvelles adoptions"]}]
+
+exemple_professionnel: |
+  Une entreprise fictive a choisi, il y a dix ans, un format de fichiers maison pour ses
+  plans. Tous les outils internes, modèles et formations s'appuient désormais dessus.
+  Un format standard serait plus pratique pour travailler avec les partenaires, mais le
+  coût de migration augmente chaque année. Inès Marchal, qui arrive comme responsable
+  technique, note que la question aurait coûté une semaine à trancher au départ ; elle en
+  coûte aujourd'hui plusieurs mois.
+
+exemple_quotidien: |
+  Théo Brun (fictif) a choisi une marque de téléphone un peu au hasard lors de son premier
+  achat. Applications achetées, accessoires, habitudes : chaque renouvellement rend le
+  changement plus coûteux. Son choix actuel s'explique davantage par ce premier achat que
+  par une comparaison des modèles du moment.
+
+experience:
+  composant: dependance-chemin
+  niveau: simple
+  titre: "Mêmes règles, histoires différentes"
+  consigne: |
+    Deux options fictives, A et B, sont équivalentes au départ. Chaque nouvel adoptant
+    choisit en fonction des parts déjà acquises, avec plus ou moins de rendements
+    croissants. Huit histoires sont tirées avec les mêmes règles. Observez si elles
+    convergent vers le même résultat, puis changez la graine.
+  prediction: "Avec de forts rendements croissants, les huit histoires finiront-elles toutes avec la même option gagnante ?"
+
+exercice: |
+  Deux logiciels fictifs de gestion sont lancés la même année, avec des qualités proches.
+  L'un obtient par hasard un gros client dès le premier mois.
+
+  1. Dans quelles conditions ce premier client peut-il décider du vainqueur du marché ?
+  2. Citez un indice qui permettrait de distinguer un verrouillage par l'histoire d'une
+     vraie supériorité technique.
+
+correction: |
+  1. Si le marché présente des rendements croissants : les clients suivants choisissent
+     l'outil le plus répandu (compatibilité, formation, réseau de prestataires), et
+     changer d'outil coûte cher. Sans ces mécanismes, l'avance initiale s'éroderait.
+  2. Par exemple : des utilisateurs qui, à coût de changement égal, préfèrent l'autre outil
+     (essais comparatifs, nouveaux arrivants sans historique) ; ou une domination qui varie
+     fortement d'un marché à l'autre selon l'ordre d'arrivée. Ces indices sont des pistes,
+     pas des preuves : ils doivent être confrontés à d'autres explications.
+
+limites:
+  - "**Tout n'est pas verrouillé.** Des options inférieures sont régulièrement remplacées quand l'écart devient assez grand ; le verrouillage n'est ni total ni éternel."
+  - "**Les exemples historiques sont discutés.** Le cas QWERTY en est un : le mécanisme est admis, son importance réelle dans chaque cas est une question empirique."
+  - "**Le modèle n'explique pas tout a posteriori.** Dire « c'est l'histoire » peut devenir une explication paresseuse qui dispense d'examiner les mérites réels."
+
+associes:
+  - {id: effets-reseau, relation: "rendements croissants"}
+  - {id: boucles-retroaction, relation: "boucle amplificatrice"}
+  - {id: reversibilite, relation: "verrouillage progressif"}
+  - {id: effets-seuil, relation: "bascule vers un état"}
+  - {id: biais-survivance, relation: "on ne voit que le chemin réalisé"}
+  - {id: complexite, relation: "sensibilité aux débuts"}
+
+sources: [arthur-1989, david-1985, liebowitz-margolis-1990]

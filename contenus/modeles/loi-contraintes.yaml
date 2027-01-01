@@ -1,0 +1,108 @@
+id: loi-contraintes
+titre: Loi des contraintes
+famille: systemes
+fictif: true
+accroche: "Le débit d'une chaîne est fixé par son maillon le plus lent ; améliorer les autres ne change rien."
+
+introduction: |
+  Une chaîne de production, un processus administratif ou une équipe fonctionnent comme un
+  tuyau fait de tronçons de diamètres différents : le débit total est celui du tronçon le
+  plus étroit. Cette étape limitante s'appelle la **contrainte** (ou le goulot
+  d'étranglement). Une heure gagnée ailleurs n'est pas une heure gagnée pour le système.
+
+explication: |
+  La théorie des contraintes a été popularisée par Goldratt et Cox sous la forme d'un roman
+  d'entreprise, *The Goal* : un directeur d'usine découvre que ses efforts d'amélioration
+  locale ne font pas sortir plus de produits, parce qu'ils ne portent pas sur l'étape qui
+  limite le débit [@goldratt-cox-1984]. L'idée centrale est simple : dans un système dont
+  les étapes dépendent les unes des autres, **la performance globale est gouvernée par un
+  petit nombre de contraintes**.
+
+  La démarche associée se résume souvent en cinq étapes :
+
+  1. **Identifier** la contrainte (là où le travail s'accumule en attente, par exemple).
+  2. **L'exploiter** au mieux : ne jamais la laisser inactive, ne lui confier que du
+     travail utile.
+  3. **Subordonner** le reste : les autres étapes règlent leur rythme sur elle, au lieu de
+     produire au maximum (ce qui ne fait que gonfler les stocks intermédiaires).
+  4. **L'élever** : augmenter sa capacité si nécessaire, en dernier recours.
+  5. **Recommencer** : une fois levée, la contrainte se déplace ailleurs.
+
+  Deux conséquences contre-intuitives. D'abord, **une étape non contrainte qui travaille à
+  100 % n'est pas un signe d'efficacité** : elle produit des en-cours que la contrainte ne
+  peut pas absorber. Ensuite, **optimiser chaque étape séparément** est une forme
+  d'[[optimisation-locale]] : les indicateurs locaux s'améliorent, le débit global non.
+
+  On peut interpréter la loi au-delà de l'usine. Dans un projet, la contrainte est souvent
+  une personne rare (l'expert qui valide tout) ; dans une vie personnelle, ce peut être
+  l'énergie plutôt que le temps. Il s'agit alors d'une hypothèse de travail, utile pour
+  savoir où porter l'effort, plus que d'un résultat démontré. La contrainte n'est d'ailleurs
+  pas toujours physique : une règle, une habitude ou une politique peut limiter le débit
+  autant qu'une machine.
+
+illustration:
+  type: barres
+  legende: "Capacités fictives (pièces par heure) de cinq postes en série. Le débit de la chaîne est celui du poste le plus lent (la finition, 6 pièces par heure) ; accélérer la découpe ne ferait qu'accumuler des pièces en attente."
+  unite: "pièces par heure (fictif)"
+  series:
+    - {libelle: "Découpe", valeur: 14, classe: mm-neutre}
+    - {libelle: "Perçage", valeur: 10, classe: mm-neutre}
+    - {libelle: "Assemblage", valeur: 9, classe: mm-neutre}
+    - {libelle: "Finition", valeur: 6}
+    - {libelle: "Emballage", valeur: 12, classe: mm-neutre}
+
+exemple_professionnel: |
+  L'Atelier Ferrand (fictif) achète une nouvelle scie pour accélérer la découpe. Les pièces
+  découpées s'empilent devant le poste de vernissage, qui sèche lentement ; le nombre de
+  meubles livrés ne bouge pas. Inès Marchal réorganise plutôt le séchage (deux lots en
+  parallèle, démarrage avant la pause du midi) : sans rien acheter, le nombre de meubles
+  livrés augmente, jusqu'à ce que l'assemblage devienne à son tour la contrainte.
+
+exemple_quotidien: |
+  Théo Brun (fictif) veut préparer ses repas de la semaine le dimanche. Il achète un robot
+  pour couper plus vite, mais tout attend le four, qui ne peut cuire qu'un plat à la fois.
+  Cuire deux plats sur la même plaque aurait fait gagner plus que le robot.
+
+experience:
+  composant: loi-contraintes
+  niveau: simple
+  titre: "Le poste le plus lent"
+  consigne: |
+    Cinq postes en série traitent des pièces fictives. Réglez la capacité de chacun et
+    observez le débit de la chaîne et les pièces qui s'accumulent en attente. Essayez
+    d'améliorer un poste qui n'est pas le goulot, puis le goulot lui-même.
+  prediction: "Si l'on double la capacité de la découpe (le poste le plus rapide), de combien le débit de la chaîne augmente-t-il ?"
+
+exercice: |
+  Un service fictif traite des demandes de remboursement en trois étapes : saisie
+  (40 dossiers par jour), vérification (15 par jour), paiement (30 par jour). La direction
+  propose d'embaucher une personne à la saisie pour « accélérer le traitement ».
+
+  1. Quel est le débit actuel du service ?
+  2. Que produira l'embauche proposée ?
+  3. Proposez deux actions plus efficaces.
+
+correction: |
+  1. 15 dossiers par jour : le débit est celui de la vérification, l'étape la plus lente.
+  2. Rien sur le débit. La saisie produira davantage de dossiers en attente de
+     vérification ; le stock d'en-cours et les délais d'attente augmenteront même.
+  3. *Exploiter* la vérification : lui éviter les dossiers incomplets (contrôle dès la
+     saisie), supprimer ses tâches annexes, ne jamais la laisser sans dossier.
+     *Élever* la contrainte : renforcer la vérification, par exemple en y affectant une
+     partie du temps de la saisie, qui a de la capacité en trop. Au-delà de 30 dossiers
+     par jour, le paiement deviendrait la nouvelle contrainte.
+
+limites:
+  - "**La contrainte se déplace.** Une fois levée, une autre étape devient limitante ; la démarche est un cycle, pas une solution définitive."
+  - "**Les systèmes réels sont variables.** Pannes, absences et fluctuations de la demande font que la contrainte change d'un jour à l'autre ; des tampons devant le goulot sont souvent nécessaires."
+  - "**Toutes les contraintes ne sont pas internes.** Le marché (la demande) ou une règle peut être la vraie limite ; produire plus ne sert alors à rien."
+  - "**Le modèle en série est une simplification.** Dans un réseau d'étapes parallèles et de retours, identifier la contrainte demande des mesures, pas seulement un schéma."
+
+associes:
+  - {id: optimisation-locale, relation: "améliorer une étape sans effet global"}
+  - {id: effet-levier, relation: "agir là où l'effet est maximal"}
+  - {id: rendements-decroissants, relation: "l'effort inutile hors du goulot"}
+  - {id: premiers-principes, relation: "chercher ce qui limite vraiment"}
+  - {id: goodhart, relation: "indicateurs locaux trompeurs"}
+
+sources: [goldratt-cox-1984]

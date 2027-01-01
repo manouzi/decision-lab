@@ -1,0 +1,80 @@
+{
+  "dossier": "ex-theo-brun-dossier-theo",
+  "informations": [
+    "Formation : 2 soirs par semaine",
+    "Coût pris en charge en partie"
+  ],
+  "hypotheses": [
+    {
+      "texte": "Théo tiendra le rythme de deux soirs par semaine",
+      "statut": "hypothese"
+    },
+    {
+      "texte": "Les clients paieront un supplément pour l'animation",
+      "statut": "hypothese"
+    }
+  ],
+  "options": [
+    {
+      "id": "o1",
+      "libelle": "S'inscrire"
+    },
+    {
+      "id": "o2",
+      "libelle": "Autoformation en ligne"
+    },
+    {
+      "id": "o3",
+      "libelle": "Reporter d'un an"
+    }
+  ],
+  "raisons": [
+    "Demande des clients",
+    "Cadre qui aide à tenir"
+  ],
+  "risques": [
+    "Surcharge pendant la mission longue"
+  ],
+  "resultat": {
+    "date": "2026-06-03",
+    "description": "Formation terminée. Deux missions d'animation ; supplément limité à 10 %.",
+    "ecart": "Supplément plus faible qu'espéré."
+  },
+  "diagnostic": null,
+  "etiquettes": [],
+  "titre": "Suivre une formation en animation le soir",
+  "date": "2025-10-05",
+  "situation": "Demandes croissantes d'animations courtes ; formation du soir sur 12 semaines.",
+  "option_choisie": "o1",
+  "decision": "S'inscrire à la session d'octobre.",
+  "confiance": "moyenne",
+  "resultats_anticipes": "Formation terminée ; premières missions d'animation au printemps.",
+  "previsions": [
+    {
+      "id": "p1",
+      "evenement": "Formation suivie jusqu'au bout",
+      "probabilite": 0.85,
+      "echeance": "2026-01-15",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "evenement": "Au moins une mission d'animation facturée avant juin",
+      "probabilite": 0.6,
+      "echeance": "2026-06-01",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p3",
+      "evenement": "Supplément facturé d'au moins 15 %",
+      "probabilite": 0.5,
+      "echeance": "2026-06-01",
+      "issue": false,
+      "note": ""
+    }
+  ],
+  "date_reevaluation": "2026-06-01",
+  "fictif": true
+}

@@ -1,0 +1,109 @@
+id: effets-seuil
+titre: Effets de seuil
+famille: systemes
+fictif: true
+accroche: "Longtemps rien ne bouge, puis tout bascule d'un coup, et revenir en arrière coûte bien plus cher."
+
+introduction: |
+  On imagine volontiers que les effets sont proportionnels aux causes : un peu plus de
+  pression, un peu plus de résultat. Beaucoup de systèmes se comportent autrement. Ils
+  encaissent longtemps sans réagir, puis changent brutalement d'état quand une variable
+  franchit un **seuil**. L'eau reste liquide jusqu'à 0 °C ; un lac reste clair jusqu'à un
+  certain niveau de pollution.
+
+explication: |
+  Un [[effet-seuil]] apparaît quand le comportement d'un système change de nature au-delà
+  d'une certaine valeur. Deux familles de travaux l'ont rendu célèbre.
+
+  En écologie, Scheffer et ses coauteurs décrivent des écosystèmes qui possèdent **plusieurs
+  états stables** (un lac clair ou trouble, par exemple) et qui peuvent basculer de l'un à
+  l'autre de façon soudaine [@scheffer-2001]. Deux idées en découlent :
+
+  - **La stabilité apparente trompe.** Le système peut sembler inchangé alors qu'il se
+    rapproche du seuil ; sa capacité à encaisser un choc diminue en silence.
+  - **L'hystérésis** : une fois la bascule faite, revenir aux conditions d'avant ne suffit
+    pas toujours à revenir à l'état d'avant. Il faut souvent aller bien plus loin en sens
+    inverse.
+
+  En sociologie, Granovetter propose un modèle de seuil pour les comportements collectifs :
+  chaque personne rejoint un mouvement si suffisamment d'autres l'ont déjà fait, et ce
+  nombre (son seuil) varie d'une personne à l'autre [@granovetter-1978]. Son exemple
+  célèbre : dans une foule de cent personnes dont les seuils vont de 0 à 99, chacun
+  entraîne le suivant et tout le monde finit par participer ; si une seule personne a un
+  seuil légèrement différent, la chaîne peut se rompre dès le début. Deux foules presque
+  identiques produisent des issues opposées. On ne peut donc pas déduire les préférences
+  moyennes d'une foule de ce qu'elle a fait.
+
+  Les effets de seuil sont souvent liés à des [[boucle-retroaction|boucles de rétroaction]] :
+  au-delà du seuil, une boucle amplificatrice prend le dessus et emporte le système vers
+  un autre état. En pratique, cela invite à surveiller la **distance au seuil** plutôt que
+  l'état actuel, et à traiter avec prudence les extrapolations linéaires. Les seuils
+  réels sont rarement connus avec précision ; leur existence est parfois une hypothèse
+  plausible plutôt qu'un fait mesuré.
+
+illustration:
+  type: courbes
+  legende: "Forme fictive : la réponse du système suit doucement la pression, puis fait un saut au seuil. Avant le saut, rien n'annonce clairement l'ampleur du changement."
+  series:
+    - {libelle: "État du système", formule: seuil}
+  axe_x: "pression exercée"
+  axe_y: "état (unités fictives)"
+  y_min: 0
+
+exemple_professionnel: |
+  Un service fictif d'assistance absorbe une hausse régulière des demandes : les délais
+  s'allongent à peine. Puis, au-delà d'une certaine charge, les clients sans réponse
+  rappellent, ce qui ajoute des appels, qui allongent les délais : l'attente explose en
+  quelques jours. Revenir au niveau de charge d'avant ne suffit pas à vider la file
+  accumulée ; il faut temporairement beaucoup plus de capacité qu'avant la bascule.
+
+exemple_quotidien: |
+  Inès Marchal (fictive) accepte une sollicitation de plus chaque semaine sans que son
+  emploi du temps semble en souffrir. Un jour, une urgence de trop fait tomber toutes ses
+  marges : retards en chaîne, rattrapage le soir, fatigue. Alléger d'une seule sollicitation
+  ne suffit pas à retrouver l'équilibre antérieur.
+
+experience:
+  composant: effets-seuil
+  niveau: simple
+  titre: "La cascade de Granovetter"
+  consigne: |
+    Cent personnes fictives ont chacune un seuil : elles rejoignent un mouvement si au moins
+    ce nombre de personnes y participe déjà. Réglez le seuil moyen et la dispersion des
+    seuils, puis observez la participation finale. Cherchez un réglage où une toute petite
+    modification fait passer de presque personne à presque tout le monde.
+  prediction: "Si l'on augmente légèrement la dispersion des seuils, la participation finale changera-t-elle un peu ou beaucoup ?"
+
+exercice: |
+  Une équipe fictive de dix personnes envisage d'adopter un nouvel outil. Les seuils
+  d'adoption (nombre de collègues qui doivent l'utiliser avant qu'une personne s'y mette)
+  sont : 0, 1, 2, 2, 3, 5, 6, 6, 8, 9.
+
+  1. Combien de personnes finissent par adopter l'outil ?
+  2. Que se passe-t-il si la personne de seuil 0 part en congé ?
+  3. Quelle action minimale débloquerait la situation dans le cas 2 ?
+
+correction: |
+  1. Toute l'équipe. La personne de seuil 0 commence (1 adoptant), ce qui entraîne le
+     seuil 1 (2 adoptants), puis les deux seuils 2 (4), puis le seuil 3 (5), puis le
+     seuil 5 (6), puis les deux seuils 6 (8), puis le seuil 8 (9), enfin le seuil 9 (10).
+  2. Sans personne de seuil 0, personne ne commence : adoption nulle, alors que l'équipe
+     est presque identique.
+  3. Dans le cas 2, il suffit qu'une personne commence (par exemple en étant formée ou
+     chargée d'un premier usage) pour relancer toute la chaîne. Le levier n'est pas de
+     convaincre tout le monde, mais de combler le « trou » dans la distribution des seuils.
+
+limites:
+  - "**Les seuils sont rarement observables.** On les reconstruit après coup ; annoncer un seuil précis à l'avance relève le plus souvent de l'hypothèse."
+  - "**Tout n'est pas à seuil.** Beaucoup de relations sont à peu près proportionnelles ; voir des bascules partout conduit à dramatiser ou à attendre un déclic qui ne viendra pas."
+  - "**Le modèle de Granovetter est très simplifié** : il suppose que chacun voit tout le monde et réagit au seul nombre de participants, sans réseau ni influence différenciée."
+  - "**L'hystérésis n'est pas universelle.** Certains systèmes reviennent facilement à leur état antérieur ; il faut l'établir au cas par cas."
+
+associes:
+  - {id: boucles-retroaction, relation: "changement de boucle dominante"}
+  - {id: resilience, relation: "distance au seuil"}
+  - {id: dependance-chemin, relation: "l'histoire décide de l'état"}
+  - {id: reversibilite, relation: "revenir coûte plus cher"}
+  - {id: emergence, relation: "bascule collective"}
+
+sources: [scheffer-2001, granovetter-1978]

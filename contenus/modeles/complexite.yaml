@@ -1,0 +1,111 @@
+id: complexite
+titre: Complexité
+famille: systemes
+fictif: true
+accroche: "Quand les interactions se multiplient plus vite que les éléments, le tout devient difficile à prévoir."
+
+introduction: |
+  Un système **compliqué** (une montre, un avion) a beaucoup de pièces, mais on peut le
+  démonter, comprendre chaque pièce et prévoir le tout. Un système **complexe** (une
+  économie, un écosystème, une grande organisation) est fait d'éléments qui interagissent
+  et s'adaptent les uns aux autres : comprendre chaque élément ne suffit plus à prévoir
+  le comportement d'ensemble.
+
+explication: |
+  Il n'existe pas de définition unique de la [[complexite]] : Melanie Mitchell rappelle que
+  les chercheurs en proposent de nombreuses mesures, aucune ne faisant consensus, et retient
+  plutôt des traits communs aux systèmes complexes : beaucoup d'éléments en interaction,
+  pas de contrôle central, des comportements collectifs difficiles à déduire des règles
+  individuelles, une capacité d'adaptation [@mitchell-2009].
+
+  Une source simple de complexité est **la croissance des interactions**. Avec *n*
+  éléments, il existe *n(n − 1)/2* paires possibles : 10 éléments donnent 45 paires,
+  100 éléments en donnent 4 950. Le nombre d'éléments est multiplié par dix, celui des
+  interactions par plus de cent. Chaque interaction est une occasion de conflit,
+  d'incompréhension ou d'effet inattendu.
+
+  Herbert Simon a proposé une réponse célèbre dans *The Architecture of Complexity* : les
+  systèmes complexes qui durent sont souvent **hiérarchiques et presque décomposables**
+  [@simon-1962]. Ils sont faits de sous-ensembles dont les interactions internes sont fortes
+  et les interactions externes faibles. Sa parabole des deux horlogers l'illustre : celui
+  qui assemble ses montres en sous-ensembles stables perd peu de travail à chaque
+  interruption, celui qui monte tout d'un bloc doit recommencer.
+
+  Une autre source est la **sensibilité aux conditions initiales**. Lorenz a montré qu'un
+  modèle météorologique très simple, parfaitement déterministe, pouvait diverger
+  complètement à partir de conditions de départ presque identiques [@lorenz-1963]. Connaître
+  les règles ne garantit donc pas de pouvoir prévoir.
+
+  En pratique, on peut interpréter ces idées comme trois conseils : **limiter les
+  interactions inutiles** (modules, interfaces claires), **préférer l'expérimentation à la
+  planification détaillée** quand le système réagit de façon imprévisible, et **se méfier
+  des prévisions précises** sur un système complexe. Ces conseils sont des heuristiques,
+  pas des lois ; certains systèmes très interconnectés restent prévisibles, et certains
+  systèmes simples ne le sont pas.
+
+illustration:
+  type: courbes
+  legende: "Nombre de paires possibles n(n − 1)/2 comparé au nombre d'éléments n : les interactions croissent beaucoup plus vite que les éléments."
+  series:
+    - {libelle: "Interactions possibles (paires)", formule: n-carre}
+    - {libelle: "Nombre d'éléments", formule: identite, pointille: true}
+  axe_x: "nombre d'éléments"
+  axe_y: "nombre"
+  y_min: 0
+
+exemple_professionnel: |
+  Une équipe fictive de projet passe de 5 à 15 personnes pour accélérer. Le nombre de
+  binômes possibles passe de 10 à 105 ; les réunions de coordination se multiplient et la
+  livraison ralentit d'abord. Inès Marchal réorganise en trois équipes de cinq, avec une
+  personne de liaison par équipe : moins d'interactions, mais des interfaces plus claires.
+  La coordination redevient gérable.
+
+exemple_quotidien: |
+  Théo Brun (fictif) organise un week-end entre amis. À quatre, tout se décide dans une
+  conversation. À douze, chaque proposition déclenche des contre-propositions et des
+  contraintes croisées. Il finit par découper : un groupe s'occupe du logement, un autre
+  des repas, chacun avec une seule personne qui tranche.
+
+experience:
+  composant: complexite
+  niveau: simple
+  titre: "Les interactions qui explosent"
+  consigne: |
+    Un système fictif compte *n* éléments ; chaque paire d'éléments a une petite
+    probabilité de poser problème. Augmentez *n* et observez le nombre d'interactions et la
+    probabilité qu'au moins une pose problème. Découpez ensuite le système en modules qui
+    ne communiquent que par une interface.
+  prediction: "Avec 40 éléments et 0,5 % de risque par paire, la probabilité d'au moins un problème est-elle plutôt de 10 %, 50 % ou 98 % ?"
+
+exercice: |
+  Un logiciel fictif comprend 20 composants qui peuvent tous appeler tous les autres.
+  L'équipe propose de le réorganiser en 4 modules de 5 composants ; à l'intérieur d'un
+  module, les composants se parlent librement ; entre modules, une seule interface par
+  paire de modules.
+
+  1. Combien d'interactions possibles avant et après la réorganisation ?
+  2. Qu'y gagne-t-on, et que risque-t-on d'y perdre ?
+
+correction: |
+  1. Avant : 20 × 19 / 2 = 190 paires. Après : 4 modules × (5 × 4 / 2) = 40 paires
+     internes, plus 4 × 3 / 2 = 6 interfaces entre modules, soit 46.
+  2. *Gain* : beaucoup moins d'interactions à comprendre et à tester ; un problème reste
+     plus souvent confiné à son module (idée de quasi-décomposabilité de Simon).
+     *Risque* : les interfaces deviennent des points de passage obligés, parfois des
+     goulots ; un mauvais découpage oblige à des contournements. Le découpage est une
+     hypothèse sur la structure du problème, à vérifier à l'usage.
+
+limites:
+  - "**Le mot est flou.** Complexité, complication, chaos, incertitude sont souvent confondus ; il faut préciser ce qui rend un système difficile à prévoir."
+  - "**Compter les paires exagère parfois.** Toutes les interactions possibles ne sont pas actives ; le nombre réel de liens compte plus que le nombre théorique."
+  - "**La complexité n'est pas une excuse.** Dire « c'est complexe » peut dispenser d'analyser ; beaucoup de comportements d'un système complexe restent compréhensibles à une certaine échelle."
+  - "**La modularité a un coût** : interfaces, coordination entre modules, et risque de découpage inadapté."
+
+associes:
+  - {id: emergence, relation: "le tout n'est pas la somme"}
+  - {id: effets-second-ordre, relation: "conséquences inattendues"}
+  - {id: boucles-retroaction, relation: "interactions en boucle"}
+  - {id: resilience, relation: "modularité et propagation"}
+  - {id: effets-reseau, relation: "la valeur des connexions"}
+
+sources: [mitchell-2009, simon-1962, lorenz-1963]

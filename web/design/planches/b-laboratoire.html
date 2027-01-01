@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Planche B — Laboratoire contemporain</title>
+<link rel="stylesheet" href="../polices.css">
+<style>
+  :root { --fond:#f4f5f6; --surface:#ffffff; --encre:#15181c; --encre-2:#50565e; --encre-3:#8a9099;
+          --trait:#e0e3e7; --accent:#2f4fd6; --accent-2:#0f8a7a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fond); color:var(--encre); font-family:"IBM Plex Sans"; font-size:14px; line-height:1.45; }
+  .barre { height:52px; display:flex; align-items:center; gap:28px; padding:0 20px; background:var(--surface); border-bottom:1px solid var(--trait); }
+  .barre b { font-weight:600; letter-spacing:-.01em; }
+  .barre nav { display:flex; gap:4px; }
+  .barre nav a { padding:6px 12px; border-radius:6px; color:var(--encre-2); }
+  .barre nav a.actif { background:#eef1fd; color:var(--accent); font-weight:500; }
+  .mono { font-family:"IBM Plex Mono"; font-size:12px; color:var(--encre-3); }
+  .grille { display:grid; grid-template-columns: 1fr 1fr 320px; gap:16px; padding:20px; }
+  .bloc { background:var(--surface); border:1px solid var(--trait); border-radius:8px; padding:16px; }
+  h1 { font-size:24px; font-weight:600; letter-spacing:-.015em; margin:0 0 4px; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--encre-2); margin:0 0 12px; font-weight:500; }
+  .kpi { font-family:"IBM Plex Mono"; font-size:28px; }
+  .curseur { height:4px; background:var(--trait); border-radius:2px; position:relative; margin:18px 0; }
+  .curseur i { position:absolute; left:0; width:62%; height:4px; background:var(--accent); border-radius:2px; }
+  .curseur s { position:absolute; left:62%; top:-6px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:#fff; border:2px solid var(--accent); }
+  .st { display:inline-flex; gap:6px; align-items:center; font-size:12px; padding:2px 8px; border-radius:4px; border:1px solid var(--trait); margin:2px; }
+  .bouton { display:inline-block; padding:8px 14px; border-radius:6px; background:var(--accent); color:#fff; font-weight:500; }
+</style>
+</head>
+<body>
+  <div class="barre"><b>Decision Lab</b><nav><a>Ateliers</a><a class="actif">Simulation</a><a>Carte</a><a>Bibliothèque</a><a>Dossiers</a></nav><span class="mono" style="margin-left:auto">PLANCHE B · LABORATOIRE CONTEMPORAIN</span></div>
+  <div class="grille">
+    <div class="bloc" style="grid-column:1/3">
+      <span class="mono">DOSSIER 01 · FICTIF</span>
+      <h1>Répartition du temps : 10 000 trajectoires simulées</h1>
+      <p style="color:var(--encre-2);max-width:60ch">Distribution des heures de projet livrées à 12 mois. Graine 12345. Les quantiles dépendent d'hypothèses sur la fatigue, marquées « intuition ».</p>
+      <svg viewBox="0 0 800 260" width="100%">
+        <g fill="#2f4fd6">
+          <rect x="40" y="220" width="30" height="20" opacity=".35"/><rect x="74" y="190" width="30" height="50" opacity=".5"/><rect x="108" y="150" width="30" height="90" opacity=".65"/>
+          <rect x="142" y="100" width="30" height="140"/><rect x="176" y="60" width="30" height="180"/><rect x="210" y="40" width="30" height="200"/>
+          <rect x="244" y="70" width="30" height="170"/><rect x="278" y="110" width="30" height="130"/><rect x="312" y="150" width="30" height="90" opacity=".65"/>
+          <rect x="346" y="185" width="30" height="55" opacity=".5"/><rect x="380" y="205" width="30" height="35" opacity=".35"/><rect x="414" y="222" width="30" height="18" opacity=".35"/>
+          <rect x="448" y="230" width="30" height="10" opacity=".35"/><rect x="482" y="234" width="30" height="6" opacity=".35"/>
+        </g>
+        <line x1="30" y1="240" x2="780" y2="240" stroke="#15181c"/>
+        <line x1="225" y1="20" x2="225" y2="240" stroke="#15181c" stroke-dasharray="3 3"/><text x="232" y="28" font-family="IBM Plex Mono" font-size="11">médiane 212 h</text>
+        <g font-family="IBM Plex Mono" font-size="11" fill="#8a9099"><text x="40" y="256">0</text><text x="200" y="256">200</text><text x="370" y="256">400</text><text x="540" y="256">600 h</text></g>
+      </svg>
+    </div>
+    <div class="bloc">
+      <h2>Paramètres</h2>
+      <div>Part du temps en apprentissage <span class="mono" style="float:right">62 %</span></div>
+      <div class="curseur"><i></i><s></s></div>
+      <div>Horizon <span class="mono" style="float:right">12 mois</span></div>
+      <div class="curseur"><i style="width:40%"></i><s style="left:40%"></s></div>
+      <h2 style="margin-top:24px">Statuts</h2>
+      <span class="st">■ Fait</span><span class="st">● Observation</span><span class="st">◆ Hypothèse</span><span class="st">○ Intuition</span>
+      <div style="margin-top:24px"><span class="bouton">Relancer la simulation</span></div>
+    </div>
+    <div class="bloc"><h2>P10</h2><div class="kpi">118 h</div></div>
+    <div class="bloc"><h2>P90</h2><div class="kpi">344 h</div></div>
+    <div class="bloc"><h2>Maillon faible</h2><div>Fatigue → projets</div><span class="mono">INTUITION</span></div>
+  </div>
+</body>
+</html>

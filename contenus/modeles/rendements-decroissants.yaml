@@ -1,0 +1,107 @@
+id: rendements-decroissants
+titre: Rendements décroissants
+famille: decision
+fictif: true
+accroche: "Chaque unité d'effort supplémentaire rapporte moins que la précédente : savoir s'arrêter est une compétence."
+
+introduction: |
+  Les premières heures de révision font beaucoup progresser ; la dixième heure de la même
+  journée beaucoup moins. Quand on ajoute toujours plus d'un même facteur (temps, argent,
+  engrais, personnes) en gardant les autres fixes, le **gain supplémentaire** finit par
+  diminuer. C'est la loi des **rendements décroissants**.
+
+explication: |
+  L'idée vient de l'économie agricole. Ricardo l'utilise dans sa théorie de la rente : mettre
+  en culture des terres moins fertiles, ou ajouter du capital et du travail sur la même
+  terre, rapporte de moins en moins [@ricardo-1817]. Marshall en fait un outil général de
+  l'analyse à la marge : ce qui compte pour décider n'est pas le rendement moyen, mais ce
+  que rapporte **la dernière unité** ajoutée [@marshall-1890].
+
+  Trois distinctions évitent les contresens :
+
+  - **Décroissant ne veut pas dire négatif.** Le total continue souvent d'augmenter ; c'est
+    l'augmentation qui se réduit. Il existe cependant des cas où l'on dépasse un maximum
+    et où le total baisse (trop d'engrais, trop de réunions).
+  - **La loi suppose les autres facteurs fixes.** Ajouter des cuisiniers dans une cuisine de
+    taille fixe rapporte de moins en moins ; agrandir aussi la cuisine change le problème.
+  - **Elle s'oppose aux rendements croissants**, où chaque unité rapporte plus que la
+    précédente (effets d'apprentissage, [[effets-reseau]]). Les deux coexistent souvent :
+    croissants au début, décroissants ensuite.
+
+  La conséquence pratique est une règle d'arrêt : **continuer tant que le gain marginal
+  dépasse le coût marginal**, y compris le [[cout-opportunite]] de l'effort. Au-delà,
+  l'unité suivante coûte plus qu'elle ne rapporte, même si le total progresse encore.
+  C'est aussi pourquoi, lorsque plusieurs activités ont des rendements décroissants, la
+  meilleure répartition est souvent un mélange plutôt qu'un tout-ou-rien.
+
+  Une difficulté fréquente : la courbe réelle est rarement connue. On peut l'estimer en
+  observant l'effet des dernières unités plutôt que le bilan global, qui masque le
+  ralentissement. Le perfectionnisme peut être interprété comme une insensibilité aux
+  rendements décroissants : les derniers pourcentages de qualité coûtent souvent autant
+  que tout le reste.
+
+illustration:
+  type: courbes
+  legende: "Forme fictive : le gain total (trait plein) continue de monter, mais le gain apporté par chaque unité supplémentaire (pointillés) diminue sans cesse."
+  series:
+    - {libelle: "Gain total", formule: concave}
+    - {libelle: "Gain de la dernière unité", formule: concave-marginale, pointille: true}
+  axe_x: "unités d'effort"
+  axe_y: "gain (unités fictives)"
+  y_min: 0
+
+exemple_professionnel: |
+  Une équipe fictive de support relit chaque réponse avant envoi. Une relecture supprime la
+  plupart des erreurs ; une deuxième en rattrape quelques-unes ; une troisième presque
+  aucune, mais retarde toutes les réponses. Inès Marchal, qui pilote l'équipe, décide de
+  garder une relecture systématique et une seconde seulement pour les réponses sensibles :
+  le gain de la troisième ne justifie plus son coût.
+
+exemple_quotidien: |
+  Théo Brun (fictif) compare des téléviseurs depuis trois semaines. Les deux premiers soirs
+  lui ont évité un mauvais achat ; les suivants ne changent plus son choix qu'à la marge,
+  alors que le temps passé continue de s'accumuler. Le bon moment pour s'arrêter était
+  passé depuis longtemps.
+
+experience:
+  composant: rendements-decroissants
+  niveau: simple
+  titre: "Où s'arrêter ?"
+  consigne: |
+    Chaque heure de travail sur un dossier fictif rapporte un gain qui décroît. Réglez
+    l'intérêt du dossier, la vitesse de saturation et le coût d'une heure (ce que vous
+    pourriez faire d'autre). Le graphique montre le gain de chaque heure ; cherchez le
+    point où il passe sous le coût.
+  prediction: "Si le coût d'une heure double, faut-il s'arrêter deux fois plus tôt, un peu plus tôt, ou beaucoup plus tôt ?"
+
+exercice: |
+  Vous préparez un examen. La première heure de révision d'un chapitre vous fait gagner
+  environ 4 points, la deuxième 2, la troisième 1, la quatrième 0,5. Une heure sur un autre
+  chapitre jamais révisé rapporterait environ 3 points.
+
+  1. Combien d'heures consacrer au premier chapitre avant de passer au suivant ?
+  2. Qu'est-ce qui change si l'autre chapitre ne rapportait qu'un point par heure ?
+
+correction: |
+  1. Une heure, puis passer au chapitre suivant. La deuxième heure rapporterait 2 points
+     alors qu'une heure ailleurs en rapporte environ 3 : son coût d'opportunité dépasse son
+     gain. Le second chapitre a lui aussi des rendements décroissants ; quand ses heures
+     suivantes rapporteront moins de 2 points, revenir au premier redeviendra intéressant.
+  2. Avec un point par heure ailleurs, les deux premières heures (4 et 2 points) valent la
+     peine, la troisième (1 point) est équivalente et la quatrième (0,5) ne vaut plus la
+     peine. La règle est la même : comparer le gain de l'heure suivante à ce qu'elle
+     rapporterait ailleurs.
+
+limites:
+  - "**La courbe est rarement connue.** On l'estime a posteriori ; décider « à la marge » suppose d'observer l'effet des dernières unités, ce qui n'est pas toujours possible."
+  - "**Les rendements peuvent être croissants** au début (apprentissage, masse critique) : s'arrêter trop tôt fait alors manquer le meilleur."
+  - "**Les autres facteurs ne restent pas fixes.** Changer d'outil, d'organisation ou de méthode déplace toute la courbe ; la loi décrit un cadre donné."
+  - "**Certains objectifs sont à seuil** (réussir un examen, passer une norme) : le gain n'est pas continu, et la dernière unité peut valoir beaucoup."
+
+associes:
+  - {id: cout-opportunite, relation: "le coût de l'unité suivante"}
+  - {id: effets-reseau, relation: "le cas inverse : rendements croissants"}
+  - {id: loi-contraintes, relation: "améliorer ce qui ne limite plus"}
+  - {id: marge-securite, relation: "combien de marge suffit"}
+
+sources: [ricardo-1817, marshall-1890]

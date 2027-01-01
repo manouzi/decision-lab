@@ -1,0 +1,100 @@
+{
+  "dossier": "ex-theo-brun-dossier-theo",
+  "informations": [
+    "Aide locale à l'achat disponible",
+    "Garage à vélos fermé sur place"
+  ],
+  "hypotheses": [
+    {
+      "texte": "Le trajet à vélo prendra moins de 35 minutes",
+      "statut": "observation"
+    },
+    {
+      "texte": "Théo roulera aussi l'hiver",
+      "statut": "intuition"
+    }
+  ],
+  "options": [
+    {
+      "id": "o1",
+      "libelle": "Acheter un vélo électrique"
+    },
+    {
+      "id": "o2",
+      "libelle": "Louer trois mois d'abord"
+    },
+    {
+      "id": "o3",
+      "libelle": "Garder les transports"
+    }
+  ],
+  "raisons": [
+    "Décision réversible",
+    "Tester l'hiver avant d'investir"
+  ],
+  "risques": [
+    "Vol",
+    "Pluie"
+  ],
+  "resultat": {
+    "date": "2026-02-02",
+    "description": "Trajet moyen de 31 minutes, vélo acheté en juillet. En janvier, transports en commun la plupart du temps.",
+    "ecart": "L'usage hivernal a été surestimé."
+  },
+  "diagnostic": {
+    "reponses": {
+      "resultat": "partiel",
+      "meme_decision": "oui",
+      "hypothese_fausse": "oui",
+      "element_connaissable": "oui",
+      "element_ignore": "non",
+      "erreur_raisonnement": "non",
+      "contexte_change": "non",
+      "hasard": "non"
+    },
+    "hypotheses_fausses": [
+      1
+    ],
+    "categories_retenues": [
+      "hypothese_incorrecte"
+    ],
+    "lecon": "Une intuition sur ses propres habitudes mérite un essai, pas une prévision à 50 %.",
+    "date": "2026-02-02"
+  },
+  "etiquettes": [],
+  "titre": "Passer au vélo à assistance électrique",
+  "date": "2025-04-10",
+  "situation": "Trajets de 9 km vers l'atelier partagé ; transports en commun souvent perturbés.",
+  "option_choisie": "o2",
+  "decision": "Louer trois mois avant d'acheter.",
+  "confiance": "forte",
+  "resultats_anticipes": "Trajets plus réguliers ; achat probable après l'essai.",
+  "previsions": [
+    {
+      "id": "p1",
+      "evenement": "Trajet moyen inférieur à 35 minutes",
+      "probabilite": 0.8,
+      "echeance": "2025-07-10",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "evenement": "Achat du vélo à l'issue de la location",
+      "probabilite": 0.7,
+      "echeance": "2025-07-31",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p3",
+      "evenement": "Au moins 3 trajets par semaine en janvier",
+      "probabilite": 0.5,
+      "echeance": "2026-01-31",
+      "issue": false,
+      "note": ""
+    }
+  ],
+  "date_reevaluation": "2025-07-10",
+  "fictif": true
+}

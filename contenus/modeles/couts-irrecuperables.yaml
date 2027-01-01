@@ -1,0 +1,109 @@
+id: couts-irrecuperables
+titre: Coûts irrécupérables
+famille: biais
+fictif: true
+accroche: "Ce qui est dépensé est dépensé : seul l'avenir doit décider."
+
+introduction: |
+  Un **coût irrécupérable** est une dépense passée qu'aucune décision future ne peut faire
+  revenir : l'argent, le temps ou l'effort déjà investis. En bonne logique, il ne devrait pas
+  peser sur le choix de continuer ou d'arrêter, qui ne dépend que de ce qui reste à gagner et
+  à dépenser. Pourtant, « on a déjà tant investi » est l'un des arguments les plus puissants
+  pour poursuivre un projet qui ne le mérite plus.
+
+explication: |
+  Le raisonnement correct compare les options **à partir d'aujourd'hui** : ce que chaque
+  option rapportera encore, moins ce qu'elle coûtera encore. Les dépenses passées sont les
+  mêmes quelle que soit l'option choisie ; elles s'annulent dans la comparaison.
+
+  L'**effet des coûts irrécupérables** est la tendance à poursuivre un engagement parce que
+  l'on y a déjà investi. Richard Thaler l'a intégré à une théorie descriptive du choix du
+  consommateur, parmi les écarts systématiques au modèle économique standard [@thaler-1980].
+  Arkes et Blumer l'ont étudié par une série d'expériences. La plus connue se déroule dans
+  un théâtre universitaire : des acheteurs d'abonnements ont reçu, au hasard, une réduction
+  ou non. Pendant la première partie de la saison, ceux qui avaient payé le prix plein sont
+  venus plus souvent aux représentations [@arkes-blumer-1985]. Les auteurs l'interprètent
+  comme un désir de **ne pas paraître gaspiller**.
+
+  Barry Staw a décrit un phénomène voisin, l'**[[escalade-engagement|escalade de
+  l'engagement]]** : des participants qui se sentaient personnellement responsables d'une
+  décision initiale ayant mal tourné y consacraient ensuite davantage de ressources que
+  ceux qui ne l'étaient pas [@staw-1976]. Se justifier à ses propres yeux, et aux yeux des
+  autres, pousse à « redoubler la mise ».
+
+  Plusieurs mécanismes se combinent (interprétations, discutées dans la littérature) :
+
+  - l'**aversion aux pertes** : arrêter transforme une dépense en perte certaine et visible ;
+  - la **cohérence** et la réputation : abandonner revient à admettre une erreur ;
+  - l'**espoir** : le prochain investissement sera peut-être celui qui fait tout basculer.
+
+  Nuance importante : le passé reste **informatif**. Si l'on a déjà beaucoup dépensé sans
+  avancer, c'est souvent un indice que le reste coûtera plus que prévu. Il faut utiliser ce
+  que le passé **apprend**, pas ce qu'il a **coûté**. Une question aide : « Si je n'avais rien
+  investi jusqu'ici, lancerais-je ce projet aujourd'hui, dans son état actuel ? »
+
+illustration:
+  type: barres
+  legende: "Projet fictif (en milliers d'euros) : continuer coûtera encore 80 pour rapporter 60 ; arrêter ne coûte plus rien. Les 100 déjà dépensés sont perdus dans les deux cas. Comparé depuis aujourd'hui, arrêter vaut mieux, quel que soit le montant déjà dépensé."
+  unite: "gain à partir d'aujourd'hui (k€)"
+  series:
+    - {libelle: "Continuer : 60 − 80", valeur: -20}
+    - {libelle: "Arrêter", valeur: 0}
+    - {libelle: "Déjà dépensé (les deux cas)", valeur: -100}
+
+exemple_professionnel: |
+  L'Atelier Ferrand (fictif) développe depuis deux ans un logiciel interne de planification.
+  Un outil du marché ferait désormais la même chose pour bien moins cher. En réunion, un
+  argument revient : « On ne va pas jeter deux ans de travail. » La comparaison juste porte
+  sur l'avenir : coût restant du développement et de la maintenance, contre coût de l'outil
+  et de la migration. Ce qui a été appris (les besoins réels, les cas particuliers) reste
+  utile dans les deux options.
+
+exemple_quotidien: |
+  Inès (fictive) a payé une place de concert. Le jour venu, elle est fatiguée et il pleut à
+  verse. « Je l'ai payée, j'y vais. » Mais l'argent est dépensé qu'elle y aille ou non ; la
+  seule question est de savoir si elle préfère ce soir le concert sous la pluie ou la soirée
+  chez elle.
+
+experience:
+  composant: couts-irrecuperables
+  niveau: simple
+  titre: "Continuer ou arrêter ?"
+  consigne: |
+    Un projet fictif a déjà coûté une certaine somme. Réglez les dépenses passées, le coût
+    restant, le gain espéré et sa probabilité. Le graphique compare les deux options, d'abord
+    à partir d'aujourd'hui, puis en bilan total. Faites varier uniquement les dépenses passées
+    et regardez si la meilleure décision change.
+  prediction: "Si les dépenses passées passent de 50 à 500, la meilleure décision peut-elle changer ?"
+
+exercice: |
+  Une collectivité fictive a dépensé 2 millions d'euros pour préparer un projet de
+  piscine. Une étude révèle que la fréquentation sera bien plus faible que prévu : le coût
+  restant (6 millions) dépasse désormais l'utilité attendue. Un élu déclare : « Abandonner,
+  ce serait gaspiller 2 millions. » Analysez l'argument, puis dites ce que les 2 millions
+  déjà dépensés peuvent légitimement apprendre.
+
+correction: |
+  *L'argument est un effet de coût irrécupérable* : les 2 millions sont dépensés dans les
+  deux cas. Poursuivre n'en récupère rien ; cela ajoute 6 millions pour une utilité
+  inférieure. Le vrai gaspillage serait de dépenser ces 6 millions.
+
+  *Ce que le passé apprend légitimement* : les études déjà payées ont produit de
+  l'information (fréquentation, coûts réels) qui sert à décider ; certains actifs
+  (terrain, plans) peuvent être réutilisés ou revendus, et leur valeur **actuelle** entre
+  dans la comparaison. L'écart entre le prévu et le réel invite aussi à revoir la méthode
+  de prévision des prochains projets.
+
+limites:
+  - "**Le passé est aussi de l'information.** Ignorer le coût n'autorise pas à ignorer ce qu'il a révélé (dérive des coûts, difficulté réelle)."
+  - "**Tout n'est pas irrécupérable** : une partie des investissements peut avoir une valeur de revente ou de réemploi, qui compte dans la décision."
+  - "**La réputation peut être un coût réel.** Abandonner a parfois des conséquences futures (crédibilité, engagements pris) : elles doivent être comptées comme des coûts à venir, pas comme le passé."
+  - "**La persévérance a parfois raison** : beaucoup de réussites sont passées par des phases décourageantes ; le modèle exige une estimation honnête de l'avenir, pas l'abandon au premier obstacle."
+
+associes:
+  - {id: cout-opportunite, relation: "comparer les options à venir"}
+  - {id: biais-confirmation, relation: "défendre son choix"}
+  - {id: erreur-planification, relation: "le reste coûtera plus"}
+  - {id: reversibilite, relation: "savoir arrêter"}
+
+sources: [thaler-1980, arkes-blumer-1985, staw-1976]

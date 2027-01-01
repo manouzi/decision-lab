@@ -1,0 +1,109 @@
+id: emergence
+titre: Émergence
+famille: systemes
+fictif: true
+accroche: "Des règles individuelles simples peuvent produire un résultat collectif que personne n'a voulu."
+
+introduction: |
+  Une nuée d'oiseaux dessine des formes dans le ciel sans chef d'orchestre ; un
+  embouteillage se forme sans accident ; un sentier se creuse dans une pelouse parce que
+  chacun emprunte le raccourci des autres. Dans chaque cas, un motif d'ensemble apparaît à
+  partir de comportements individuels. On parle d'**émergence**.
+
+explication: |
+  Une propriété est dite émergente quand elle apparaît au niveau du collectif sans exister
+  au niveau des éléments, et sans avoir été planifiée par eux. Dans un article célèbre,
+  « More is different », le physicien Philip Anderson soutient que chaque niveau
+  d'organisation fait apparaître des propriétés nouvelles, qui demandent leurs propres
+  concepts : connaître les lois des particules ne suffit pas à reconstruire la chimie,
+  ni la chimie la biologie [@anderson-1972].
+
+  L'exemple le plus connu en sciences sociales vient de Thomas Schelling
+  [@schelling-1978]. Dans son modèle, des individus de deux groupes vivent sur une grille ;
+  chacun déménage si la proportion de voisins de son groupe descend sous un certain
+  niveau. Même quand ce niveau est modéré (chacun accepterait d'être minoritaire dans son
+  voisinage), les déménagements successifs produisent souvent des quartiers fortement
+  homogènes. **Le résultat collectif est beaucoup plus tranché que les préférences
+  individuelles.** Schelling en tire une leçon générale : on ne peut pas déduire les
+  intentions des individus de l'état du collectif, ni l'inverse.
+
+  John Holland décrit l'émergence comme une situation où beaucoup naît de peu : un
+  petit nombre de règles, appliquées localement et de façon répétée, engendre une grande
+  variété de comportements d'ensemble [@holland-1998].
+
+  Trois conséquences pratiques :
+
+  - **Ne pas chercher d'auteur à tout motif.** Un résultat collectif indésirable n'est pas
+    forcément voulu par quelqu'un ; il peut naître d'interactions.
+  - **Agir sur les règles plutôt que sur le résultat.** Pour changer un motif émergent, on
+    modifie les règles locales ou les informations dont disposent les individus.
+  - **Tester avant de généraliser.** Les effets collectifs d'une règle sont difficiles à
+    anticiper ; une simulation ou un essai à petite échelle révèle souvent des surprises.
+
+  Le modèle de Schelling est une démonstration de possibilité : il montre que des
+  préférences modérées **peuvent** suffire à produire une forte ségrégation. Il ne prouve
+  pas que c'est la cause de la ségrégation observée dans une ville réelle, où jouent aussi
+  les prix, les institutions et les discriminations.
+
+illustration:
+  type: chaine
+  legende: "De la règle individuelle au motif collectif, dans l'esprit du modèle de Schelling. Chaque étape est modeste ; le résultat final n'a été voulu par personne."
+  etapes:
+    - {ordre: 0, libelle: "Chacun déménage s'il a trop peu de voisins semblables"}
+    - {ordre: 1, libelle: "Quelques départs isolés"}
+    - {ordre: 2, libelle: "De nouvelles minorités locales apparaissent"}
+    - {ordre: 3, libelle: "Quartiers très homogènes, voulus par personne"}
+
+exemple_professionnel: |
+  Dans une entreprise fictive, chaque salarié choisit librement sa place en open space,
+  avec une légère préférence pour être près d'au moins un collègue de son équipe. Au bout de
+  quelques mois, les équipes se sont regroupées en îlots qui ne se parlent plus. Personne
+  ne l'a décidé ni souhaité. Inès Marchal, qui s'en aperçoit, ne change pas les personnes :
+  elle change une règle (des espaces communs placés entre les îlots).
+
+exemple_quotidien: |
+  Dans un parc fictif, un premier promeneur coupe à travers la pelouse ; l'herbe
+  s'aplatit, le passage devient plus visible, d'autres l'empruntent. En quelques semaines,
+  un sentier net est apparu. Aucun promeneur n'a voulu tracer un chemin.
+
+experience:
+  composant: emergence
+  niveau: simple
+  titre: "La grille de Schelling"
+  consigne: |
+    Deux groupes fictifs occupent une grille. Chaque habitant déménage vers une case libre
+    tant que la part de voisins de son groupe est inférieure à son exigence. Réglez cette
+    exigence et comparez la part de voisins semblables au départ et à l'arrivée.
+  prediction: "Si chacun se contente d'un tiers de voisins semblables, la part finale de voisins semblables sera-t-elle proche d'un tiers, de la moitié, ou bien plus élevée ?"
+
+exercice: |
+  Dans une cantine fictive, chaque élève choisit une table où au moins deux personnes de sa
+  classe sont déjà assises, sinon il en cherche une autre. À la fin de l'année, les tables
+  sont presque entièrement séparées par classe.
+
+  1. Peut-on en conclure que les élèves refusent de se mélanger ?
+  2. Proposez une modification de règle pour obtenir plus de mélange, et son effet possible.
+
+correction: |
+  1. Non. Une préférence modérée (au moins deux camarades) peut suffire à produire une
+     séparation presque complète, comme dans le modèle de Schelling. Le motif collectif ne
+     révèle pas directement les préférences individuelles ; d'autres explications restent
+     possibles et devraient être examinées.
+  2. Par exemple : des tables plus grandes (il devient facile d'avoir deux camarades sans
+     exclure les autres), ou une table attribuée par rotation certains jours. L'effet réel
+     est incertain : la règle locale changée peut produire un autre motif inattendu, d'où
+     l'intérêt d'un essai.
+
+limites:
+  - "**« Émergent » n'est pas une explication.** Le mot nomme le phénomène ; il faut encore décrire les règles et les interactions qui le produisent."
+  - "**Les modèles d'agents démontrent une possibilité**, pas une cause : le modèle de Schelling ne prouve pas ce qui se passe dans une ville réelle."
+  - "**Le niveau d'analyse est un choix.** Ce qui paraît émergent à une échelle peut être piloté à une autre (une règle d'urbanisme, un algorithme de recommandation)."
+
+associes:
+  - {id: complexite, relation: "interactions multiples"}
+  - {id: effets-seuil, relation: "cascades collectives"}
+  - {id: incitations, relation: "règles locales, effets globaux"}
+  - {id: externalites, relation: "l'effet de mes choix sur les autres"}
+  - {id: effets-second-ordre, relation: "conséquences non voulues"}
+
+sources: [anderson-1972, schelling-1978, holland-1998]

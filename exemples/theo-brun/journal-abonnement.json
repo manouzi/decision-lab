@@ -1,0 +1,67 @@
+{
+  "dossier": "ex-theo-brun-dossier-theo",
+  "informations": [
+    "Trois clients intéressés oralement"
+  ],
+  "hypotheses": [
+    {
+      "texte": "Au moins deux clients souscriront",
+      "statut": "hypothese"
+    },
+    {
+      "texte": "Le volume de retouches restera stable",
+      "statut": "hypothese"
+    }
+  ],
+  "options": [
+    {
+      "id": "o1",
+      "libelle": "Forfait mensuel"
+    },
+    {
+      "id": "o2",
+      "libelle": "Carnet prépayé"
+    },
+    {
+      "id": "o3",
+      "libelle": "Garder la facturation à l'unité"
+    }
+  ],
+  "raisons": [
+    "Revenu récurrent",
+    "Moins de facturation"
+  ],
+  "risques": [
+    "Forfait sous-évalué"
+  ],
+  "resultat": null,
+  "diagnostic": null,
+  "etiquettes": [],
+  "titre": "Proposer un forfait mensuel de retouches",
+  "date": "2026-06-10",
+  "situation": "Plusieurs clients demandent de petites retouches régulières, facturées à l'unité.",
+  "option_choisie": "o1",
+  "decision": "Proposer un forfait mensuel à trois clients.",
+  "confiance": "faible",
+  "resultats_anticipes": "Deux forfaits signés à l'automne.",
+  "previsions": [
+    {
+      "id": "p1",
+      "evenement": "Au moins deux forfaits signés",
+      "probabilite": 0.5,
+      "echeance": "2026-12-01",
+      "issue": null,
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "evenement": "Volume de retouches dépassant le forfait chez un client",
+      "probabilite": 0.4,
+      "echeance": "2026-12-01",
+      "issue": null,
+      "note": ""
+    }
+  ],
+  "date_reevaluation": "2026-12-15",
+  "fictif": true
+}

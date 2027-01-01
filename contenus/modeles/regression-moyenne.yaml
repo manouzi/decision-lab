@@ -1,0 +1,97 @@
+id: regression-moyenne
+titre: Régression vers la moyenne
+famille: probabilites
+vedette: true
+fictif: true
+accroche: "Après un exploit, on fait généralement moins bien. Ce n'est pas une punition, c'est du hasard."
+
+introduction: |
+  Quand un résultat dépend à la fois d'une part stable (le talent, la qualité) et d'une part
+  de hasard (la chance du jour), un résultat **extrême** a souvent bénéficié d'une chance
+  extrême. La fois suivante, la chance n'a aucune raison de se répéter : le résultat se
+  rapproche de la moyenne. Aucune cause n'est nécessaire pour expliquer ce retour.
+
+explication: |
+  Francis Galton a décrit le phénomène en 1886 en comparant la taille des parents et celle
+  de leurs enfants : les enfants de parents très grands sont grands, mais en moyenne moins
+  que leurs parents [@galton-1886]. L'histoire du concept est retracée par Stephen Stigler
+  [@stigler-1997].
+
+  Modèle minimal : *score = niveau réel + bruit*, le bruit étant indépendant d'une mesure à
+  l'autre. Si l'on sélectionne les meilleurs scores d'un premier test, on sélectionne à la
+  fois de bons niveaux **et** des bruits favorables. Au second test, le niveau reste, le bruit
+  est retiré au hasard : la moyenne du groupe baisse. Plus la part du bruit est grande, plus
+  la régression est forte. Formellement, si la corrélation entre deux mesures est $\rho$ et que
+  leur relation est linéaire (cas d'une loi normale à deux dimensions), la valeur attendue au
+  second test, **exprimée en écarts-types** par rapport à la moyenne, vaut $\rho$ fois celle
+  du premier.
+
+  Kahneman et Tversky ont montré que l'intuition ignore ce phénomène et invente des causes
+  [@kahneman-tversky-1973]. L'exemple célèbre rapporté par Kahneman : des instructeurs de vol
+  constataient qu'après une critique, les élèves progressaient, et qu'après un éloge, ils
+  régressaient — et en concluaient que la critique marche mieux. La régression vers la
+  moyenne suffit à produire ce constat, quelle que soit l'efficacité réelle des deux
+  attitudes [@kahneman-2011].
+
+  Conséquence décisive : pour évaluer l'effet d'une action appliquée aux cas extrêmes (les
+  pires élèves, les services les moins performants, les patients les plus malades), il faut
+  un **groupe de comparaison**. Sans lui, la régression vers la moyenne passe pour un effet.
+
+illustration:
+  type: courbes
+  legende: "Nuage de points d'une simulation (personnes fictives) : chaque point est une personne, test 1 en abscisse, test 2 en ordonnée. La droite de pente 1 indiquerait des résultats parfaitement reproduits ; la tendance réelle est moins pentue."
+  series:
+    - {libelle: "Reproduction parfaite", formule: identite}
+    - {libelle: "Tendance attendue (corrélation 0,5)", formule: regression}
+  axe_x: "test 1 (écart à la moyenne, en écarts-types)"
+  axe_y: "test 2 (écart à la moyenne, en écarts-types)"
+  nuage: {n: 300, correlation: 0.5, graine: 2027}
+
+exemple_professionnel: |
+  Un directeur fictif récompense les trois commerciaux qui ont eu le meilleur trimestre et
+  convoque les trois moins bons. Au trimestre suivant, les premiers baissent, les derniers
+  progressent. Il en conclut que les primes rendent complaisant et que les entretiens
+  motivent. Les données ne permettent pas cette conclusion : une part des écarts d'un
+  trimestre est du hasard (clients, calendrier), et ce hasard ne se répète pas.
+
+exemple_quotidien: |
+  Théo (fictif) essaie un remède contre le mal de dos le jour où la douleur est la pire de
+  l'année. Trois jours plus tard, il va mieux. Le remède a peut-être aidé ; mais une douleur
+  à son maximum a de toute façon tendance à redescendre. On consulte quand ça va le plus mal —
+  exactement le moment où la régression vers la moyenne travaille pour n'importe quel traitement.
+
+experience:
+  composant: regression-moyenne
+  niveau: riche
+  titre: "Les champions du premier test"
+  consigne: |
+    Mille personnes fictives passent deux tests. Chaque score = niveau stable + chance du jour.
+    On sélectionne les 10 % meilleurs au premier test. Prédisez leur moyenne au second test,
+    puis faites varier la part de hasard et observez le recul du groupe sélectionné.
+    La graine du tirage est affichée : la même graine redonne exactement le même résultat.
+  prediction: "Les 10 % meilleurs au test 1 avaient +1,75 écart-type. Quelle sera leur moyenne au test 2, avec autant de hasard que de niveau ?"
+
+exercice: |
+  Une académie fictive met en place un tutorat pour les 50 élèves les plus faibles d'un
+  examen blanc. À l'examen suivant, leur moyenne a progressé de 3 points.
+  (1) Peut-on conclure que le tutorat est efficace ? (2) Que faudrait-il pour le savoir ?
+
+correction: |
+  1. Non. Une partie de la progression est attendue même sans tutorat : les élèves
+     sélectionnés pour leur mauvais score avaient, en moyenne, eu aussi une mauvaise journée.
+  2. Comparer avec un groupe semblable qui n'a pas reçu le tutorat — idéalement tiré au sort
+     parmi les élèves faibles. L'effet du tutorat est l'écart entre les deux progressions,
+     pas la progression brute.
+
+limites:
+  - "**Elle ne dit pas que tout revient à la moyenne.** Le niveau réel persiste ; seule la part due au hasard disparaît. Une vraie amélioration reste possible."
+  - "**Elle suppose un bruit indépendant** d'une mesure à l'autre. Si le niveau lui-même change (apprentissage, fatigue), d'autres effets s'ajoutent."
+  - "**Ce n'est pas une force.** Rien ne « tire » les valeurs vers la moyenne ; c'est un effet de sélection sur des mesures imparfaites."
+
+associes:
+  - {id: pensee-probabiliste, relation: "le hasard dans les résultats"}
+  - {id: biais-survivance, relation: "effet de sélection"}
+  - {id: biais-confirmation, relation: "on invente des causes"}
+  - {id: paradoxe-simpson, relation: "piège statistique voisin"}
+
+sources: [galton-1886, stigler-1997, kahneman-tversky-1973, kahneman-2011]

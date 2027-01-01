@@ -1,0 +1,25 @@
+# Parcours de découverte des modèles mentaux (propriété : pédagogie).
+- id: essentiels
+  titre: "Les huit essentiels"
+  description: "Huit modèles qui changent la façon de voir presque toutes les décisions, chacun avec une expérience approfondie."
+  modeles: [cout-opportunite, effets-second-ordre, boucles-retroaction, croissance-exponentielle, regression-moyenne, raisonnement-bayesien, goodhart, biais-survivance]
+- id: systemes
+  titre: "Penser en systèmes"
+  description: "Des boucles aux seuils : comprendre pourquoi les systèmes se comportent « tout seuls », et où agir."
+  modeles: [boucles-retroaction, croissance-exponentielle, effets-second-ordre, effets-reseau, effets-seuil, dependance-chemin, loi-contraintes, effet-levier, complexite, emergence, resilience]
+- id: incertitude
+  titre: "Décider dans l'incertitude"
+  description: "Raisonner en probabilités, se méfier des données trompeuses, se protéger de ce que l'on ne sait pas."
+  modeles: [pensee-probabiliste, raisonnement-bayesien, regression-moyenne, biais-survivance, paradoxe-simpson, marge-securite, reversibilite, erreur-planification]
+- id: humains
+  titre: "Quand les autres décident aussi"
+  description: "Incitations, agents, jeux et effets sur les tiers : les comportements répondent aux règles."
+  modeles: [incitations, goodhart, principal-agent, theorie-jeux, externalites, effets-second-ordre]
+- id: pieges
+  titre: "Les pièges du jugement"
+  description: "Les erreurs les mieux documentées, et ce qui aide réellement à les éviter."
+  modeles: [biais-confirmation, couts-irrecuperables, biais-survivance, erreur-planification, regression-moyenne]
+- id: mieux-choisir
+  titre: "Mieux choisir"
+  description: "Comparer ce qui compte vraiment : coûts cachés, rendements, contraintes, options ouvertes."
+  modeles: [premiers-principes, cout-opportunite, rendements-decroissants, optimisation-locale, loi-contraintes, reversibilite, marge-securite]

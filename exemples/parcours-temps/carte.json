@@ -1,0 +1,652 @@
+{
+ "dossier": null,
+ "titre": "Le temps d'Inès : carte du système",
+ "fictif": true,
+ "description": "Carte des mécanismes supposés de la situation d'Inès Marchal (personnage fictif). Un lien dessiné n'est pas une preuve de causalité.",
+ "noeuds": [
+  {
+   "id": "temps",
+   "type": "ressource",
+   "libelle": "Temps disponible",
+   "description": "10 h par semaine, le soir et le samedi matin.",
+   "statut": "hypothese",
+   "x": 0,
+   "y": 0,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "imprevus",
+   "type": "evenement",
+   "libelle": "Imprévus",
+   "description": "Famille, heures supplémentaires, santé.",
+   "statut": "intuition",
+   "x": 0,
+   "y": -220,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "marge",
+   "type": "variable",
+   "libelle": "Réserve de temps",
+   "description": "Part du temps gardée libre (stratégie « marges »).",
+   "statut": "hypothese",
+   "x": 220,
+   "y": -300,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "stress",
+   "type": "variable",
+   "libelle": "Stress",
+   "description": "Un imprévu qui déborde sur le travail prévu.",
+   "statut": "intuition",
+   "x": 420,
+   "y": -220,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "dispersion",
+   "type": "variable",
+   "libelle": "Activités menées en parallèle",
+   "description": "Nombre d'activités travaillées dans la même semaine.",
+   "statut": "observation",
+   "x": 220,
+   "y": 220,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "perte",
+   "type": "variable",
+   "libelle": "Temps perdu en changements de contexte",
+   "description": "Fragmentation et remise en route.",
+   "statut": "intuition",
+   "x": 420,
+   "y": 300,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "productif",
+   "type": "flux",
+   "libelle": "Heures productives",
+   "description": "Heures réellement efficaces sur une activité.",
+   "statut": "hypothese",
+   "x": 420,
+   "y": 0,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "fatigue",
+   "type": "variable",
+   "libelle": "Fatigue",
+   "description": "Croît avec les heures travaillées.",
+   "statut": "observation",
+   "x": 640,
+   "y": -120,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "lassitude",
+   "type": "variable",
+   "libelle": "Lassitude",
+   "description": "Même activité pendant de longues semaines.",
+   "statut": "intuition",
+   "x": 640,
+   "y": -300,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "energie",
+   "type": "stock",
+   "libelle": "Énergie",
+   "description": "Se vide avec la fatigue, se remplit avec le repos.",
+   "statut": "observation",
+   "x": 860,
+   "y": -200,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "competences",
+   "type": "stock",
+   "libelle": "Compétences",
+   "description": "Statistiques, Python, apprentissage automatique, anglais.",
+   "statut": "hypothese",
+   "x": 640,
+   "y": 160,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "oubli",
+   "type": "flux",
+   "libelle": "Oubli",
+   "description": "Une compétence non entretenue s'érode.",
+   "statut": "fait",
+   "x": 860,
+   "y": 300,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "productivite",
+   "type": "variable",
+   "libelle": "Productivité sur les projets",
+   "description": "Dépend des compétences requises.",
+   "statut": "hypothese",
+   "x": 860,
+   "y": 80,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "avancement",
+   "type": "stock",
+   "libelle": "Avancement des projets",
+   "description": "Certification, application, portfolio.",
+   "statut": "hypothese",
+   "x": 1080,
+   "y": 0,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "echeances",
+   "type": "contrainte",
+   "libelle": "Échéances",
+   "description": "Examen semaine 20, application semaine 40.",
+   "statut": "fait",
+   "x": 1080,
+   "y": -220,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  },
+  {
+   "id": "valeur",
+   "type": "objectif",
+   "libelle": "Valeur créée",
+   "description": "Projets livrés et compétences acquises (pondérations subjectives).",
+   "statut": "intuition",
+   "x": 1300,
+   "y": 80,
+   "groupe": null,
+   "unite": null,
+   "valeur": null,
+   "proprietes": {}
+  }
+ ],
+ "liens": [
+  {
+   "id": "l1",
+   "source": "temps",
+   "cible": "productif",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "forte",
+   "delai": null,
+   "hypothese": "Sans temps, aucune heure productive.",
+   "confiance": "forte",
+   "statut": "demontre",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l2",
+   "source": "imprevus",
+   "cible": "productif",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Un imprévu prend des heures au travail prévu.",
+   "confiance": "moyenne",
+   "statut": "observation",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l3",
+   "source": "imprevus",
+   "cible": "stress",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Un imprévu qui déborde désorganise la semaine.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l4",
+   "source": "marge",
+   "cible": "stress",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "La réserve absorbe les imprévus sans toucher au plan.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l5",
+   "source": "marge",
+   "cible": "productif",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "La réserve non utilisée n'est pas travaillée.",
+   "confiance": "forte",
+   "statut": "demontre",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l6",
+   "source": "marge",
+   "cible": "energie",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "faible",
+   "delai": {
+    "valeur": 1,
+    "unite": "semaines"
+   },
+   "hypothese": "La réserve inutilisée sert au repos.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l7",
+   "source": "stress",
+   "cible": "energie",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Le stress fatigue davantage que les heures elles-mêmes.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l8",
+   "source": "dispersion",
+   "cible": "perte",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Chaque activité de plus coûte une remise en route.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l9",
+   "source": "perte",
+   "cible": "productif",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Le temps perdu n'est pas productif.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l10",
+   "source": "productif",
+   "cible": "fatigue",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Travailler fatigue.",
+   "confiance": "moyenne",
+   "statut": "observation",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l11",
+   "source": "fatigue",
+   "cible": "energie",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "forte",
+   "delai": null,
+   "hypothese": "La fatigue vide l'énergie.",
+   "confiance": "moyenne",
+   "statut": "observation",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l12",
+   "source": "energie",
+   "cible": "productif",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Fatiguée, une heure rapporte moins.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l13",
+   "source": "dispersion",
+   "cible": "lassitude",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "faible",
+   "delai": null,
+   "hypothese": "La variété limite la lassitude.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l14",
+   "source": "lassitude",
+   "cible": "energie",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "faible",
+   "delai": {
+    "valeur": 2,
+    "unite": "semaines"
+   },
+   "hypothese": "La monotonie use.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l15",
+   "source": "productif",
+   "cible": "competences",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "On apprend en étudiant et en pratiquant.",
+   "confiance": "moyenne",
+   "statut": "observation",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l16",
+   "source": "dispersion",
+   "cible": "oubli",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "faible",
+   "delai": null,
+   "hypothese": "Toucher à tout entretient un peu tout.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l17",
+   "source": "oubli",
+   "cible": "competences",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "moyenne",
+   "delai": {
+    "valeur": 4,
+    "unite": "semaines"
+   },
+   "hypothese": "Une compétence non pratiquée s'érode.",
+   "confiance": "forte",
+   "statut": "demontre",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l18",
+   "source": "competences",
+   "cible": "productivite",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Mieux on maîtrise, plus on avance vite.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l19",
+   "source": "productivite",
+   "cible": "avancement",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Une heure compétente fait plus avancer.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l20",
+   "source": "productif",
+   "cible": "avancement",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "forte",
+   "delai": null,
+   "hypothese": "Les projets avancent avec les heures.",
+   "confiance": "moyenne",
+   "statut": "observation",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l21",
+   "source": "avancement",
+   "cible": "dispersion",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Un projet livré libère une place : moins d'activités ouvertes.",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l22",
+   "source": "avancement",
+   "cible": "valeur",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "forte",
+   "delai": null,
+   "hypothese": "Un projet livré crée de la valeur.",
+   "confiance": "faible",
+   "statut": "hypothese",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l23",
+   "source": "competences",
+   "cible": "valeur",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Les compétences acquises ont une valeur propre.",
+   "confiance": "faible",
+   "statut": "hypothese",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l24",
+   "source": "echeances",
+   "cible": "valeur",
+   "type": "causal",
+   "polarite": -1,
+   "intensite": "moyenne",
+   "delai": null,
+   "hypothese": "Un projet livré en retard vaut moins.",
+   "confiance": "faible",
+   "statut": "hypothese",
+   "justification": "Mécanisme représenté dans la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": true
+   }
+  },
+  {
+   "id": "l25",
+   "source": "echeances",
+   "cible": "stress",
+   "type": "causal",
+   "polarite": 1,
+   "intensite": "faible",
+   "delai": null,
+   "hypothese": "L'échéance qui approche met la pression (non représenté dans la simulation).",
+   "confiance": "faible",
+   "statut": "incertain",
+   "justification": "Mécanisme plausible, absent de la simulation.",
+   "source_ref": null,
+   "proprietes": {
+    "dans_modele": false
+   }
+  }
+ ]
+}

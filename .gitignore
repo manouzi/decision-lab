@@ -1,0 +1,43 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# JavaScript
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Données locales de l'utilisateur : jamais versionnées
+donnees/
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+*.db-wal
+*.db-shm
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Worktrees et réglages locaux de Claude Code
+.worktrees/
+.claude/worktrees/
+.claude/settings.local.json
+
+# Divers
+*.log
+*.pid
+.DS_Store
+
+# Bibliothèque HTML générée
+docs/site/
+
+# Captures d’écran de travail
+captures/tmp/

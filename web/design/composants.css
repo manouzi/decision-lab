@@ -1,0 +1,239 @@
+/* Decision Lab — styles des composants partagés (web/ui/composants.js) et de la coquille.
+   Préfixe dl- : réservé au design system. Les modules stylent leurs propres classes. */
+
+/* ───────── Coquille ───────── */
+.dl-barre {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--hauteur-barre);
+  display: flex; align-items: center; gap: var(--e-5);
+  padding: 0 var(--e-5);
+  background: color-mix(in srgb, var(--fond) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--trait);
+}
+.dl-marque {
+  font-family: var(--police-titre); font-style: italic; font-size: 21px; font-weight: 420;
+  color: var(--encre); text-decoration: none; letter-spacing: -.01em; white-space: nowrap;
+}
+.dl-marque:hover { text-decoration: none; }
+.dl-marque b { font-style: normal; font-weight: 500; }
+.dl-nav { display: flex; gap: var(--e-1); align-items: stretch; height: 100%; }
+.dl-nav-groupe { position: relative; display: flex; align-items: center; }
+.dl-nav-lien {
+  display: inline-flex; align-items: center; gap: 6px; height: 100%;
+  padding: 0 var(--e-3); border: 0; background: none; cursor: pointer;
+  color: var(--encre-2); font-size: var(--taille-2); text-decoration: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: color var(--t-court), border-color var(--t-court);
+}
+.dl-nav-lien:hover { color: var(--encre); text-decoration: none; }
+.dl-nav-lien[aria-current="true"] { color: var(--encre); border-bottom-color: var(--accent-2); }
+.dl-nav-lien .chevron { font-size: 10px; opacity: .6; }
+.dl-menu {
+  position: absolute; top: calc(100% + 1px); left: 0; min-width: 300px;
+  background: var(--surface); border: 1px solid var(--trait); border-top: 2px solid var(--encre);
+  box-shadow: var(--ombre-2); padding: var(--e-2) 0; z-index: 60;
+  animation: dl-apparition var(--t-court) var(--courbe);
+}
+.dl-menu a { display: block; padding: var(--e-2) var(--e-4); color: var(--encre); text-decoration: none; }
+.dl-menu a:hover, .dl-menu a:focus-visible { background: var(--surface-2); }
+.dl-menu a .meta { display: block; }
+.dl-menu-vide { padding: var(--e-2) var(--e-4); color: var(--encre-3); font-size: var(--taille-1); }
+.dl-barre-droite { margin-left: auto; display: flex; gap: var(--e-3); align-items: center; }
+.dl-vue { animation: dl-entree var(--t-moyen) var(--courbe); }
+
+@keyframes dl-entree { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes dl-apparition { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+
+/* ───────── Page et en-tête ───────── */
+.dl-page { max-width: 1240px; margin: 0 auto; padding: var(--e-7) var(--e-6) var(--e-8); }
+.dl-page--large { max-width: none; }
+.dl-page--lecture { max-width: 880px; }
+.dl-entete { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--e-5); align-items: end;
+  padding-bottom: var(--e-5); margin-bottom: var(--e-6); border-bottom: 1px solid var(--trait-fort); }
+.dl-entete--simple { grid-template-columns: minmax(0, 1fr); }
+.dl-entete > div:first-child { text-align: left; }
+.dl-entete h1 { margin: var(--e-2) 0 var(--e-3); }
+.dl-entete .chapeau { margin: 0; }
+.dl-entete-actions { display: flex; gap: var(--e-2); flex-wrap: wrap; }
+
+/* ───────── Panneau : une feuille posée, pas une « carte » ───────── */
+.dl-panneau { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-1); padding: var(--e-5); }
+.dl-panneau--filet { background: none; border: 0; border-top: 1px solid var(--trait-fort); border-radius: 0; padding: var(--e-4) 0 0; }
+.dl-panneau--retrait { background: var(--surface-2); border-color: transparent; }
+.dl-panneau-tete { display: flex; align-items: baseline; gap: var(--e-3); margin-bottom: var(--e-4); }
+.dl-panneau-tete h3 { font-size: 19px; margin: 0; }
+.dl-panneau-tete .meta { margin-left: auto; }
+.dl-panneau + .dl-panneau { margin-top: var(--e-4); }
+
+/* ───────── Champs ───────── */
+.dl-champ { display: grid; gap: 6px; margin-bottom: var(--e-4); }
+.dl-champ > .dl-libelle { font-size: var(--taille-1); font-weight: 500; color: var(--encre-2); display: flex; justify-content: space-between; gap: var(--e-3); }
+.dl-champ .aide { font-size: var(--taille-0); color: var(--encre-3); line-height: 1.4; }
+.dl-saisie {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--trait); border-radius: var(--r-1);
+  background: var(--surface); color: var(--encre); transition: border-color var(--t-court), box-shadow var(--t-court);
+}
+.dl-saisie:hover { border-color: var(--encre-3); }
+.dl-saisie:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
+textarea.dl-saisie { font-family: var(--police-texte); font-size: 17px; line-height: 1.5; min-height: 5.5em; resize: vertical; }
+select.dl-saisie { appearance: none; padding-right: 28px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--encre-2) 50%), linear-gradient(135deg, var(--encre-2) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+
+/* Curseur : piste fine, valeur en mono, graduation min/max */
+.dl-curseur .valeur { font-family: var(--police-mono); color: var(--encre); font-weight: 500; white-space: nowrap; }
+.dl-curseur input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; cursor: pointer; margin: 0; }
+.dl-curseur input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) 0 var(--p, 50%), var(--trait) var(--p, 50%) 100%); }
+.dl-curseur input[type=range]::-moz-range-track { height: 3px; background: var(--trait); border-radius: 2px; }
+.dl-curseur input[type=range]::-moz-range-progress { height: 3px; background: var(--accent); }
+.dl-curseur input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6.5px;
+  border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); box-shadow: var(--ombre-1); transition: transform var(--t-court); }
+.dl-curseur input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.dl-curseur input[type=range]:active::-webkit-slider-thumb { transform: scale(1.15); }
+.dl-curseur .bornes { display: flex; justify-content: space-between; font-family: var(--police-mono); font-size: 11px; color: var(--encre-3); }
+
+/* ───────── Onglets : filet souligné ───────── */
+.dl-onglets { display: flex; gap: var(--e-5); border-bottom: 1px solid var(--trait); margin-bottom: var(--e-5); overflow-x: auto; }
+.dl-onglet { background: none; border: 0; padding: var(--e-2) 0; cursor: pointer; color: var(--encre-2);
+  border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; transition: color var(--t-court), border-color var(--t-court); }
+.dl-onglet:hover { color: var(--encre); }
+.dl-onglet[aria-selected="true"] { color: var(--encre); border-bottom-color: var(--accent); font-weight: 500; }
+
+/* ───────── Boutons ───────── */
+.dl-bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 8px 16px; min-height: 36px; border-radius: var(--r-1); cursor: pointer;
+  border: 1px solid var(--encre); background: var(--encre); color: var(--surface);
+  font-weight: 500; font-size: var(--taille-2); text-decoration: none; white-space: nowrap;
+  transition: background var(--t-court), color var(--t-court), border-color var(--t-court), transform var(--t-court);
+}
+.dl-bouton:hover { background: var(--accent); border-color: var(--accent); text-decoration: none; }
+.dl-bouton:active { transform: translateY(1px); }
+.dl-bouton--secondaire { background: transparent; color: var(--encre); border-color: var(--encre-3); }
+.dl-bouton--secondaire:hover { background: var(--surface-2); color: var(--encre); border-color: var(--encre); }
+.dl-bouton--discret { background: transparent; color: var(--accent); border-color: transparent; padding-inline: var(--e-2); }
+.dl-bouton--discret:hover { background: var(--accent-doux); border-color: transparent; }
+.dl-bouton--petit { min-height: 28px; padding: 3px 10px; font-size: var(--taille-1); }
+.dl-bouton[disabled], .dl-bouton[disabled]:hover { /* lisible (≥ 6:1), mais visiblement inactif : fond en retrait, texte secondaire */
+  background: var(--surface-2); color: var(--encre-2); border-color: var(--trait); cursor: not-allowed; transform: none; }
+.dl-bouton--discret[disabled], .dl-bouton--discret[disabled]:hover { background: transparent; border-color: transparent; color: var(--encre-3); }
+
+/* ───────── Badge de statut : glyphe + libellé + teinte ───────── */
+.dl-statut {
+  display: inline-flex; align-items: center; gap: 6px; font-size: var(--taille-0); font-weight: 500;
+  letter-spacing: .02em; color: var(--c); padding: 1px 8px 1px 6px; border: 1px solid currentColor;
+  border-radius: 99px; line-height: 1.6; white-space: nowrap; background: var(--surface);
+}
+.dl-statut svg { flex: none; }
+.dl-statut--compact { border: 0; padding: 0; background: none; }
+.dl-statut .confiance { color: var(--encre-3); font-weight: 400; }
+.dl-statut[data-statut="hypothese"] { border-style: dashed; }
+.dl-statut[data-statut="intuition"], .dl-statut[data-statut="incertain"] { border-style: dotted; }
+
+/* ───────── Bloc hypothèses / limites : la note de bas de calcul ───────── */
+/* Colonnes de 34 à 70 caractères qui se partagent toute la largeur ; maillon faible et graine sur une ligne entière */
+.dl-hypotheses { border-top: 1px solid var(--trait-fort); padding-top: var(--e-3); font-size: var(--taille-1); line-height: 1.5; color: var(--encre-2);
+  display: flex; flex-wrap: wrap; gap: var(--e-3) var(--e-6); width: 100%; }
+.dl-hypotheses > div { flex: 1 1 34ch; max-width: 70ch; }
+.dl-hypotheses > .maillon, .dl-hypotheses > .tech { flex: 1 1 100%; max-width: none; }
+.dl-hypotheses h4 { font-size: var(--taille-0); letter-spacing: .12em; text-transform: uppercase; color: var(--encre-3); margin: 0 0 var(--e-1); font-weight: 500; }
+.dl-hypotheses ul { margin: 0; padding-left: 1.1em; }
+.dl-hypotheses li { margin: 2px 0; }
+.dl-hypotheses li::marker { color: var(--encre-3); }
+.dl-hypotheses .avertissement li::marker { content: "▲  "; color: var(--alerte); font-size: .8em; }
+.dl-hypotheses .tech { font-family: var(--police-mono); font-size: 11.5px; color: var(--encre-3); display: flex; gap: var(--e-5); flex-wrap: wrap; }
+.dl-hypotheses .maillon { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; }
+
+/* ───────── Note ───────── */
+.dl-note { display: grid; grid-template-columns: 20px 1fr; gap: var(--e-2) var(--e-3); padding: var(--e-3) var(--e-4);
+  border-left: 2px solid var(--c, var(--accent)); background: var(--surface); font-size: var(--taille-1); color: var(--encre-2); margin: var(--e-4) 0; }
+.dl-note .icone { color: var(--c, var(--accent)); font-family: var(--police-mono); line-height: 1.55; text-align: center; }
+.dl-note strong { color: var(--encre); font-weight: 600; }
+.dl-note p:last-child { margin-bottom: 0; }
+.dl-note--attention { --c: var(--alerte); }
+.dl-note--causalite { --c: var(--accent-2); background: transparent; border-left-style: dashed; }
+.dl-note--info { --c: var(--accent); }
+
+/* ───────── Prédiction : s'engager avant de voir ───────── */
+.dl-prediction { border: 1px solid var(--trait); border-left: 3px solid var(--accent-2); background: var(--surface); padding: var(--e-4) var(--e-5); border-radius: var(--r-1); }
+.dl-prediction .question { font-family: var(--police-texte); font-size: 19px; margin: var(--e-1) 0 var(--e-3); }
+.dl-prediction .saisie { display: flex; gap: var(--e-3); align-items: end; flex-wrap: wrap; }
+.dl-prediction .saisie .dl-champ { margin: 0; flex: 1 1 220px; }
+.dl-prediction .ecart { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: var(--e-2) var(--e-5); align-items: baseline; margin-top: var(--e-3); }
+.dl-prediction .ecart b { font-family: var(--police-mono); font-weight: 500; font-size: 18px; display: block; color: var(--encre); }
+.dl-prediction .verrou { font-size: var(--taille-1); color: var(--encre-3); margin-top: var(--e-3); font-style: italic; font-family: var(--police-texte); }
+
+/* Chiffre avec incertitude */
+.dl-chiffre { display: inline-grid; gap: 2px; }
+.dl-chiffre .libelle { font-size: var(--taille-0); letter-spacing: .1em; text-transform: uppercase; color: var(--encre-3); }
+.dl-chiffre .valeur { font-family: var(--police-mono); font-size: 26px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.dl-chiffre .intervalle { font-family: var(--police-mono); font-size: var(--taille-1); color: var(--encre-2); }
+
+/* Légende des statuts */
+.dl-legende { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); font-size: var(--taille-0); color: var(--encre-2); align-items: center; }
+.dl-legende span { display: inline-flex; gap: 6px; align-items: center; }
+
+/* ───────── Graphiques ───────── */
+.dl-graphe { position: relative; width: 100%; font-family: var(--police-ui); }
+.dl-graphe svg { display: block; overflow: visible; }
+.dl-graphe .axe text { font-family: var(--police-mono); font-size: 11px; fill: var(--encre-3); }
+.dl-graphe .axe path, .dl-graphe .axe line { stroke: var(--trait); }
+.dl-graphe .axe.base path { stroke: var(--trait-fort); }
+.dl-graphe .grille line { stroke: var(--trait); stroke-opacity: .6; }
+.dl-graphe .grille path { display: none; }
+.dl-graphe .titre-axe { font-size: 11.5px; fill: var(--encre-2); }
+.dl-graphe .etiquette { font-size: 12px; fill: var(--encre); }
+.dl-graphe .etiquette-douce { font-size: 11.5px; fill: var(--encre-2); }
+.dl-graphe .repere { stroke: var(--encre); stroke-dasharray: 3 3; }
+.dl-bulle {
+  position: absolute; pointer-events: none; z-index: 5; min-width: 120px;
+  background: var(--surface); border: 1px solid var(--trait); box-shadow: var(--ombre-2);
+  padding: 6px 10px; font-size: var(--taille-1); border-radius: var(--r-1); color: var(--encre);
+  opacity: 0; transition: opacity var(--t-court); white-space: nowrap;
+}
+.dl-bulle b { font-family: var(--police-mono); font-weight: 500; }
+.dl-bulle .meta { font-size: 11.5px; }
+.dl-graphe .dl-legende { margin-bottom: var(--e-2); }
+.dl-graphe-tableau { margin-top: var(--e-2); font-size: var(--taille-0); }
+.dl-graphe-tableau summary { cursor: pointer; color: var(--encre-3); }
+.dl-graphe-tableau table { margin-top: var(--e-2); max-width: 640px; }
+
+@media (max-width: 1100px) {
+  .dl-entete { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .dl-page { padding: var(--e-6) var(--e-5) var(--e-7); }
+}
+
+/* Grille de panneaux : colonnes d'au moins 320 px, hauteurs indépendantes */
+.dl-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--e-5); align-items: start; }
+
+/* ───────── Futurs : incertitude aussi lisible que la médiane ───────── */
+.dl-graphe.frequences svg { display: block; }
+.dl-graphe .plein { fill: var(--sequentiel); }
+.dl-graphe .incertain { fill: var(--surface); stroke: var(--sequentiel); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.dl-graphe .vide { fill: var(--surface); stroke: var(--neutre-graphe); stroke-width: 1.2; }
+.dl-graphe.ecarts .point { fill: var(--surface); stroke: var(--encre); stroke-width: 2; }
+.dl-graphe.ecarts .bascule .point { fill: var(--alerte); stroke: var(--alerte); }
+.dl-graphe.ecarts .bascule .etiquette { font-weight: 600; }
+
+/* Fourchette : trois nombres de même corps, une règle qui montre l'étendue */
+.dl-fourchette { display: grid; gap: var(--e-2); }
+.dl-fourchette .libelle { font-size: var(--taille-0); letter-spacing: .1em; text-transform: uppercase; color: var(--encre-3); }
+.dl-fourchette .trois { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--e-4); font-family: var(--police-mono); font-variant-numeric: tabular-nums; }
+.dl-fourchette .trois > span { display: grid; gap: 2px; }
+.dl-fourchette .trois b { font-size: 24px; font-weight: 500; line-height: 1.1; color: var(--encre); }
+.dl-fourchette .trois small { font-size: 11px; color: var(--encre-3); font-family: var(--police-ui); }
+.dl-fourchette .trois > span:nth-child(2) { text-align: center; } .dl-fourchette .trois > span:nth-child(3) { text-align: right; }
+.dl-fourchette .regle { position: relative; height: 14px; }
+.dl-fourchette .regle::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--sequentiel); opacity: .45; }
+.dl-fourchette .regle i { position: absolute; top: 1px; width: 2px; height: 12px; background: var(--encre); transform: translateX(-1px); }
+.dl-fourchette .phrase { font-family: var(--police-texte); font-style: italic; font-size: var(--taille-2); color: var(--encre-2); margin: 0; }
+
+/* Onglets nombreux sur écran étroit : ils passent à la ligne au lieu d'être coupés hors de vue.
+   Chaque onglet porte alors son propre filet, pour que le soulignement actif reste lisible. */
+@media (max-width: 1100px) {
+  .dl-onglets { flex-wrap: wrap; gap: 0 var(--e-4); overflow: visible; border-bottom: 0; }
+  .dl-onglet { border-bottom: 1px solid var(--trait); margin-bottom: 0; padding-bottom: calc(var(--e-2) + 1px); }
+  .dl-onglet[aria-selected="true"] { border-bottom: 2px solid var(--accent); padding-bottom: var(--e-2); }
+}

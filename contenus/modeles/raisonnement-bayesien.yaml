@@ -1,0 +1,104 @@
+id: raisonnement-bayesien
+titre: Raisonnement bayésien
+famille: probabilites
+vedette: true
+fictif: true
+accroche: "Ce que vous croyiez avant compte autant que ce que vous venez d'apprendre."
+
+introduction: |
+  Le raisonnement bayésien est une façon de **réviser une croyance** quand arrive un nouvel
+  indice. Il combine deux choses : ce que l'on croyait avant (la probabilité *a priori*), et
+  la force de l'indice (à quel point il est plus probable si l'hypothèse est vraie que si
+  elle est fausse). Un indice frappant ne suffit pas : s'il porte sur quelque chose de très
+  rare, il reste souvent plus probable que l'on se trompe.
+
+explication: |
+  Le théorème, publié après la mort de Thomas Bayes [@bayes-1763] et généralisé par Laplace
+  [@laplace-1814], s'écrit :
+
+  $$P(H \mid E) = \frac{P(E \mid H)\, P(H)}{P(E)}$$
+
+  Sa forme la plus utile en pratique utilise les **cotes** (*odds*) :
+
+  $$\text{cote a posteriori} = \text{cote a priori} \times \text{rapport de vraisemblance}$$
+
+  où le [[rapport-vraisemblance|rapport de vraisemblance]] vaut $P(E \mid H) / P(E \mid \neg H)$.
+  Plusieurs indices se combinent en **multipliant** leurs rapports — et en logarithmes, en
+  les additionnant, ce qui donne une image simple : chaque indice ajoute ou retire un certain
+  « poids de preuve ». Cette multiplication exige que les indices soient **conditionnellement
+  indépendants** : indépendants *sachant que H est vraie*, et aussi *sachant qu'elle est
+  fausse*. Refaire le même test sur la même personne ne l'est souvent pas : la cause d'un
+  faux positif (une autre affection, un défaut du réactif) peut le reproduire.
+
+  L'erreur classique est la **négligence du [[taux-de-base]]** : juger sur la seule
+  ressemblance ou la seule fiabilité d'un test, en oubliant la fréquence de départ
+  [@kahneman-tversky-1973]. Présenter les mêmes données en **fréquences naturelles**
+  (« sur 1 000 personnes… ») améliore nettement les raisonnements, y compris chez des
+  médecins [@gigerenzer-hoffrage-1995; @hoffrage-2000].
+
+  Exemple : une maladie touche 1 % d'une population. Un test la détecte dans 90 % des cas
+  (sensibilité) et se trompe chez 9 % des personnes saines (faux positifs). Sur 1 000
+  personnes, 10 sont malades, dont 9 testées positives ; 990 sont saines, dont environ 89
+  testées positives. Un résultat positif ne signifie donc une maladie que dans 9 cas sur 98,
+  soit environ 9 %.
+
+illustration:
+  type: matrice
+  legende: "1 000 personnes fictives : les 10 malades (dont 9 positifs) et les 990 personnes saines (dont 89 faux positifs). Parmi les 98 positifs, 9 seulement sont malades."
+  total: 1000
+  groupes:
+    - {libelle: "Malades, test positif", nombre: 9, role: vrai-positif}
+    - {libelle: "Malades, test négatif", nombre: 1, role: faux-negatif}
+    - {libelle: "Sains, test positif", nombre: 89, role: faux-positif}
+    - {libelle: "Sains, test négatif", nombre: 901, role: vrai-negatif}
+
+exemple_professionnel: |
+  Un outil fictif de détection de fraude signale 95 % des fraudes et seulement 2 % des
+  transactions honnêtes. Il paraît excellent. Mais si une transaction sur 1 000 est
+  frauduleuse, sur un million de transactions on obtient 950 vraies alertes et près de
+  20 000 fausses : plus de 95 % des alertes concernent des clients honnêtes. Le dimensionnement
+  de l'équipe de vérification et la façon de traiter les clients signalés en dépendent.
+
+exemple_quotidien: |
+  Inès (fictive) entend un bruit dans l'appartement la nuit. « C'est un cambrioleur » explique
+  bien le bruit. Mais « c'est le chauffage » l'explique aussi, et c'est bien plus fréquent.
+  Le bruit a un rapport de vraisemblance modeste ; la probabilité de départ d'un cambriolage
+  est faible : la conclusion raisonnable reste le chauffage, sans exclure de vérifier.
+
+experience:
+  composant: raisonnement-bayesien
+  niveau: riche
+  titre: "Le test positif"
+  consigne: |
+    Réglez la fréquence de la maladie (a priori), la sensibilité et le taux de faux positifs.
+    Le tableau de 1 000 personnes se recolore, et le calcul exact s'affiche : a priori,
+    rapport de vraisemblance, a posteriori. Puis enchaînez un second test, supposé
+    indépendant du premier chez les malades comme chez les sains (un test d'une autre
+    nature, par exemple), pour voir la croyance se mettre à jour une seconde fois.
+  prediction: "Avec une fréquence de 1 %, une sensibilité de 90 % et 9 % de faux positifs : quelle est la probabilité d'être malade après un test positif ?"
+
+exercice: |
+  Dans une ville fictive, 15 % des taxis sont bleus et 85 % verts. Un témoin affirme avoir vu
+  un taxi bleu lors d'un accident de nuit. Testé dans des conditions identiques, il identifie
+  correctement la couleur dans 80 % des cas. Quelle est la probabilité que le taxi soit bleu ?
+  (Problème adapté de Tversky et Kahneman.)
+
+correction: |
+  Sur 100 taxis : 15 bleus, dont 12 identifiés « bleus » ; 85 verts, dont 17 identifiés
+  « bleus » à tort. Parmi les 29 taxis dits « bleus », 12 le sont : $12 / 29 \approx 41\,\%$.
+  En cotes : a priori 15 : 85, rapport de vraisemblance 0,8 / 0,2 = 4, a posteriori
+  60 : 85, soit 41 %. Le témoignage rend le bleu bien plus probable qu'au départ (15 %),
+  mais le vert reste plus probable.
+
+limites:
+  - "**L'a priori est souvent incertain.** Le calcul est exact, mais il hérite de la fragilité de ses entrées ; il faut tester plusieurs a priori plausibles."
+  - "**L'indépendance des indices est une hypothèse forte.** Deux témoins qui se sont parlé ne comptent pas double ; multiplier des rapports de vraisemblance corrélés gonfle la confiance."
+  - "**Tout ne se met pas en probabilités.** Face à une incertitude radicale (issues inconnues), le formalisme donne une précision trompeuse."
+
+associes:
+  - {id: pensee-probabiliste, relation: "le cadre général"}
+  - {id: biais-confirmation, relation: "mise à jour asymétrique"}
+  - {id: regression-moyenne, relation: "raisonner sur le bruit"}
+  - {id: biais-survivance, relation: "d'où viennent les données ?"}
+
+sources: [bayes-1763, laplace-1814, gigerenzer-hoffrage-1995, hoffrage-2000, kahneman-tversky-1973, mcelreath-2020]

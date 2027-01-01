@@ -1,0 +1,109 @@
+id: biais-confirmation
+titre: Biais de confirmation
+famille: biais
+fictif: true
+accroche: "On cherche, on lit et on retient surtout ce qui confirme ce que l'on croit déjà."
+
+introduction: |
+  Le **biais de confirmation** est la tendance à chercher, interpréter et mémoriser les
+  informations d'une manière qui soutient ses croyances existantes. On ne ment pas : on pose
+  les questions dont la réponse nous arrange, on juge plus sévèrement les arguments
+  contraires, on se souvient mieux des cas qui nous donnent raison. Le résultat est une
+  confiance qui grandit sans que la preuve grandisse.
+
+explication: |
+  Raymond Nickerson, dans une revue de référence, décrit le biais comme un phénomène
+  « omniprésent sous de nombreuses formes » : recherche sélective d'indices, interprétation
+  orientée, poids excessif des cas confirmants, difficulté à imaginer d'autres hypothèses
+  [@nickerson-1998].
+
+  **Chercher.** Dans la tâche de Peter Wason, on montre la suite 2-4-6 et l'on demande de
+  trouver la règle qui l'a produite en proposant d'autres suites. La plupart des participants
+  testent des suites qui **respectent** leur hypothèse (8-10-12, 20-22-24), reçoivent des
+  « oui », et annoncent avec assurance une règle trop étroite. La règle était simplement
+  « trois nombres croissants » ; seule une suite qui **contredit** l'hypothèse (1-2-3, ou
+  6-4-2) aurait permis de l'apprendre [@wason-1960].
+
+  **Interpréter.** Lord, Ross et Lepper ont fait lire les mêmes études, aux conclusions
+  mêlées, à des partisans et à des opposants de la peine de mort. Chaque camp a jugé plus
+  convaincantes les études qui lui donnaient raison, et les deux camps sont ressortis **plus
+  polarisés** qu'avant : les mêmes données ont éloigné les positions [@lord-ross-lepper-1979].
+
+  **Corriger.** Demander simplement d'être « impartial » aide peu. En revanche, inviter à
+  **considérer l'opposé** (se demander comment on jugerait la même étude si elle avait donné
+  le résultat inverse) a réduit nettement le biais dans les expériences de Lord, Lepper et
+  Preston [@lord-lepper-preston-1984].
+
+  Interprétation utile : le biais est renforcé quand on tient à la conclusion, par intérêt
+  ou par identité ; Ziva Kunda parle de **raisonnement motivé** [@kunda-1990]. D'autres
+  auteurs y voient un raisonnement fait pour argumenter plutôt que pour vérifier, qui
+  fonctionne mieux en groupe, quand chacun critique les idées des autres
+  [@mercier-sperber-2011].
+
+  Protections pratiques : formuler à l'avance ce qui ferait changer d'avis (une
+  [[condition-refutation|condition de réfutation]]), chercher activement le meilleur
+  argument adverse, tester les cas où son hypothèse prédit un « non ».
+
+illustration:
+  type: boucle
+  legende: "La boucle de confirmation : une croyance oriente la recherche, qui trouve surtout des indices favorables, qui renforcent la croyance. La question « qu'est-ce qui me ferait changer d'avis ? » casse la boucle."
+  noeuds: ["Croyance", "Recherche orientée", "Indices favorables", "Confiance"]
+  liens:
+    - ["Croyance", "Recherche orientée", "+"]
+    - ["Recherche orientée", "Indices favorables", "+"]
+    - ["Indices favorables", "Confiance", "+"]
+    - ["Confiance", "Croyance", "+"]
+  boucles: [{libelle: "R", noeuds: ["Croyance", "Recherche orientée", "Indices favorables", "Confiance"]}]
+
+exemple_professionnel: |
+  Inès Marchal (fictive) est convaincue qu'un nouveau fournisseur est fiable. Elle demande
+  à ses équipes des retours « sur ce qui se passe bien », relit les trois livraisons
+  réussies et explique le retard de la quatrième par la météo. Elle ne se demande pas ce
+  qu'elle aurait conclu du même retard chez un fournisseur dont elle se méfiait. Une grille
+  d'évaluation fixée à l'avance, identique pour tous les fournisseurs, aurait limité le biais.
+
+exemple_quotidien: |
+  Théo (fictif) pense qu'un complément alimentaire l'aide à mieux dormir. Il remarque les
+  bonnes nuits après l'avoir pris, et attribue les mauvaises au stress. Pour tester
+  vraiment, il faudrait noter toutes les nuits, avec et sans le complément, idéalement sans
+  savoir lequel des deux il a pris.
+
+experience:
+  composant: biais-confirmation
+  niveau: simple
+  titre: "Trouver la règle"
+  consigne: |
+    La suite 2-4-6 respecte une règle cachée (tirée selon la graine). Votre hypothèse de
+    départ : « on ajoute 2 à chaque fois ». Proposez des suites de trois nombres : la machine
+    répond si elles respectent la règle. Le tableau compte vos essais qui *confirment* votre
+    hypothèse et ceux qui pourraient la *contredire*. Révélez la règle quand vous êtes sûr.
+  prediction: "Si tous vos essais respectent « +2 » et obtiennent « oui », avez-vous appris la règle ?"
+
+exercice: |
+  Un responsable fictif pense que le télétravail réduit la productivité de son équipe. Pour
+  s'en assurer, il compte demander aux chefs de projet « des exemples de
+  problèmes liés au télétravail ». Qu'est-ce qui ne va pas dans cette démarche ? Proposez
+  une vérification plus juste.
+
+correction: |
+  *Le problème* : la question ne peut produire que des indices confirmants. Même si le
+  télétravail n'avait aucun effet, on trouverait des exemples de problèmes (il y en a aussi
+  au bureau). Rien ne permet de réfuter la croyance.
+
+  *Vérification plus juste* : choisir à l'avance un indicateur de production et la période ;
+  comparer les jours de télétravail et les jours au bureau, pour les mêmes personnes et des
+  tâches comparables ; demander aussi des exemples où le télétravail a aidé ; écrire avant
+  de regarder les données quel résultat ferait changer d'avis.
+
+limites:
+  - "**Chercher des confirmations n'est pas toujours une erreur.** Tester d'abord ce que prédit son hypothèse est raisonnable ; le biais est de s'arrêter là."
+  - "**Tenir à ses croyances peut être rationnel** : une croyance bien fondée ne doit pas céder au premier contre-exemple ; la question est la force de l'indice."
+  - "**Le diagnostic est plus facile chez les autres.** Savoir que le biais existe protège peu ; les procédures (critères fixés d'avance, avocat du diable) protègent mieux."
+
+associes:
+  - {id: raisonnement-bayesien, relation: "peser chaque indice"}
+  - {id: biais-survivance, relation: "ne voir que les cas visibles"}
+  - {id: couts-irrecuperables, relation: "défendre un choix passé"}
+  - {id: premiers-principes, relation: "remettre en cause l'hypothèse"}
+
+sources: [nickerson-1998, wason-1960, lord-ross-lepper-1979, lord-lepper-preston-1984, kunda-1990, mercier-sperber-2011]

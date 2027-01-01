@@ -1,0 +1,95 @@
+id: boucles-retroaction
+titre: Boucles de rétroaction
+famille: systemes
+vedette: true
+fictif: true
+accroche: "Quand l'effet revient sur sa cause, le système se met à se comporter tout seul."
+
+introduction: |
+  Une **boucle de rétroaction** est une chaîne de causes qui revient à son point de départ.
+  Il en existe deux sortes. La boucle **amplificatrice** renforce le changement : plus on
+  épargne, plus les intérêts rapportent, plus on épargne. La boucle **stabilisatrice**
+  ramène vers un but : quand la pièce est trop froide, le chauffage s'allume ; quand elle est
+  chaude, il s'éteint.
+
+explication: |
+  La pensée systémique explique la plupart des comportements d'un système par la structure
+  de ses boucles plutôt que par les événements extérieurs [@meadows-2008; @sterman-2000].
+
+  - Une boucle **amplificatrice** (notée R, *reinforcing*) produit une croissance ou un
+    effondrement qui s'accélère. Seule, elle donne une [[croissance-exponentielle]].
+  - Une boucle **stabilisatrice** (notée B, *balancing*) compare un état à un but et corrige
+    l'écart. Seule, elle donne une approche progressive du but.
+
+  Le comportement devient intéressant quand on ajoute un **délai** entre l'action et sa
+  perception. Sous la douche, l'eau met quelques secondes à changer de température : on
+  tourne le robinet, rien ne se passe, on tourne encore, puis l'eau devient brûlante. Le
+  délai transforme une boucle stabilisatrice en **oscillation** [@sterman-2000]. Plus on
+  corrige fort et plus le délai est long, plus l'oscillation est ample.
+
+  Dans un système réel, plusieurs boucles coexistent et leur dominance change : une boucle
+  amplificatrice domine au début (bouche-à-oreille), puis une boucle stabilisatrice prend le
+  relais (saturation du marché). D'où la courbe en S de nombreuses croissances.
+
+illustration:
+  type: boucle
+  legende: "Deux boucles autour d'un même stock : l'épargne (R) s'alimente elle-même par les intérêts ; les dépenses (B) augmentent avec le niveau de vie et freinent la croissance. Le signe + signifie « varie dans le même sens », le signe − « en sens opposé »."
+  noeuds: ["Épargne", "Intérêts", "Niveau de vie", "Dépenses"]
+  liens:
+    - ["Épargne", "Intérêts", "+"]
+    - ["Intérêts", "Épargne", "+"]
+    - ["Épargne", "Niveau de vie", "+"]
+    - ["Niveau de vie", "Dépenses", "+"]
+    - ["Dépenses", "Épargne", "−"]
+  boucles: [{libelle: "R", noeuds: ["Épargne", "Intérêts"]}, {libelle: "B", noeuds: ["Épargne", "Niveau de vie", "Dépenses"]}]
+
+exemple_professionnel: |
+  L'Atelier Ferrand (fictif) gère son stock de bois. Quand le stock baisse, il commande ;
+  la livraison prend trois semaines. Pendant ce délai, le stock continue de baisser, l'atelier
+  recommande, puis tout arrive en même temps : surstock, puis pénurie, puis surstock. Aucun
+  fournisseur n'est fautif : l'oscillation vient de la structure (une boucle stabilisatrice
+  avec délai). C'est l'enseignement du célèbre « jeu de la bière » des cours de dynamique
+  des systèmes [@sterman-2000].
+
+exemple_quotidien: |
+  Théo (fictif) se sent fatigué, dort moins bien, boit plus de café l'après-midi, dort encore
+  moins bien : boucle amplificatrice. La briser demande d'agir sur un maillon (le café de
+  l'après-midi), pas de combattre le symptôme (la fatigue) avec davantage de café.
+
+experience:
+  composant: boucles-retroaction
+  niveau: riche
+  titre: "La douche qui oscille"
+  consigne: |
+    Un stock (la température) est corrigé vers un but par une boucle stabilisatrice. Réglez
+    la force de la correction et le délai de perception ; ajoutez éventuellement une boucle
+    amplificatrice. Observez quand le système converge, oscille ou s'emballe.
+  prediction: "Avec un délai de 4 pas et une correction forte, le système va-t-il converger, osciller ou s'emballer ?"
+
+exercice: |
+  Dessinez (sur papier) la boucle liant : nombre d'utilisateurs d'une application,
+  recommandations, nouveaux utilisateurs. Puis ajoutez une boucle qui finira par freiner la
+  croissance. Indiquez les signes et le type de chaque boucle.
+
+correction: |
+  *Boucle R* : utilisateurs → (+) recommandations → (+) nouveaux utilisateurs → (+) utilisateurs.
+
+  *Boucle B possible* : utilisateurs → (−) personnes qui ne l'utilisent pas encore →
+  (+) nouveaux utilisateurs potentiels. Quand le marché se sature, il reste moins de
+  personnes à convaincre : la croissance ralentit, d'où une courbe en S.
+  Autre boucle B valable : utilisateurs → (+) charge des serveurs → (−) qualité du service →
+  (+) recommandations.
+
+limites:
+  - "**Un lien dessiné n'est pas une preuve de causalité.** Une boucle est une hypothèse sur la structure ; elle doit être confrontée aux données."
+  - "**Les signes ne suffisent pas.** Le comportement dépend des intensités et des délais ; deux boucles de signes opposés peuvent donner presque n'importe quel résultat selon les paramètres."
+  - "**Les frontières du système sont un choix.** Ce que l'on met hors du dessin (un concurrent, une régulation) peut dominer le comportement réel."
+
+associes:
+  - {id: croissance-exponentielle, relation: "une boucle R seule"}
+  - {id: effets-second-ordre, relation: "l'effet revient"}
+  - {id: effets-seuil, relation: "changement de boucle dominante"}
+  - {id: effets-reseau, relation: "boucle R de la valeur"}
+  - {id: complexite, relation: "interactions multiples"}
+
+sources: [meadows-2008, sterman-2000, forrester-1961]

@@ -1,0 +1,105 @@
+id: optimisation-locale
+titre: Optimisation locale
+famille: decision
+fictif: true
+accroche: "Le sommet le plus proche n'est pas forcément le plus haut."
+
+introduction: |
+  Améliorer pas à pas, en gardant chaque changement qui fait mieux, est une méthode sûre et
+  efficace. Elle a pourtant un piège : on finit au sommet de **la colline la plus proche**, où
+  tout petit changement fait moins bien, alors qu'une montagne plus haute existe ailleurs.
+  C'est un **optimum local**. Pour l'atteindre, il faudrait accepter de redescendre d'abord.
+
+explication: |
+  L'image vient de la biologie théorique et de l'informatique : on représente toutes les
+  options possibles comme un **paysage** dont l'altitude est la performance. Stuart Kauffman
+  a étudié des paysages « accidentés », où la performance d'un élément dépend de nombreux
+  autres : plus les interactions sont nombreuses, plus le paysage compte de sommets locaux,
+  et plus une recherche par petits pas reste bloquée loin du meilleur [@kauffman-1993].
+  Daniel Levinthal a transposé cette idée aux organisations : une entreprise qui s'adapte par
+  améliorations proches se fixe sur une configuration correcte mais rarement la meilleure, et
+  les changements radicaux deviennent risqués, car ils traversent des vallées
+  [@levinthal-1997].
+
+  Ce que montre le modèle :
+
+  - **Le point d'arrivée dépend du point de départ.** Deux équipes qui optimisent avec le même
+    sérieux aboutissent à des solutions différentes.
+  - **Le gradient ne dit rien des autres sommets.** Être au sommet local donne exactement les
+    mêmes signaux qu'être au sommet global : tout changement proche dégrade.
+  - **Les parades coûtent quelque chose** : explorer loin (pas plus grands, essais radicaux),
+    repartir de plusieurs points de départ, accepter temporairement des solutions moins
+    bonnes, ou repenser le problème depuis ses [[premiers-principes|principes premiers]].
+
+  En pratique, c'est un arbitrage entre **exploitation** (améliorer ce qui existe) et
+  **exploration** (essayer autre chose), qu'on retrouve en gestion de produit, en carrière, en
+  recherche. L'optimisation locale est souvent le bon choix : elle est sûre, rapide et
+  rarement catastrophique. Le risque est de la prendre pour la seule méthode, et de conclure
+  « on ne peut pas faire mieux » quand on a seulement cessé de trouver mieux **à côté**.
+
+  Un cas voisin : optimiser localement **la mauvaise cible**. Une équipe qui améliore son
+  indicateur sans voir qu'il s'éloigne de l'objectif réel est au sommet d'un paysage qui
+  n'est pas le bon (voir [[goodhart|loi de Goodhart]]).
+
+illustration:
+  type: courbes
+  legende: "Paysage fictif d'options (axe horizontal) et de performance (axe vertical). Un grimpeur parti de la gauche s'arrête sur le premier petit sommet ; le plus haut est au centre, derrière deux vallées."
+  series:
+    - {libelle: "Performance selon l'option", formule: paysage-accidente}
+  axe_x: "option (paramètre de conception)"
+  axe_y: "performance"
+
+exemple_professionnel: |
+  L'Atelier Ferrand (fictif) améliore son formulaire de commande en ligne par tests successifs :
+  couleur du bouton, ordre des champs, textes. Chaque test apporte un petit gain, puis plus
+  rien. L'équipe conclut que le formulaire est optimal. Une nouvelle recrue propose de
+  supprimer le formulaire au profit d'une commande par devis en un clic : c'est un autre
+  sommet, que les petits tests ne pouvaient pas atteindre. Il reste à vérifier, par un essai
+  limité, qu'il est réellement plus haut.
+
+exemple_quotidien: |
+  Inès (fictive) a optimisé son trajet quotidien en voiture : meilleur horaire, meilleur
+  itinéraire, meilleure place de parking. Elle ne gagne plus une minute. Elle n'a jamais
+  essayé le vélo, car les premiers jours seraient plus lents et inconfortables, le temps
+  de trouver un itinéraire et des habitudes. C'est peut-être un autre sommet, peut-être une
+  vallée : seul un essai permet de le savoir.
+
+experience:
+  composant: optimisation-locale
+  niveau: simple
+  titre: "Le grimpeur myope"
+  consigne: |
+    Un paysage fictif est tiré au hasard (graine affichée). Un grimpeur part du point choisi et
+    avance tant qu'un pas à gauche ou à droite fait monter. Déplacez le point de départ,
+    changez la taille du pas, puis ajoutez des redémarrages aléatoires : combien en faut-il
+    pour trouver le sommet le plus haut ?
+  prediction: "Avec un seul départ au hasard, quelle est la probabilité d'atteindre le plus haut sommet ?"
+
+exercice: |
+  Une équipe fictive a amélioré son processus de recrutement pendant deux ans par petites
+  retouches et ne progresse plus. Comment savoir si elle est à un optimum local ? Proposez
+  deux façons d'explorer sans tout risquer.
+
+correction: |
+  *Indices d'un optimum local* : les petits changements n'apportent plus rien, mais d'autres
+  organisations obtiennent de meilleurs résultats avec des processus très différents ; ou
+  les hypothèses de départ n'ont jamais été remises en cause.
+
+  *Explorer sans tout risquer* : tester une approche radicalement différente sur une petite
+  partie des postes (un « second départ ») ; étudier des organisations qui font autrement ;
+  repartir de la question de fond (que cherche-t-on à prédire ?) plutôt que du processus
+  existant. L'exploration doit être limitée et réversible, car beaucoup d'autres sommets
+  seront plus bas.
+
+limites:
+  - "**Le paysage est inconnu.** La métaphore suppose une carte que personne n'a ; on ne sait jamais si un sommet est global."
+  - "**Le paysage bouge** : l'environnement change, et le sommet d'hier peut devenir une vallée."
+  - "**Explorer coûte** : la plupart des sauts lointains tombent plus bas ; la métaphore ne dit pas combien explorer."
+
+associes:
+  - {id: premiers-principes, relation: "changer de point de départ"}
+  - {id: dependance-chemin, relation: "le départ décide"}
+  - {id: goodhart, relation: "optimiser la mauvaise cible"}
+  - {id: reversibilite, relation: "explorer sans tout risquer"}
+
+sources: [kauffman-1993, levinthal-1997]

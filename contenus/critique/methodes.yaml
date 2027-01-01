@@ -1,0 +1,390 @@
+# Méthodes de pensée critique (mandat §7). Propriété : pédagogie.
+# Champs : id, titre, accroche, objectif, fonctionnement, avantages, limites, exemple,
+# exercice, correction (Markdown), application (questions guidées appliquées à l'affirmation,
+# chacune pouvant alimenter une rubrique de l'examen), sources (clés de references.yaml).
+# Les personnages des exemples sont fictifs.
+
+- id: premiers-principes
+  titre: Premiers principes
+  accroche: "Repartir de ce que l'on sait vraiment, pas de ce que l'on a l'habitude de penser."
+  objectif: "Séparer, dans une affirmation, ce qui est réellement établi de ce qui est hérité par habitude, analogie ou convention, puis reconstruire le raisonnement à partir des seuls éléments solides."
+  fonctionnement: |
+    1. Énoncez l'affirmation le plus précisément possible.
+    2. Décomposez-la en éléments plus simples : faits, définitions, relations supposées.
+    3. Pour chaque élément, demandez : *comment le sais-je ?* Classez-le en fait vérifié,
+       hypothèse, convention ou habitude.
+    4. Reconstruisez la conclusion à partir des seuls éléments vérifiés. Ce qui ne se
+       reconstruit pas devient une hypothèse à tester.
+
+    La démarche rappelle les préceptes de Descartes : ne recevoir pour vrai que ce que l'on
+    connaît évidemment être tel, et diviser chaque difficulté en autant de parcelles qu'il
+    se pourrait [@descartes-1637].
+  avantages: |
+    - Fait apparaître les conventions que l'on prenait pour des lois.
+    - Ouvre des solutions que le raisonnement par analogie masquait.
+  limites: |
+    - Coûteux : on ne peut pas tout reconstruire à chaque fois ; l'analogie et l'expérience
+      restent des raccourcis précieux.
+    - Le « plus bas niveau » est lui-même un choix : ce qui paraît fondamental peut être faux.
+    - Risque d'arrogance : ignorer des conventions qui existent pour de bonnes raisons
+      invisibles (effets de second ordre).
+  exemple: |
+    « Un site web professionnel coûte au moins 5 000 €. » Décomposé : temps de conception,
+    temps de développement, hébergement, contenu. L'Atelier Ferrand (fictif) constate que
+    le contenu (textes, photos) représente l'essentiel du travail et qu'il peut le produire
+    lui-même. L'affirmation reposait sur une analogie avec des projets plus complexes.
+  exercice: "Décomposez l'affirmation « Il faut un master pour travailler dans la data » en éléments, et classez chacun (fait, hypothèse, convention)."
+  correction: |
+    Éléments possibles : *les recruteurs filtrent sur le diplôme* (hypothèse, variable selon
+    les entreprises) ; *les compétences nécessaires s'acquièrent en master* (en partie vrai,
+    mais pas seulement là : hypothèse) ; *les postes exigent un niveau bac+5* (convention
+    fréquente, pas une loi). Reconstruit : ce qui compte est de démontrer des compétences et
+    de passer les filtres des recruteurs visés — deux choses que l'on peut vérifier.
+  application:
+    - {question: "Décomposez l'affirmation en éléments plus simples.", rubrique: hypotheses_implicites}
+    - {question: "Lesquels de ces éléments savez-vous vrais, et comment ?", rubrique: preuves}
+    - {question: "Lesquels sont des conventions ou des analogies ?", rubrique: hypotheses_implicites}
+    - {question: "Que reste-t-il de la conclusion si l'on ne garde que les éléments vérifiés ?", rubrique: null}
+  sources: [descartes-1637]
+
+- id: socratique
+  titre: Méthode socratique
+  accroche: "Une suite de questions qui éprouve une idée de l'intérieur."
+  objectif: "Éprouver une conviction en l'interrogeant méthodiquement : définitions, raisons, conséquences, exceptions, jusqu'à en voir les points solides et les contradictions."
+  fonctionnement: |
+    La méthode est attribuée à Socrate tel que le mettent en scène les dialogues de Platon.
+    Elle enchaîne des familles de questions :
+
+    - **Clarification** : que voulez-vous dire exactement par … ?
+    - **Raisons** : pourquoi le pensez-vous ? Sur quoi vous appuyez-vous ?
+    - **Hypothèses** : que supposez-vous sans le dire ?
+    - **Conséquences** : si c'était vrai, qu'en découlerait-il ? Est-ce acceptable ?
+    - **Exceptions** : connaissez-vous un cas où ce n'est pas vrai ?
+    - **Point de vue** : comment quelqu'un qui n'est pas d'accord formulerait-il la question ?
+  avantages: |
+    - Ne demande aucune connaissance extérieure : elle fonctionne partout.
+    - Révèle les imprécisions et les contradictions internes.
+  limites: |
+    - Peut tourner au jeu rhétorique ou à l'interrogatoire, surtout à plusieurs.
+    - Met en évidence les incohérences, mais n'apporte pas de faits nouveaux.
+    - Seul, on a tendance à éviter les questions qui dérangent : mieux vaut écrire les réponses.
+  exemple: |
+    Théo (fictif) affirme : « Le télétravail rend moins productif. » — *Que veux-tu dire par
+    productif ?* « Faire plus de choses. » — *Lesquelles ? Mesurées comment ?* « Les tâches
+    de mon équipe. » — *Toute l'équipe, ou certaines personnes ?* « Surtout les nouveaux. »
+    L'affirmation générale devient une hypothèse plus précise : les nouveaux arrivants
+    apprennent moins vite à distance.
+  exercice: "Appliquez les six familles de questions à : « Les réunions sont une perte de temps. »"
+  correction: |
+    Exemple de cheminement : *Toutes les réunions ?* (exceptions) — *Perte de temps pour qui ?*
+    (clarification) — *Qu'est-ce qui remplacerait la coordination qu'elles assurent ?*
+    (conséquences) — *Comment un chef de projet le formulerait-il ?* (point de vue).
+    On aboutit à une affirmation testable : « Les réunions sans ordre du jour et sans décision
+    attendue prennent plus de temps qu'elles n'en font gagner. »
+  application:
+    - {question: "Que voulez-vous dire exactement ? Reformulez avec des termes mesurables.", rubrique: null}
+    - {question: "Pourquoi le pensez-vous ? Sur quoi vous appuyez-vous ?", rubrique: preuves}
+    - {question: "Que supposez-vous sans le dire ?", rubrique: hypotheses_implicites}
+    - {question: "Connaissez-vous un cas où ce n'est pas vrai ?", rubrique: contre_exemples}
+    - {question: "Comment quelqu'un qui n'est pas d'accord poserait-il la question ?", rubrique: arguments_opposes}
+  sources: []
+
+- id: inversion
+  titre: Inversion
+  accroche: "Chercher ce qui garantirait l'échec, puis l'éviter."
+  objectif: "Aborder une question par son contraire : au lieu de « comment réussir ? », demander « qu'est-ce qui rendrait l'échec certain ? », ou « que faudrait-il pour que l'affirmation soit fausse ? »."
+  fonctionnement: |
+    1. Inversez la question : *comment échouer à coup sûr ?* ou *dans quel monde
+       l'affirmation serait-elle fausse ?*
+    2. Listez sans filtre les causes d'échec ou les conditions contraires.
+    3. Pour chacune, demandez : est-elle déjà en train de se produire ? Comment l'éviter ?
+    4. Reformulez l'affirmation ou le plan en tenant compte de ce qui est apparu.
+  avantages: |
+    - Les causes d'échec sont souvent plus faciles à imaginer que les recettes de succès.
+    - Fait apparaître des risques que l'optimisme masquait.
+  limites: |
+    - Éviter les erreurs ne suffit pas à réussir : l'inversion complète, elle ne remplace pas.
+    - Peut alimenter un pessimisme excessif si l'on ne pondère pas les risques par leur probabilité.
+  exemple: |
+    Inès (fictive) veut apprendre la statistique en six mois. Inversion : *comment être sûre
+    de ne rien apprendre ?* — ne jamais pratiquer, changer de ressource chaque semaine,
+    étudier seulement quand elle est fatiguée, ne jamais vérifier ce qu'elle a retenu.
+    Trois de ces conditions décrivent déjà sa façon de faire.
+  exercice: "Inversez : « Notre nouveau produit va séduire les étudiants. » Dans quel monde serait-ce faux ?"
+  correction: |
+    Exemples : les étudiants n'ont pas le problème que le produit résout ; ils l'ont mais
+    l'outil gratuit qu'ils utilisent leur suffit ; le prix dépasse leur budget ; ils ne
+    l'entendront jamais mentionner ; leurs enseignants l'interdisent. Chaque condition devient
+    une question à vérifier avant le lancement.
+  application:
+    - {question: "Dans quel monde l'affirmation serait-elle fausse ? Décrivez-le.", rubrique: conditions_refutation}
+    - {question: "Qu'est-ce qui garantirait que la conclusion soit un échec ?", rubrique: contre_exemples}
+    - {question: "Une de ces conditions est-elle déjà en train de se produire ?", rubrique: informations_manquantes}
+  sources: []
+
+- id: premortem
+  titre: Prémortem
+  accroche: "Imaginer que c'est déjà raté, et raconter pourquoi."
+  objectif: "Faire surgir les risques d'un projet ou d'une décision avant de s'engager, en contournant l'optimisme et la pression du groupe."
+  fonctionnement: |
+    Proposée par Gary Klein [@klein-2007] :
+
+    1. Supposez que l'on est dans un an et que le projet a **échoué** — c'est un fait.
+    2. Chacun écrit, seul et en quelques minutes, les raisons de cet échec.
+    3. On met en commun, on regroupe, on classe par probabilité et gravité.
+    4. On modifie le plan : mesures préventives, signaux d'alerte, points de décision.
+
+    Le ressort psychologique : imaginer qu'un événement s'est *déjà* produit aide à en
+    produire des explications plus nombreuses et plus précises que l'imaginer simplement
+    possible [@mitchell-russo-pennington-1989].
+  avantages: |
+    - Rapide (20 à 30 minutes) et peu coûteux.
+    - Légitime l'expression des doutes, y compris dans une équipe enthousiaste.
+  limites: |
+    - Produit des risques, pas leurs probabilités : il faut ensuite les évaluer.
+    - Peut être vécu comme un rituel si le plan ne change jamais à la suite.
+    - Ne protège pas contre les risques que personne ne peut imaginer.
+  exemple: |
+    L'Atelier Ferrand (fictif) prévoit d'ouvrir une boutique en ligne. Prémortem : « Un an
+    plus tard, la boutique est fermée. Pourquoi ? » — les photos ne rendaient pas la qualité
+    du bois, les frais de port étaient dissuasifs, personne n'avait le temps de répondre aux
+    messages. La troisième raison conduit à prévoir une demi-journée par semaine dédiée.
+  exercice: "Réalisez un prémortem de votre prochaine décision importante : listez cinq causes d'échec et une mesure pour la plus probable."
+  correction: |
+    Pas de réponse unique. Vérifiez que vos causes sont **précises** (« personne n'a eu le
+    temps de répondre aux clients » plutôt que « mauvaise organisation ») et qu'au moins
+    une mesure modifie réellement le plan ou fixe un signal d'alerte daté.
+  application:
+    - {question: "Nous sommes dans un an, l'affirmation s'est révélée fausse. Racontez pourquoi.", rubrique: contre_exemples}
+    - {question: "Quel signal, observable bientôt, annoncerait cet échec ?", rubrique: conditions_refutation}
+    - {question: "Qu'auriez-vous dû vérifier avant ?", rubrique: informations_manquantes}
+  sources: [klein-2007, mitchell-russo-pennington-1989]
+
+- id: contradictoire
+  titre: Analyse contradictoire
+  accroche: "Construire la meilleure version de la position adverse."
+  objectif: "Éprouver une affirmation en lui opposant délibérément la meilleure argumentation contraire possible, plutôt qu'une caricature."
+  fonctionnement: |
+    1. Énoncez la position opposée la plus forte possible, comme le ferait son meilleur
+       défenseur (et non sa version la plus faible).
+    2. Listez ses meilleurs arguments et les faits qui la soutiennent.
+    3. Confrontez point par point : où les deux positions s'accordent-elles sur les faits,
+       et divergent-elles sur les valeurs ou les prévisions ?
+    4. Révisez votre position ou vos degrés de confiance.
+
+    Dans les groupes, la recherche sur la « pensée de groupe » a décrit comment la recherche
+    d'unanimité étouffe les objections [@janis-1972] ; désigner un contradicteur ou une
+    « équipe rouge » est une parade courante [@sunstein-hastie-2015]. Chercher les raisons
+    pour lesquelles on pourrait avoir tort réduit l'excès de confiance
+    [@koriat-lichtenstein-fischhoff-1980].
+  avantages: |
+    - Corrige le biais de confirmation en forçant l'examen de l'autre côté.
+    - Distingue les désaccords de faits, de valeurs et de prévisions.
+  limites: |
+    - Un avocat du diable désigné peut ne pas être pris au sérieux s'il joue un rôle.
+    - Tous les points de vue ne se valent pas : l'exercice ne crée pas une symétrie
+      artificielle entre une position étayée et une position qui ne l'est pas.
+  exemple: |
+    Inès (fictive) pense qu'elle doit quitter son emploi pour se former. La meilleure
+    position contraire : « Garder l'emploi et se former le soir préserve le revenu, permet
+    d'appliquer tout de suite, et garde la réversibilité. » Elle découvre que son vrai
+    désaccord porte sur sa capacité à tenir le rythme — une prévision, vérifiable par un essai
+    de six semaines.
+  exercice: "Écrivez la meilleure défense possible d'une position que vous rejetez, jusqu'à ce qu'un de ses partisans puisse la signer."
+  correction: |
+    Critère de réussite : un partisan de la position la reconnaîtrait comme juste et bien
+    argumentée. Si votre texte contient des termes péjoratifs ou des arguments que vous
+    savez faibles, recommencez.
+  application:
+    - {question: "Formulez la position contraire la plus forte possible.", rubrique: arguments_opposes}
+    - {question: "Quels faits la soutiennent ?", rubrique: preuves}
+    - {question: "Le désaccord porte-t-il sur des faits, des valeurs ou des prévisions ?", rubrique: hypotheses_implicites}
+  sources: [janis-1972, sunstein-hastie-2015, koriat-lichtenstein-fischhoff-1980]
+
+- id: probabiliste
+  titre: Raisonnement probabiliste
+  accroche: "Remplacer « vrai ou faux » par « à quel point probable ? »."
+  objectif: "Exprimer une croyance comme un degré de confiance chiffré, révisable, et comparable plus tard à ce qui arrive réellement."
+  fonctionnement: |
+    1. Reformulez l'affirmation pour qu'elle soit **vérifiable** à une date donnée.
+    2. Partez d'un **taux de base** : dans des situations comparables, à quelle fréquence
+       est-ce vrai ?
+    3. Ajustez selon les particularités du cas, avec modération.
+    4. Notez une probabilité (par exemple 70 %), puis, plus tard, le résultat.
+    5. Sur de nombreuses prévisions, vérifiez votre **calibration** : vos « 70 % » se
+       réalisent-ils environ sept fois sur dix ? Le score de Brier mesure la qualité des
+       prévisions probabilistes [@brier-1950].
+
+    Les travaux de Tetlock montrent que certaines personnes, qui raisonnent ainsi et révisent
+    souvent par petites touches, prévoient nettement mieux que la moyenne des experts
+    [@tetlock-2005; @tetlock-gardner-2015].
+  avantages: |
+    - Rend visible le degré de certitude, au lieu d'un oui ou non trompeur.
+    - Permet d'apprendre de ses erreurs grâce à la comparaison avec les résultats.
+  limites: |
+    - Un chiffre peut donner une fausse précision : « 70 % » exprime une confiance, pas une mesure.
+    - Inapplicable aux questions non vérifiables ou sans classe de référence.
+    - Une seule prévision ne dit rien de la calibration : il en faut beaucoup.
+  exemple: |
+    Théo (fictif) affirme que son projet sera fini en juin. Reformulé : « livré le 30 juin ».
+    Taux de base : ses trois derniers projets ont dépassé de deux mois. Il note 35 % pour
+    le 30 juin et 80 % pour le 31 août.
+  exercice: "Transformez « Les prix de l'immobilier vont baisser » en prévision vérifiable, avec une probabilité."
+  correction: |
+    Par exemple : « L'indice des prix des logements anciens de ma ville sera inférieur,
+    au 31 décembre de l'an prochain, à sa valeur d'aujourd'hui : 40 %. » La date, l'indicateur
+    et la probabilité permettent de vérifier et d'apprendre.
+  application:
+    - {question: "Reformulez l'affirmation pour qu'on puisse la vérifier à une date précise.", rubrique: conditions_refutation}
+    - {question: "Dans des cas comparables, à quelle fréquence est-ce vrai (taux de base) ?", rubrique: preuves}
+    - {question: "Quelle information ferait le plus bouger votre probabilité ?", rubrique: informations_manquantes}
+  sources: [tetlock-2005, tetlock-gardner-2015, brier-1950]
+
+- id: contre-exemples
+  titre: Recherche de contre-exemples
+  accroche: "Chercher activement ce qui pourrait vous donner tort."
+  objectif: "Mettre une affirmation générale à l'épreuve en cherchant délibérément les cas qui la contredisent, plutôt que ceux qui la confirment."
+  fonctionnement: |
+    1. Identifiez la portée de l'affirmation : tous les cas ? la plupart ? dans quel contexte ?
+    2. Cherchez des cas où elle devrait s'appliquer et demandez : s'applique-t-elle ?
+    3. Cherchez en particulier là où vous ne regarderiez pas spontanément.
+    4. Si un contre-exemple résiste, restreignez l'affirmation ou abandonnez-la.
+
+    Popper a fait de la réfutabilité le critère des énoncés scientifiques : une affirmation
+    générale ne peut jamais être prouvée par des confirmations, mais un seul contre-exemple
+    solide peut la réfuter [@popper-1959]. Dans la tâche de Wason, la plupart des participants
+    testent des cas qui confirment leur hypothèse au lieu de chercher à l'éliminer
+    [@wason-1960]. La consigne explicite de « considérer l'opposé » réduit ce biais
+    [@lord-lepper-preston-1984].
+  avantages: |
+    - Technique directe contre le biais de confirmation.
+    - Précise la portée réelle d'une affirmation.
+  limites: |
+    - Un contre-exemple peut être une exception marginale : il invite à nuancer, pas toujours à rejeter.
+    - L'absence de contre-exemple trouvé ne prouve pas l'affirmation.
+  exemple: |
+    « Les clients qui se plaignent finissent par partir. » L'Atelier Ferrand (fictif) vérifie
+    ses dossiers : plusieurs clients très fidèles s'étaient plaints, et avaient été bien
+    traités. L'affirmation devient : « Les clients dont la plainte reste sans réponse partent. »
+  exercice: "Trouvez trois contre-exemples possibles à : « Les gens ne changent jamais. »"
+  correction: |
+    Arrêt du tabac, apprentissage d'une langue à l'âge adulte, évolution des opinions au fil
+    de la vie. L'affirmation peut alors être restreinte à ce qu'elle a de défendable : « Les
+    traits de personnalité sont relativement stables à l'âge adulte » — une affirmation
+    différente, et vérifiable.
+  application:
+    - {question: "Où l'affirmation devrait-elle s'appliquer ? Citez un cas où elle ne s'applique pas.", rubrique: contre_exemples}
+    - {question: "Où ne chercheriez-vous pas spontanément ?", rubrique: informations_manquantes}
+    - {question: "Comment reformuler l'affirmation pour qu'elle résiste aux contre-exemples trouvés ?", rubrique: null}
+  sources: [popper-1959, wason-1960, lord-lepper-preston-1984]
+
+- id: hypotheses
+  titre: Analyse des hypothèses
+  accroche: "Lister ce qu'il faut supposer vrai, et repérer le maillon faible."
+  objectif: "Rendre explicites les hypothèses dont dépend une conclusion, évaluer leur solidité, et identifier celles dont la défaillance ferait tout tomber."
+  fonctionnement: |
+    1. Listez toutes les hypothèses nécessaires pour que la conclusion tienne.
+    2. Pour chacune : est-elle **vulnérable** (pourrait-elle devenir fausse) et
+       **critique** (si elle tombe, la conclusion tombe-t-elle) ?
+    3. Pour les hypothèses vulnérables et critiques : définissez des **signaux** à surveiller
+       et des actions de repli. C'est le principe de la planification fondée sur les
+       hypothèses [@dewar-2002].
+    4. Pour comparer plusieurs explications, l'analyse des hypothèses concurrentes dresse une
+       matrice indices × explications et cherche les indices qui *discriminent*, plutôt que
+       ceux qui confirment [@heuer-1999].
+  avantages: |
+    - Localise le maillon faible : une conclusion n'est jamais plus solide que sa pire hypothèse.
+    - Transforme une inquiétude vague en signaux précis à surveiller.
+  limites: |
+    - On ne liste que les hypothèses que l'on voit ; les plus dangereuses sont souvent invisibles.
+    - Exercice qui demande du temps et de l'honnêteté.
+  exemple: |
+    Conclusion : « La formation me permettra de changer de poste en un an. » Hypothèses :
+    je tiendrai le rythme (vulnérable, critique) ; le marché recrute à ce niveau (vulnérable,
+    critique) ; mon employeur accepte un temps partiel (peu vulnérable, critique). Signal
+    choisi par Inès (fictive) : nombre d'offres correspondant à son profil chaque trimestre.
+  exercice: "Listez cinq hypothèses de « Ce déménagement améliorera notre qualité de vie », et marquez les vulnérables et critiques."
+  correction: |
+    Exemples : le trajet domicile-travail sera plus court (vérifiable) ; les enfants
+    s'adapteront à l'école (vulnérable, critique) ; le coût de la vie sera comparable
+    (vulnérable) ; le réseau amical se reconstruira (vulnérable, critique pour certains) ;
+    le télétravail restera possible (vulnérable, critique). Les hypothèses vulnérables et
+    critiques méritent un signal et un plan de repli.
+  application:
+    - {question: "Que faut-il supposer vrai pour que l'affirmation tienne ? Listez tout.", rubrique: hypotheses_implicites}
+    - {question: "Laquelle de ces hypothèses est la plus fragile, et la plus critique ?", rubrique: informations_manquantes}
+    - {question: "Quel signal montrerait qu'elle est en train de tomber ?", rubrique: conditions_refutation}
+  sources: [dewar-2002, heuer-1999]
+
+- id: second-ordre
+  titre: Raisonnement de second ordre
+  accroche: "Et ensuite ? Les conséquences des conséquences."
+  objectif: "Examiner non seulement l'effet immédiat d'une affirmation ou d'une action, mais la façon dont les personnes et le système réagiront à cet effet."
+  fonctionnement: |
+    1. Notez l'effet immédiat attendu (premier ordre).
+    2. Demandez : qui est touché, et comment va-t-il réagir ? Que deviennent les incitations ?
+    3. Notez les effets de ces réactions (second ordre), puis recommencez une fois.
+    4. Cherchez les boucles : un effet revient-il renforcer ou freiner sa cause ?
+
+    Merton a analysé les conséquences inattendues de l'action délibérée [@merton-1936].
+    Voir aussi le modèle mental des effets de second ordre dans le laboratoire.
+  avantages: |
+    - Évite les solutions qui se retournent contre leur objectif.
+    - Fait apparaître les acteurs oubliés.
+  limites: |
+    - Les chaînes deviennent vite spéculatives ; au-delà de deux ordres, parler d'hypothèses.
+    - Peut paralyser : tout a des effets imprévus, il faut en estimer l'ampleur.
+  exemple: |
+    « Offrir une prime aux employés qui trouvent des bogues améliorera la qualité. »
+    Second ordre : certains développeurs pourraient laisser passer des bogues faciles à
+    « trouver » ensuite. La prime reste possible, mais avec des règles qui rendent ce jeu
+    peu rentable.
+  exercice: "Quels effets de second ordre pourrait avoir : « Supprimer les notes à l'école réduira le stress des élèves » ?"
+  correction: |
+    Pistes : les parents et les élèves chercheraient d'autres signaux de classement
+    (appréciations, concours) ; les sélections à l'entrée des formations suivantes
+    s'appuieraient sur d'autres critères, peut-être moins transparents ; certains élèves
+    seraient soulagés, d'autres perdraient un repère. Ce sont des hypothèses, à examiner.
+  application:
+    - {question: "Si l'affirmation est vraie et que l'on agit en conséquence, que se passe-t-il ensuite ?", rubrique: contre_exemples}
+    - {question: "Qui réagira, et comment ? Quels intérêts sont touchés ?", rubrique: acteurs}
+    - {question: "Une réaction pourrait-elle annuler l'effet attendu ?", rubrique: explications_alternatives}
+  sources: [merton-1936]
+
+- id: bayesien
+  titre: Mise à jour bayésienne
+  accroche: "Réviser sa confiance indice par indice, avec un calcul réel."
+  calculateur: true
+  objectif: "Réviser une probabilité à la lumière d'indices successifs, en tenant compte de la probabilité de départ et de la force de chaque indice."
+  fonctionnement: |
+    1. Fixez une probabilité **a priori** pour l'affirmation (avant les indices).
+    2. Pour chaque indice, estimez le **rapport de vraisemblance** : combien de fois cet
+       indice est-il plus probable si l'affirmation est vraie que si elle est fausse ?
+       (1 = l'indice n'apprend rien ; 3 = modérément probant ; 0,5 = plutôt contre.)
+    3. Multipliez la **cote** a priori par les rapports successifs :
+       cote a posteriori = cote a priori × rapport₁ × rapport₂ × …
+    4. Convertissez en probabilité, et comparez à votre intuition.
+
+    Le théorème remonte à Bayes [@bayes-1763]. Raisonner en fréquences naturelles
+    (« sur 100 cas… ») aide beaucoup à éviter les erreurs [@gigerenzer-hoffrage-1995].
+  avantages: |
+    - Sépare clairement ce que l'on croyait et ce que l'indice apporte.
+    - Montre qu'un indice frappant mais peu discriminant change peu de chose.
+  limites: |
+    - Les entrées sont des estimations : le calcul exact ne les rend pas exactes.
+    - Multiplier des indices qui ne sont pas indépendants gonfle la confiance.
+    - Ne s'applique qu'à des hypothèses nettes (vrai ou faux).
+  exemple: |
+    Inès (fictive) se demande si un collègue cherche un autre emploi. A priori : 10 %
+    (cote 1 : 9). Il prend des congés inhabituels (rapport estimé 2) et met à jour son profil
+    professionnel (rapport 3). Cote a posteriori = 1/9 × 2 × 3 = 2/3, soit 40 %. Plus
+    probable qu'avant, mais toujours moins probable que le contraire.
+  exercice: "Une affirmation a une probabilité a priori de 20 %. Deux indices indépendants ont des rapports de 4 et 0,5. Quelle est la probabilité a posteriori ?"
+  correction: |
+    Cote a priori = 0,2 / 0,8 = 0,25. Après les indices : 0,25 × 4 × 0,5 = 0,5.
+    Probabilité = 0,5 / 1,5 ≈ 33 %. Le second indice annule la moitié de l'effet du premier.
+  application:
+    - {question: "Quelle probabilité donniez-vous à l'affirmation avant tout indice ?", rubrique: null}
+    - {question: "Quel indice avez-vous ? Serait-il aussi présent si l'affirmation était fausse ?", rubrique: preuves}
+    - {question: "Ces indices sont-ils indépendants les uns des autres ?", rubrique: hypotheses_implicites}
+  sources: [bayes-1763, gigerenzer-hoffrage-1995]

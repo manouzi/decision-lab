@@ -1,0 +1,108 @@
+id: externalites
+titre: Externalités
+famille: humains
+fictif: true
+accroche: "Quand une partie du coût, ou du bénéfice, retombe sur quelqu'un qui n'a rien décidé."
+
+introduction: |
+  Une **externalité** est un effet d'une activité sur des tiers qui n'y participent pas et
+  ne sont ni payés ni consultés. Le bruit d'un chantier, la pollution d'une usine, mais aussi
+  le bénéfice que tirent les voisins du jardin fleuri d'un autre. Celui qui décide ne
+  supporte pas tout le coût (ou ne touche pas tout le bénéfice) : il produit donc trop de ce
+  qui nuit, et trop peu de ce qui profite aux autres.
+
+explication: |
+  Arthur Pigou a montré qu'il peut exister un écart entre le produit **privé** d'une
+  activité et son produit **social** : quand une activité impose des dommages non payés, le
+  marché en produit davantage que ce qui serait souhaitable pour la société. Il propose de
+  corriger cet écart par une taxe (ou une subvention, pour les externalités positives)
+  égale au dommage causé : c'est la **taxe pigouvienne** [@pigou-1920].
+
+  Ronald Coase a déplacé la question. Le dommage est **réciproque** : interdire la fumée
+  nuit à l'usine, la permettre nuit aux voisins. Si les droits sont bien définis et que
+  négocier ne coûte presque rien, les parties peuvent trouver elles-mêmes l'arrangement
+  efficace, quelle que soit la partie à qui l'on a donné le droit. Mais les **coûts de
+  transaction** sont souvent élevés (nombreuses victimes, dommages diffus), et c'est alors
+  le choix des règles qui détermine le résultat [@coase-1960].
+
+  Garrett Hardin a popularisé la **[[tragedie-communs|tragédie des communs]]** : sur un
+  pâturage ouvert à tous, chaque éleveur gagne à ajouter une bête, car il en tire tout le
+  bénéfice et ne supporte qu'une fraction de la dégradation ; la somme des choix
+  individuels ruine le pâturage [@hardin-1968]. Elinor Ostrom a nuancé ce pessimisme : de
+  nombreuses communautés gèrent durablement des ressources communes grâce à des règles
+  locales, une surveillance par les usagers et des sanctions graduées, sans passer ni par
+  l'État seul ni par la propriété privée [@ostrom-1990].
+
+  Les réponses possibles, chacune avec ses difficultés :
+
+  - **tarifer** le dommage (taxe, redevance), ce qui suppose de pouvoir l'estimer ;
+  - **réglementer** (normes, quotas, interdictions) ;
+  - **définir des droits** et laisser négocier, quand les parties sont peu nombreuses ;
+  - **organiser les usagers** autour de règles communes.
+
+  Le modèle invite à chercher, dans toute décision, **qui paie** et **qui profite** sans
+  être à la table.
+
+illustration:
+  type: courbes
+  legende: "Modèle fictif : le producteur s'arrête là où le bénéfice d'une unité de plus égale son coût privé (≈ 13 unités). Si l'on compte aussi le dommage subi par les tiers, l'optimum social est plus bas (≈ 11 unités). Une taxe égale au dommage fait coïncider les deux."
+  series:
+    - {libelle: "Bénéfice d'une unité de plus", formule: benefice-marginal}
+    - {libelle: "Coût privé d'une unité de plus", formule: cout-marginal-prive}
+    - {libelle: "Coût social (privé + dommage)", formule: cout-marginal-social, pointille: true}
+  axe_x: "quantité produite"
+  axe_y: "euros par unité"
+
+exemple_professionnel: |
+  L'Atelier Ferrand (fictif) utilise un solvant bon marché dont les vapeurs gênent les
+  riverains. Le choix paraît rentable dans les comptes de l'atelier, car la gêne n'y figure
+  pas. Lorsque la commune instaure une redevance liée aux émissions, le solvant plus cher
+  mais moins polluant devient le plus avantageux : rien n'a changé dans la chimie, seul le
+  coût supporté par celui qui décide a changé.
+
+exemple_quotidien: |
+  Théo (fictif) écoute de la musique fort le soir. Pour lui, le plaisir dépasse largement le
+  coût (nul). Pour sa voisine, qui se lève tôt, la gêne est réelle. Ils s'accordent : volume
+  libre jusqu'à 22 h, casque ensuite. Avec deux parties qui se parlent, la négociation
+  suffit ; avec tout un immeuble, il faudrait un règlement.
+
+experience:
+  composant: externalites
+  niveau: simple
+  titre: "La taxe qui corrige"
+  consigne: |
+    Un producteur fictif vend chaque unité à un prix donné et choisit la quantité qui
+    maximise son profit. Chaque unité cause aussi un dommage aux riverains, qu'il ne paie
+    pas. Réglez le prix, le dommage par unité et la taxe par unité : comparez la quantité
+    choisie à l'optimum social, et trouvez la taxe qui annule la perte pour la collectivité.
+  prediction: "Quelle taxe par unité rend le choix du producteur identique à l'optimum social ?"
+
+exercice: |
+  Dans une ville fictive, chaque automobiliste qui entre dans le centre aux heures de pointe
+  ralentit légèrement tous les autres. Expliquez en quoi c'est une externalité, pourquoi
+  chacun entre « trop » souvent du point de vue collectif, et comparez deux réponses
+  possibles.
+
+correction: |
+  *Externalité* : en entrant, l'automobiliste supporte son propre temps de trajet, mais pas
+  le ralentissement qu'il impose à tous les autres. Chacun compare son bénéfice à son seul
+  coût privé et entre même quand le coût total pour la collectivité dépasse ce bénéfice.
+
+  *Réponses* : un **péage de congestion** fait payer le coût imposé aux autres, et laisse
+  entrer ceux pour qui le trajet compte le plus ; il faut pouvoir estimer le bon montant et
+  traiter ses effets sur les ménages modestes. Une **restriction** (jours alternés, zones)
+  est simple à comprendre mais ne distingue pas les trajets utiles des autres, et peut être
+  contournée. On peut aussi agir sur les alternatives (transports en commun).
+
+limites:
+  - "**Le dommage est difficile à chiffrer.** La taxe « juste » suppose une estimation que personne ne connaît précisément."
+  - "**Les effets de répartition comptent** : une correction efficace peut peser surtout sur certains groupes ; l'efficacité n'est pas toute la question."
+  - "**Tout effet sur autrui n'est pas une externalité à corriger** : la concurrence qui fait baisser les prix d'un rival en est un effet normal, transmis par les prix."
+
+associes:
+  - {id: incitations, relation: "faire payer le bon coût"}
+  - {id: theorie-jeux, relation: "intérêt individuel et collectif"}
+  - {id: effets-second-ordre, relation: "conséquences pour les tiers"}
+  - {id: principal-agent, relation: "coûts reportés"}
+
+sources: [pigou-1920, coase-1960, hardin-1968, ostrom-1990]

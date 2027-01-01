@@ -1,0 +1,106 @@
+id: principal-agent
+titre: Problème principal-agent
+famille: humains
+fictif: true
+accroche: "Celui qui agit pour vous n'a pas exactement vos intérêts, et vous ne voyez pas tout ce qu'il fait."
+
+introduction: |
+  Dès qu'une personne (le **principal**) confie une tâche à une autre (l'**agent**), deux
+  problèmes apparaissent : leurs intérêts ne coïncident pas tout à fait, et le principal ne
+  peut pas observer tout ce que fait l'agent. Un propriétaire et son gérant, un client et son
+  artisan, un patient et son médecin : l'agent en sait plus, et il peut en profiter, même
+  sans malhonnêteté.
+
+explication: |
+  Jensen et Meckling ont décrit l'entreprise comme un nœud de relations d'agence, en
+  particulier entre actionnaires et dirigeants. Ils appellent **coûts d'agence** la somme de
+  trois éléments : les dépenses de surveillance du principal, les engagements que l'agent
+  prend pour rassurer, et la perte résiduelle due aux décisions qui restent divergentes
+  [@jensen-meckling-1976].
+
+  Le cœur du problème est l'**aléa moral** : l'effort n'est pas observable, seul le
+  résultat l'est, et le résultat dépend aussi du hasard. Holmström a montré que tout
+  indicateur apportant une information sur l'effort mérite d'entrer dans le contrat, et
+  qu'un contrat doit arbitrer entre **incitation** (lier la rémunération au résultat) et
+  **assurance** (ne pas faire porter à l'agent un risque qu'il ne contrôle pas)
+  [@holmstrom-1979]. Plus le résultat est bruité, plus une prime forte coûte cher en risque,
+  et plus il vaut la peine de mieux mesurer.
+
+  Avec Milgrom, il a ajouté une difficulté : quand l'agent a **plusieurs tâches** dont
+  certaines se mesurent mal, une prime forte sur les tâches mesurables détourne l'effort des
+  autres. Des incitations faibles, un salaire fixe ou une restriction des tâches peuvent
+  alors être préférables [@holmstrom-milgrom-1991].
+
+  Les leviers classiques, chacun avec ses coûts :
+
+  - **aligner** : intéresser l'agent au résultat (primes, participation) ;
+  - **observer** : surveiller, auditer, mesurer plus finement ;
+  - **sélectionner** et **faire confiance** : choisir des agents dont les valeurs rejoignent
+    les siennes, construire une relation durable où la réputation compte.
+
+  Aucun levier ne supprime le problème : il s'agit de le rendre moins coûteux. Et le
+  principal est lui-même souvent l'agent de quelqu'un d'autre.
+
+illustration:
+  type: chaine
+  legende: "Enchaînement typique d'une relation d'agence. Chaque étape est une tendance, pas une fatalité : elle dépend des contrats, de la mesure et de la confiance."
+  etapes:
+    - {ordre: 0, libelle: "Le principal délègue une tâche"}
+    - {ordre: 1, libelle: "L'agent sait ce qu'il fait, le principal non"}
+    - {ordre: 1, libelle: "Leurs intérêts diffèrent en partie"}
+    - {ordre: 2, libelle: "L'agent arbitre selon son intérêt"}
+    - {ordre: 3, libelle: "Surveillance et primes : des coûts d'agence"}
+
+exemple_professionnel: |
+  Une entreprise fictive confie ses placements à un gérant payé en fonction de la
+  performance du trimestre. Le gérant n'a aucun intérêt à la fraude ; mais il a intérêt à
+  prendre davantage de risques à court terme, car une perte lointaine lui coûte peu et un
+  gain rapide lui rapporte beaucoup. Un contrat mieux conçu étale la rémunération sur
+  plusieurs années et la relie aussi au risque pris, pas seulement au rendement.
+
+exemple_quotidien: |
+  Théo (fictif) fait rénover sa salle de bains et paie l'artisan à l'heure. L'artisan n'a pas
+  de raison particulière d'aller vite. Avec un forfait, le risque change de camp : l'artisan
+  a intérêt à aller vite, peut-être au détriment des finitions invisibles. Aucun contrat
+  n'aligne tout ; Théo choisit le forfait, avec une visite de contrôle avant la pose du
+  carrelage.
+
+experience:
+  composant: principal-agent
+  niveau: simple
+  titre: "La prime et le risque"
+  consigne: |
+    Un agent fictif choisit son effort selon la part du résultat qu'il touche. Plus cette
+    part est grande, plus il travaille, mais plus il supporte un hasard qu'il ne contrôle pas.
+    Réglez la part variable, le bruit de la mesure et l'aversion au risque : observez les
+    gains du principal, ceux de l'agent, et la part qui maximise leur total.
+  prediction: "Quand la mesure du résultat devient plus bruitée, la meilleure part variable augmente-t-elle ou diminue-t-elle ?"
+
+exercice: |
+  Une association fictive emploie des démarcheurs pour recueillir des dons réguliers. Elle
+  envisage de les payer uniquement à la commission. Identifiez le principal, l'agent, ce qui
+  est mal observable, et deux effets indésirables possibles. Proposez un contrat plus
+  équilibré.
+
+correction: |
+  *Principal* : l'association ; *agent* : le démarcheur. *Mal observable* : la qualité de
+  l'échange (pression exercée, information donnée), la durée probable des dons obtenus.
+
+  *Effets possibles* : dons obtenus sous pression puis vite annulés ; image de l'association
+  dégradée ; démarcheurs exposés à un revenu très variable, qui partent vite. *Contrat plus
+  équilibré* : un fixe, une commission modérée calculée sur les dons **encore actifs** après
+  quelques mois, un contrôle qualitatif d'un échantillon d'échanges. Le contrat reste un
+  compromis entre incitation, risque et coût de la mesure.
+
+limites:
+  - "**Les agents ne sont pas que calculateurs.** Motivation intrinsèque, normes professionnelles et loyauté comptent ; un contrat très incitatif peut même les affaiblir."
+  - "**Le principal est souvent mal identifié.** Dans une organisation, il y a des chaînes de délégation, et des principaux multiples aux intérêts divergents."
+  - "**Les modèles formels supposent beaucoup** : préférences connues, risques chiffrables, contrats exécutables. Ils éclairent l'arbitrage sans donner la prime exacte."
+
+associes:
+  - {id: incitations, relation: "ce que le contrat récompense"}
+  - {id: goodhart, relation: "l'indicateur devient la cible"}
+  - {id: theorie-jeux, relation: "interaction stratégique"}
+  - {id: externalites, relation: "coûts reportés sur d'autres"}
+
+sources: [jensen-meckling-1976, holmstrom-1979, holmstrom-milgrom-1991]

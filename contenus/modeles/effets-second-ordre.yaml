@@ -1,0 +1,100 @@
+id: effets-second-ordre
+titre: Effets de second ordre
+famille: systemes
+vedette: true
+fictif: true
+accroche: "Et ensuite ? Les conséquences des conséquences."
+
+introduction: |
+  Une action a des effets immédiats, faciles à voir : ce sont les **effets de premier ordre**.
+  Puis le monde réagit. Les gens s'adaptent, les prix bougent, les habitudes changent :
+  ce sont les **effets de second ordre**. Ils arrivent plus tard, ailleurs, et contredisent
+  parfois le premier effet.
+
+explication: |
+  Robert Merton a analysé dès 1936 les « conséquences inattendues de l'action délibérée » :
+  ignorance, erreur d'analyse, intérêt immédiat qui masque le long terme, ou prophétie qui
+  modifie les conditions mêmes qu'elle décrit [@merton-1936].
+
+  Les effets de second ordre naissent surtout de trois mécanismes :
+
+  - **L'adaptation des acteurs.** Les personnes concernées modifient leur comportement en
+    réponse à l'action. Une règle change les incitations, et donc les conduites (voir
+    [[incitations]]).
+  - **Les boucles de rétroaction.** L'effet revient sur sa cause : si élargir une route réduit
+    le temps de trajet, la route devient plus attractive, attire plus de voitures, et la
+    congestion revient en partie (voir [[boucle-retroaction]]).
+  - **Les délais.** L'effet de second ordre apparaît après un temps, quand on a déjà conclu
+    au succès ou à l'échec.
+
+  Le second ordre n'est pas toujours négatif, et il n'est pas toujours plus fort que le
+  premier. Le réflexe utile est simplement de poser la question : *et ensuite, que feront les
+  gens, et le système ?*
+
+illustration:
+  type: chaine
+  legende: "Élargir une route : l'effet de premier ordre (trajets plus rapides) déclenche une réaction (plus de trafic) qui l'érode. L'ampleur réelle dépend du contexte : c'est une hypothèse à examiner, pas une loi."
+  etapes:
+    - {ordre: 0, libelle: "On élargit la route"}
+    - {ordre: 1, libelle: "Le trajet devient plus rapide"}
+    - {ordre: 2, libelle: "Plus de personnes choisissent la voiture"}
+    - {ordre: 2, libelle: "Certaines déménagent plus loin"}
+    - {ordre: 3, libelle: "Le trafic augmente, le gain de temps s'érode"}
+
+exemple_professionnel: |
+  Une entreprise fictive décide de mesurer ses développeurs au nombre de tickets fermés.
+  Premier ordre : les tickets se ferment plus vite. Second ordre : les tickets sont découpés
+  en petits morceaux, les problèmes difficiles sont évités, et la qualité baisse. Troisième
+  ordre : les meilleurs développeurs, lassés, partent. La mesure a transformé le travail
+  qu'elle devait observer (voir [[goodhart]]).
+
+exemple_quotidien: |
+  Inès (fictive) installe un bloqueur de réseaux sociaux sur son ordinateur. Premier ordre :
+  elle y passe moins de temps. Second ordre : elle consulte davantage son téléphone, où rien
+  n'est bloqué. Le bon indicateur n'était pas « temps sur l'ordinateur », mais « temps de
+  concentration ».
+
+experience:
+  composant: effets-second-ordre
+  niveau: riche
+  titre: "La route qui se remplit"
+  consigne: |
+    Un modèle volontairement simple : après l'élargissement, le temps de trajet baisse, puis
+    la demande s'ajuste progressivement au temps de trajet. Réglez la capacité ajoutée et la
+    sensibilité de la demande, puis observez la trajectoire sur trois ans. Tous les paramètres
+    sont des **hypothèses** : le modèle montre un mécanisme, il ne prédit pas une ville réelle.
+  prediction: "Si l'on augmente la capacité de 30 %, de combien le temps de trajet aura-t-il baissé au bout de trois ans ?"
+
+exercice: |
+  Une mairie fictive rend les transports en commun gratuits pour réduire la pollution.
+  Listez deux effets de premier ordre, puis au moins trois effets de second ordre possibles
+  (dont au moins un favorable et un défavorable à l'objectif).
+
+correction: |
+  *Premier ordre* : plus de voyageurs dans les transports ; moins de recettes de billetterie.
+
+  *Second ordre possibles* (hypothèses à vérifier, pas certitudes) :
+  - une partie des nouveaux voyageurs venaient de la marche ou du vélo, pas de la voiture :
+    l'effet sur la pollution est plus faible que prévu ;
+  - la saturation des lignes aux heures de pointe dégrade le service et fait revenir
+    certains usagers à la voiture ;
+  - la perte de recettes réduit les investissements, donc la qualité à long terme ;
+  - des automobilistes abandonnent leur voiture, le trafic baisse, les bus circulent plus
+    vite : boucle favorable.
+
+  L'important n'est pas la liste exacte, mais le réflexe : chaque réponse d'un acteur est
+  une nouvelle cause.
+
+limites:
+  - "**La chaîne diverge vite.** Au-delà du deuxième ou troisième ordre, les effets deviennent très incertains ; les présenter comme des prévisions serait de la fausse précision."
+  - "**Risque d'immobilisme.** On peut toujours imaginer un effet pervers. L'argument « cela aura des effets inattendus » ne suffit pas à rejeter une action : il faut en estimer la plausibilité et l'ampleur."
+  - "**Ce n'est pas une méthode de calcul**, mais une discipline de questionnement ; la quantification demande un modèle explicite (voir la carte de système du laboratoire)."
+
+associes:
+  - {id: boucles-retroaction, relation: "le mécanisme du retour"}
+  - {id: incitations, relation: "les acteurs s'adaptent"}
+  - {id: goodhart, relation: "cas typique"}
+  - {id: cout-opportunite, relation: "ce qu'on ne voit pas"}
+  - {id: externalites, relation: "effets sur des tiers"}
+
+sources: [merton-1936, bastiat-1850, sterman-2000]

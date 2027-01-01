@@ -1,0 +1,198 @@
+/* System Mapper — symbologie de la carte et mise en page de l'éditeur (direction artistique). */
+
+/* ───────── Canevas ───────── */
+.carte-canevas { position: relative; width: 100%; height: 100%; min-height: 440px; overflow: hidden; background: var(--surface); }
+.carte-lecture { border: 1px solid var(--trait); border-radius: var(--r-1); }
+.carte-lecture .carte-svg .noeud { cursor: pointer; }
+.carte-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; user-select: none; -webkit-user-select: none; }
+.carte-svg:active { cursor: grabbing; }
+.carte-svg[data-mode="noeud"] { cursor: crosshair; }
+.carte-svg[data-mode="lien"] .noeud { cursor: alias; }
+
+/* Nœuds */
+.carte-svg .noeud { cursor: pointer; transition: opacity var(--t-moyen); outline: none; }
+.carte-svg .noeud .forme { fill: var(--surface); stroke: var(--encre); transition: stroke var(--t-court); }
+.carte-svg .noeud[data-type="stock"] .forme { fill: var(--surface-2); }
+.carte-svg .noeud[data-type="objectif"] .double { fill: none; stroke: var(--encre); stroke-width: .8; }
+.carte-svg .noeud[data-type="variable"] .forme { fill: var(--fond); }
+.carte-svg .noeud[data-type="flux"] .forme { fill: var(--fond); }
+.carte-svg .noeud .halo { fill: var(--accent-doux); stroke: none; opacity: 0; transition: opacity var(--t-court); }
+.carte-svg .noeud:hover .halo, .carte-svg .noeud:focus-visible .halo { opacity: .6; }
+.carte-svg .noeud.selection .halo { opacity: 1; }
+.carte-svg .noeud.selection .forme { stroke: var(--accent); }
+.carte-svg .noeud.cible .halo { opacity: 1; fill: var(--accent-doux); }
+.carte-svg .noeud.cible .forme { stroke: var(--accent); stroke-width: 2.4 !important; }
+.carte-svg .noeud.deplace { filter: drop-shadow(0 6px 10px rgba(34, 32, 28, .16)); }
+.carte-svg .noeud .libelle { font-family: var(--police-ui); font-size: 15px; font-weight: 500; fill: var(--encre); pointer-events: none; }
+.carte-svg .noeud .type-noeud { font-family: var(--police-mono); font-size: 9.5px; letter-spacing: .08em; fill: var(--encre-3); pointer-events: none; display: none; }
+.carte-svg .noeud .detail { font-family: var(--police-texte); font-style: italic; font-size: 12.5px; fill: var(--encre-2); pointer-events: none; display: none; }
+.carte-svg .noeud .marque-levier { fill: var(--accent); }
+.carte-svg .noeud .marque-goulot { fill: var(--alerte); }
+.carte-svg .noeud .marque-texte { font-family: var(--police-mono); font-size: 10px; font-weight: 500; fill: var(--surface); text-anchor: middle; }
+
+/* Liens */
+.carte-svg .lien { cursor: pointer; transition: opacity var(--t-moyen); }
+.carte-svg .lien .zone { fill: none; stroke: transparent; stroke-width: 14; }
+.carte-svg .lien .trait { fill: none; stroke: var(--encre); stroke-linecap: round; transition: stroke var(--t-court); }
+.carte-svg .lien[data-statut="incertain"] .trait { stroke: var(--encre-2); }
+.carte-svg .lien .trait2 { fill: none; stroke: var(--encre); stroke-linecap: butt; }
+.carte-svg .lien[data-type="flux"] .trait { stroke: var(--surface); }
+.carte-svg .lien[data-type="flux"] .trait2 { stroke: var(--encre-2); }
+.carte-svg .lien:hover .trait { stroke: var(--accent); }
+.carte-svg .lien.selection .trait { stroke: var(--accent); }
+.carte-svg .lien.selection[data-type="flux"] .trait2 { stroke: var(--accent); }
+.carte-svg .lien .delai line { stroke: var(--encre); stroke-width: 1.6; }
+.carte-svg .lien .polarite circle { fill: var(--surface); stroke: var(--trait); stroke-width: 1; r: min(calc(8.5px / var(--k, 1)), 12.5px); }
+.carte-svg .lien .polarite text { font-family: var(--police-ui); font-size: min(calc(14px / var(--k, 1)), 20px); dominant-baseline: central; font-weight: 600; text-anchor: middle; fill: var(--accent-2); pointer-events: none; }
+.carte-svg .lien .polarite[data-signe="plus"] text { fill: var(--positif); }
+.carte-svg .lien .polarite[data-signe="inconnu"] text { fill: var(--encre-3); font-weight: 500; }
+.carte-svg .lien .polarite[data-signe="inconnu"] circle { stroke-dasharray: 2 2; }
+.carte-svg .lien .detail-lien { font-family: var(--police-mono); font-size: 10px; fill: var(--encre-3); display: none; pointer-events: none; }
+.carte-svg .carte-temporaire { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; pointer-events: none; }
+
+/* Groupes : des régions de l'atlas */
+.carte-svg .groupe path { fill: var(--surface-2); fill-opacity: .55; stroke: var(--trait); stroke-width: 1; stroke-dasharray: 2 3; }
+.carte-svg .groupe text { font-family: var(--police-ui); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; fill: var(--accent-2); }
+
+/* Boucles */
+.carte-svg .surlignage-boucle { fill: none; stroke: var(--accent-2); stroke-opacity: .22; stroke-width: 12; stroke-linecap: round; pointer-events: none; }
+.carte-svg .etiquette-boucle { cursor: pointer; }
+.carte-svg .etiquette-boucle .arc { fill: none; stroke: var(--accent-2); stroke-width: 1.5; }
+.carte-svg .etiquette-boucle .lettre { font-family: var(--police-titre); font-size: 17px; font-weight: 500; text-anchor: middle; fill: var(--accent-2); }
+.carte-svg .etiquette-boucle .delai-boucle { font-family: var(--police-mono); font-size: 9.5px; text-anchor: middle; fill: var(--encre-3); }
+.carte-svg .etiquette-boucle.active .arc { stroke-width: 2.4; }
+.carte-svg .etiquette-boucle:hover .arc { stroke-width: 2.4; }
+
+/* Focalisation et boucle active : le reste s'estompe */
+.carte-svg.focalise .noeud:not(.voisin), .carte-svg.focalise .lien:not(.voisin) { opacity: .14; }
+.carte-svg.boucle-active .noeud:not(.en-boucle) { opacity: .3; }
+.carte-svg.boucle-active .lien:not(.en-boucle) { opacity: .18; }
+
+/* Zoom sémantique. Plancher de lisibilité : un libellé ne descend jamais sous 11 px à l'écran ;
+   en deçà du seuil de la vue globale (k < 0,6), seuls les nœuds importants restent nommés. */
+.carte-svg[data-niveau="2"] .noeud .libelle { font-size: max(15px, calc(11px / var(--k, 1))); paint-order: stroke; stroke: var(--surface);
+  stroke-width: clamp(0px, calc((0.74 - var(--k, 1)) * 14px / var(--k, 1)), 4px); stroke-linejoin: round; }
+.carte-svg[data-niveau="1"] .noeud .libelle { display: none; }
+.carte-svg[data-niveau="1"] .noeud.important .libelle { display: inline; font-size: calc(12.5px / var(--k, 1)); paint-order: stroke; stroke: var(--surface); stroke-width: calc(4px / var(--k, 1)); }
+.carte-svg[data-niveau="1"] .noeud .forme { fill: var(--surface-2); }
+.carte-svg[data-niveau="1"] .lien .polarite, .carte-svg[data-niveau="1"] .lien .delai { display: none; }
+.carte-svg[data-niveau="1"] .noeud .glyphe { display: none; }
+.carte-svg[data-niveau="1"] .groupe path { fill-opacity: .85; }
+.carte-svg[data-niveau="3"] .noeud .type-noeud, .carte-svg[data-niveau="3"] .noeud .detail, .carte-svg[data-niveau="3"] .lien .detail-lien { display: inline; }
+/* Au niveau détail, les annotations gardent une taille d'écran constante (comme les toponymes d'une carte) */
+.carte-svg[data-niveau="3"] .noeud .type-noeud { font-size: calc(10px / var(--k, 1)); }
+.carte-svg[data-niveau="3"] .noeud .detail, .carte-svg.focalise .noeud.voisin .detail { font-size: calc(13px / var(--k, 1)); paint-order: stroke; stroke: var(--surface); stroke-width: calc(4px / var(--k, 1)); }
+.carte-svg[data-niveau="3"] .lien .detail-lien { font-size: calc(10.5px / var(--k, 1)); paint-order: stroke; stroke: var(--surface); stroke-width: calc(3px / var(--k, 1)); }
+.carte-svg.focalise .noeud.voisin .type-noeud, .carte-svg.focalise .noeud.voisin .detail { display: inline; }
+
+/* ───────── Éditeur ───────── */
+.carte-editeur { display: grid; grid-template-columns: 56px minmax(0, 1fr) 360px; grid-template-rows: auto minmax(0, 1fr);
+  height: calc(100vh - var(--hauteur-barre)); background: var(--fond); }
+.carte-tete { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--e-4); padding: var(--e-2) var(--e-4) var(--e-2) var(--e-4); border-bottom: 1px solid var(--trait); min-height: 56px; }
+.carte-tete .retour { color: var(--encre-3); text-decoration: none; font-size: var(--taille-1); white-space: nowrap; }
+.carte-tete .retour:hover { color: var(--accent); }
+.carte-titres { flex: 1 1 auto; min-width: 120px; display: grid; gap: 0; }
+.carte-titres .carte-dossier { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60ch; }
+.carte-titre { flex: 1 1 auto; min-width: 120px; border: 0; background: transparent; font-family: var(--police-titre); font-size: 24px; color: var(--encre); padding: 4px 0; border-bottom: 1px solid transparent; }
+.carte-titre:hover { border-bottom-color: var(--trait); }
+.carte-titre:focus { outline: none; border-bottom-color: var(--accent); }
+.carte-etat { font-size: var(--taille-0); color: var(--encre-3); white-space: nowrap; font-family: var(--police-mono); }
+.carte-etat.sale { color: var(--alerte); }
+.carte-tete-actions { display: flex; gap: var(--e-2); align-items: center; }
+.carte-fil { font-size: var(--taille-1); color: var(--encre-2); display: flex; gap: 6px; align-items: center; }
+.carte-fil button { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit; }
+
+/* Palette d'outils : colonne d'instruments */
+.carte-palette { border-right: 1px solid var(--trait); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--e-3) 0; background: var(--fond); }
+.carte-outil { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid transparent; background: none; border-radius: var(--r-1); color: var(--encre-2); cursor: pointer; position: relative; }
+.carte-outil:hover { background: var(--surface-2); color: var(--encre); }
+.carte-outil[aria-pressed="true"] { background: var(--surface); border-color: var(--encre); color: var(--encre); box-shadow: var(--ombre-1); }
+.carte-outil svg { width: 20px; height: 20px; }
+.carte-outil .raccourci { position: absolute; right: 2px; bottom: 0; font-family: var(--police-mono); font-size: 9px; color: var(--encre-3); }
+.carte-palette hr { width: 28px; margin: 6px 0; }
+.carte-types { position: absolute; left: 60px; top: 0; z-index: 20; background: var(--surface); border: 1px solid var(--trait); border-top: 2px solid var(--encre); box-shadow: var(--ombre-2); padding: var(--e-2); display: grid; grid-template-columns: repeat(3, 96px); gap: 4px; }
+.carte-types button { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; background: none; border: 1px solid transparent; border-radius: var(--r-1); cursor: pointer; font-size: 12px; color: var(--encre); }
+.carte-types button:hover, .carte-types button[aria-pressed="true"] { background: var(--surface-2); border-color: var(--trait); }
+.carte-types svg { width: 64px; height: 28px; overflow: visible; }
+.carte-types svg path, .carte-types svg rect { fill: var(--surface); stroke: var(--encre); stroke-width: 1.2; }
+
+.carte-scene { position: relative; min-width: 0; min-height: 0; }
+.carte-scene > .carte-canevas { position: absolute; inset: 0; }
+
+/* Cartouche : légende + rappel permanent (atlas) */
+.carte-cartouche { position: absolute; left: var(--e-4); bottom: var(--e-4); max-width: 420px; background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid var(--trait); border-top: 2px solid var(--encre); padding: var(--e-2) var(--e-3); font-size: 11.5px; color: var(--encre-2); box-shadow: var(--ombre-1); }
+.carte-cartouche .rappel { font-family: var(--police-texte); font-style: italic; font-size: 14px; color: var(--encre); margin: 0 0 6px; }
+.carte-cartouche .rangs { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.carte-cartouche .rangs span { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.carte-cartouche .replier { position: absolute; right: 6px; top: 4px; background: none; border: 0; color: var(--encre-3); cursor: pointer; font-size: 13px; padding: 2px 6px; }
+.carte-cartouche .replier:hover { color: var(--encre); }
+.carte-cartouche.replie .rangs, .carte-cartouche.replie details { display: none; }
+.carte-cartouche.replie .rappel { margin: 0 18px 0 0; }
+.carte-cartouche details summary { cursor: pointer; color: var(--encre-3); font-size: 11px; margin-top: 4px; }
+.carte-cartouche .types-legende { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 14px; margin-top: 6px; }
+.carte-echelle { position: absolute; right: var(--e-4); bottom: var(--e-4); display: flex; gap: 4px; align-items: center; }
+.carte-echelle .niveau { font-family: var(--police-mono); font-size: 10.5px; color: var(--encre-3); margin-right: 6px; text-align: right; line-height: 1.3; }
+.carte-echelle button { width: 30px; height: 30px; border: 1px solid var(--trait); background: var(--surface); color: var(--encre); border-radius: var(--r-1); cursor: pointer; font-size: 15px; }
+.carte-echelle button:hover { border-color: var(--encre); }
+/* Premiers pas : fiche d'invites, en haut à gauche de la scène */
+.carte-guide { position: absolute; left: var(--e-4); top: var(--e-4); width: min(330px, calc(100% - 2 * var(--e-4))); background: var(--surface);
+  border: 1px solid var(--trait); border-top: 2px solid var(--accent); border-radius: var(--r-1); box-shadow: var(--ombre-1); padding: var(--e-3) var(--e-4); font-size: var(--taille-1); z-index: 2; }
+.carte-guide .surtitre { margin: 0 0 var(--e-2); }
+.carte-guide ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-2); }
+.carte-guide li { display: grid; grid-template-columns: 22px 1fr; gap: var(--e-2); align-items: start; color: var(--encre-3); }
+.carte-guide li.courante { color: var(--encre); }
+.carte-guide li.fait strong { text-decoration: line-through; text-decoration-color: var(--trait-fort); font-weight: 500; }
+.carte-guide li strong { font-weight: 600; }
+.carte-guide li p { margin: 4px 0 0; color: var(--encre-2); line-height: 1.45; }
+.carte-guide .case { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--trait-fort); display: grid; place-items: center; font-family: var(--police-mono); font-size: 11px; }
+.carte-guide li.courante .case { border-color: var(--accent); color: var(--accent); }
+.carte-guide li.fait .case { background: var(--positif); border-color: var(--positif); color: var(--surface); }
+.carte-guide .bravo { margin: var(--e-3) 0 0; font-family: var(--police-texte); font-style: italic; color: var(--encre); }
+.carte-guide .replier { position: absolute; right: 6px; top: 4px; background: none; border: 0; color: var(--encre-3); cursor: pointer; font-size: 16px; padding: 2px 6px; }
+.carte-aide-vide { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.carte-aide-vide > div { pointer-events: auto; max-width: 440px; text-align: center; }
+.carte-aide-vide h2 { font-size: 28px; }
+
+/* Panneau latéral */
+.carte-panneau { border-left: 1px solid var(--trait); background: var(--fond); overflow-y: auto; padding: var(--e-4) var(--e-5) var(--e-7); }
+.carte-panneau h3 { font-size: 21px; margin: var(--e-1) 0 var(--e-3); }
+.carte-panneau .dl-champ { margin-bottom: var(--e-3); }
+.carte-panneau .deux { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); }
+.carte-panneau .section { border-top: 1px solid var(--trait); padding-top: var(--e-3); margin-top: var(--e-4); }
+.carte-panneau .section > h4 { font-size: var(--taille-0); letter-spacing: .12em; text-transform: uppercase; color: var(--encre-3); font-weight: 500; margin-bottom: var(--e-2); }
+.carte-segments { justify-self: start; display: inline-flex; border: 1px solid var(--trait); border-radius: var(--r-1); overflow: hidden; }
+.carte-segments button { border: 0; border-right: 1px solid var(--trait); background: var(--surface); padding: 6px 12px; cursor: pointer; font-size: var(--taille-1); color: var(--encre-2); min-width: 40px; }
+.carte-segments button:last-child { border-right: 0; }
+.carte-segments button[aria-pressed="true"] { background: var(--encre); color: var(--surface); }
+.carte-segments.polarite button { font-size: 17px; font-weight: 600; padding: 3px 14px; }
+.carte-relation { font-family: var(--police-texte); font-size: 18px; line-height: 1.35; margin-bottom: var(--e-3); }
+.carte-relation .fleche { color: var(--encre-3); margin: 0 6px; }
+.carte-liste-analyse { list-style: none; margin: 0; padding: 0; }
+.carte-liste-analyse li { border-bottom: 1px solid var(--trait); padding: var(--e-2) 0; font-size: var(--taille-1); }
+.carte-liste-analyse li button.boucle { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; color: var(--encre); font: inherit; display: grid; grid-template-columns: 34px 1fr; gap: 6px; width: 100%; }
+.carte-liste-analyse li button.boucle:hover .chemin { color: var(--accent); }
+.carte-liste-analyse li button.boucle[aria-pressed="true"] .chemin { color: var(--accent-2); }
+.carte-liste-analyse .lettre { font-family: var(--police-titre); font-size: 18px; color: var(--accent-2); }
+.carte-liste-analyse .limites { color: var(--encre-3); font-size: 11.5px; margin-top: 2px; font-style: italic; font-family: var(--police-texte); }
+.carte-compte { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-3); margin: var(--e-3) 0; }
+.carte-compte div { display: grid; }
+.carte-compte b { font-family: var(--police-mono); font-size: 22px; font-weight: 500; }
+.carte-compte span { font-size: var(--taille-0); color: var(--encre-3); }
+
+/* Liste des cartes */
+.carte-liste { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--trait-fort); }
+.carte-liste li { border-bottom: 1px solid var(--trait); }
+.carte-liste a { display: grid; grid-template-columns: 1fr auto; gap: var(--e-3); padding: var(--e-4) 0; color: var(--encre); text-decoration: none; }
+.carte-liste a:hover .t { color: var(--accent); }
+.carte-liste .t { font-family: var(--police-texte); font-size: 21px; }
+
+@media (max-width: 1100px) {
+  .carte-editeur { grid-template-columns: 52px minmax(0, 1fr) 300px; }
+  .carte-cartouche { max-width: 300px; }
+  .carte-cartouche .types-legende { grid-template-columns: repeat(2, auto); }
+}
+.limites-meca { margin-top: 6px; font-size: 11.5px; color: var(--encre-3); }
+.limites-meca summary { cursor: pointer; }
+.limites-meca ul { margin: 4px 0 0; padding-left: 1.1em; font-family: var(--police-texte); font-style: italic; font-size: 13px; }
+.carte-svg.boucle-active .etiquette-boucle:not(.active) { opacity: .35; }

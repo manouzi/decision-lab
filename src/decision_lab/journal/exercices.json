@@ -1,0 +1,596 @@
+{
+ "version": 1,
+ "questions": [
+  {
+   "id": "premiers-100",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Combien y a-t-il de nombres premiers inférieurs à 100 ?",
+   "unite": "nombres premiers",
+   "valeur": 25,
+   "explication": "2, 3, 5, 7, 11, … 97 : il y en a 25.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "deux-puissance-20",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Combien vaut 2 à la puissance 20 ?",
+   "unite": "",
+   "valeur": 1048576,
+   "explication": "2^10 = 1 024, donc 2^20 = 1 024 × 1 024 = 1 048 576.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "secondes-annee",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Combien de secondes compte une année de 365 jours ?",
+   "unite": "secondes",
+   "valeur": 31536000,
+   "explication": "365 × 24 × 3 600 = 31 536 000.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "factorielle-10",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "De combien de façons peut-on ranger 10 livres différents sur une étagère ?",
+   "unite": "façons",
+   "valeur": 3628800,
+   "explication": "10! = 10 × 9 × … × 1 = 3 628 800.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "grilles-6-49",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Combien de combinaisons différentes de 6 numéros peut-on choisir parmi 49 ?",
+   "unite": "combinaisons",
+   "valeur": 13983816,
+   "explication": "C(49, 6) = 49! / (6! × 43!) = 13 983 816.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "somme-1000",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Combien vaut la somme des entiers de 1 à 1 000 ?",
+   "unite": "",
+   "valeur": 500500,
+   "explication": "Formule de Gauss : 1 000 × 1 001 / 2 = 500 500.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "diagonales-20",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Combien de diagonales possède un polygone convexe à 20 côtés ?",
+   "unite": "diagonales",
+   "valeur": 170,
+   "explication": "n(n − 3)/2 = 20 × 17 / 2 = 170.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "mains-poker",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Combien de mains différentes de 5 cartes peut-on tirer d'un jeu de 52 cartes ?",
+   "unite": "mains",
+   "valeur": 2598960,
+   "explication": "C(52, 5) = 2 598 960.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "chiffres-2-100",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Combien de chiffres a le nombre 2 à la puissance 100, écrit en base 10 ?",
+   "unite": "chiffres",
+   "valeur": 31,
+   "explication": "100 × log10(2) ≈ 30,1, donc 31 chiffres.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "angles-hexagone",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Quelle est la somme des angles intérieurs d'un hexagone ?",
+   "unite": "degrés",
+   "valeur": 720,
+   "explication": "(n − 2) × 180 = 4 × 180 = 720.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "feuille-pliee",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Une feuille de 0,1 mm d'épaisseur est pliée en deux 42 fois (en théorie). Quelle épaisseur atteint-elle ?",
+   "unite": "km",
+   "valeur": 439804.65,
+   "explication": "0,1 mm × 2^42 ≈ 439 805 km : la croissance exponentielle défie l'intuition.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "million-secondes",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "Combien de jours dure un million de secondes ?",
+   "unite": "jours",
+   "valeur": 11.574,
+   "explication": "1 000 000 / 86 400 ≈ 11,57 jours.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "interets-composes",
+   "type": "intervalle",
+   "domaine": "calcul",
+   "enonce": "1 000 € placés à 5 % par an, intérêts composés, pendant 30 ans : quel capital final ?",
+   "unite": "€",
+   "valeur": 4321.94,
+   "explication": "1 000 × 1,05^30 ≈ 4 321,94 €.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "jours-2000-2100",
+   "type": "intervalle",
+   "domaine": "calendrier",
+   "enonce": "Combien de jours séparent le 1er janvier 2000 du 1er janvier 2100 (calendrier grégorien) ?",
+   "unite": "jours",
+   "valeur": 36525,
+   "explication": "100 × 365 + 25 années bissextiles (2000 compris, 2100 non atteint) = 36 525.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "annee-gregorienne",
+   "type": "intervalle",
+   "domaine": "calendrier",
+   "enonce": "Quelle est la durée moyenne, en jours, d'une année du calendrier grégorien ?",
+   "unite": "jours",
+   "valeur": 365.2425,
+   "explication": "97 années bissextiles tous les 400 ans : (400 × 365 + 97) / 400 = 365,2425.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "annee-lumiere",
+   "type": "intervalle",
+   "domaine": "unités",
+   "enonce": "Quelle distance parcourt la lumière dans le vide en une année julienne (365,25 jours) ?",
+   "unite": "milliers de milliards de km",
+   "valeur": 9.4607,
+   "explication": "299 792,458 km/s × 365,25 × 86 400 s ≈ 9,4607 × 10^12 km.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "anniversaires-23",
+   "type": "binaire",
+   "domaine": "probabilités",
+   "enonce": "Dans un groupe de 23 personnes, il y a plus d'une chance sur deux que deux d'entre elles aient le même jour d'anniversaire.",
+   "reponse": true,
+   "explication": "Avec 365 jours équiprobables, la probabilité vaut environ 50,7 %.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "anniversaires-30",
+   "type": "binaire",
+   "domaine": "probabilités",
+   "enonce": "Dans un groupe de 30 personnes, il y a plus d'une chance sur deux que toutes soient nées des jours différents.",
+   "reponse": false,
+   "explication": "Elle n'est que d'environ 29,4 % (365 jours équiprobables).",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "de-mere-un-six",
+   "type": "binaire",
+   "domaine": "probabilités",
+   "enonce": "En lançant 4 fois un dé, on a plus d'une chance sur deux d'obtenir au moins un six.",
+   "reponse": true,
+   "explication": "1 − (5/6)^4 ≈ 51,8 % (problème du chevalier de Méré).",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "de-mere-double-six",
+   "type": "binaire",
+   "domaine": "probabilités",
+   "enonce": "En lançant 24 fois deux dés, on a plus d'une chance sur deux d'obtenir au moins un double six.",
+   "reponse": false,
+   "explication": "1 − (35/36)^24 ≈ 49,1 %.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "cinq-piles",
+   "type": "binaire",
+   "domaine": "probabilités",
+   "enonce": "En lançant 10 fois une pièce équilibrée, la probabilité d'obtenir exactement 5 piles dépasse 30 %.",
+   "reponse": false,
+   "explication": "C(10, 5) / 2^10 = 252 / 1 024 ≈ 24,6 %.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "test-medical",
+   "type": "binaire",
+   "domaine": "probabilités",
+   "enonce": "Un test est fiable à 99 % (malades comme bien portants) ; la maladie touche 1 % des gens. Une personne testée positive a plus de 90 % de chances d'être malade.",
+   "reponse": false,
+   "explication": "Théorème de Bayes : 0,99 × 0,01 / (0,99 × 0,01 + 0,01 × 0,99) = 50 %.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "doublement-7",
+   "type": "binaire",
+   "domaine": "calcul",
+   "enonce": "Un capital placé à 7 % par an (intérêts composés) double en moins de 11 ans.",
+   "reponse": true,
+   "explication": "ln 2 / ln 1,07 ≈ 10,2 ans (règle approchée « 72 / 7 »).",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "e-pi",
+   "type": "binaire",
+   "domaine": "calcul",
+   "enonce": "e^π est plus grand que π^e.",
+   "reponse": true,
+   "explication": "e^π ≈ 23,14 et π^e ≈ 22,46.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "racine-2",
+   "type": "binaire",
+   "domaine": "calcul",
+   "enonce": "La racine carrée de 2 est supérieure à 1,415.",
+   "reponse": false,
+   "explication": "√2 ≈ 1,41421.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "milliard-secondes",
+   "type": "binaire",
+   "domaine": "calcul",
+   "enonce": "Un milliard de secondes dure plus de 30 ans.",
+   "reponse": true,
+   "explication": "10^9 / (365,25 × 86 400) ≈ 31,7 ans.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "premiers-deux-centaines",
+   "type": "binaire",
+   "domaine": "calcul",
+   "enonce": "Il y a plus de nombres premiers entre 1 et 100 qu'entre 101 et 200.",
+   "reponse": true,
+   "explication": "25 contre 21.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "bissextile-2000",
+   "type": "binaire",
+   "domaine": "calendrier",
+   "enonce": "L'année 2000 était bissextile.",
+   "reponse": true,
+   "explication": "Divisible par 400 : bissextile dans le calendrier grégorien.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "bissextile-1900",
+   "type": "binaire",
+   "domaine": "calendrier",
+   "enonce": "L'année 1900 était bissextile (calendrier grégorien).",
+   "reponse": false,
+   "explication": "Divisible par 100 mais pas par 400 : non bissextile.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "julien-moyenne",
+   "type": "binaire",
+   "domaine": "calendrier",
+   "enonce": "Dans le calendrier julien, l'année dure en moyenne 365,25 jours.",
+   "reponse": true,
+   "explication": "Un jour bissextile tous les 4 ans : (3 × 365 + 366) / 4 = 365,25.",
+   "source": {
+    "type": "calcul",
+    "texte": "Calcul vérifiable ; le test automatique le refait."
+   }
+  },
+  {
+   "id": "vitesse-lumiere",
+   "type": "intervalle",
+   "domaine": "unités",
+   "enonce": "Quelle est la vitesse de la lumière dans le vide ?",
+   "unite": "km/s",
+   "valeur": 299792.458,
+   "explication": "Elle vaut exactement 299 792 458 m/s : c'est une constante qui définit le mètre.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "cesium",
+   "type": "intervalle",
+   "domaine": "unités",
+   "enonce": "Quelle est la fréquence de la transition hyperfine du césium 133, qui définit la seconde ?",
+   "unite": "GHz",
+   "valeur": 9.19263177,
+   "explication": "Exactement 9 192 631 770 Hz.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "zero-celsius",
+   "type": "intervalle",
+   "domaine": "unités",
+   "enonce": "À combien de kelvins correspond 0 °C ?",
+   "unite": "K",
+   "valeur": 273.15,
+   "explication": "t/°C = T/K − 273,15 par définition.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "unites-base",
+   "type": "intervalle",
+   "domaine": "unités",
+   "enonce": "Combien le Système international compte-t-il d'unités de base ?",
+   "unite": "unités",
+   "valeur": 7,
+   "explication": "Seconde, mètre, kilogramme, ampère, kelvin, mole, candela.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "kilogramme-planck",
+   "type": "binaire",
+   "domaine": "unités",
+   "enonce": "Depuis 2019, le kilogramme est défini à partir de la constante de Planck.",
+   "reponse": true,
+   "explication": "La valeur de h est fixée exactement ; le prototype international n'est plus la référence.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "metre-lumiere",
+   "type": "binaire",
+   "domaine": "unités",
+   "enonce": "Le mètre est défini à partir de la vitesse de la lumière dans le vide.",
+   "reponse": true,
+   "explication": "Le mètre est la longueur parcourue par la lumière en 1/299 792 458 seconde.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "seconde-terre",
+   "type": "binaire",
+   "domaine": "unités",
+   "enonce": "La seconde du SI est définie à partir de la rotation de la Terre.",
+   "reponse": false,
+   "explication": "Elle est définie à partir de la fréquence d'une transition de l'atome de césium 133.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "litre-base",
+   "type": "binaire",
+   "domaine": "unités",
+   "enonce": "Le litre est une unité de base du Système international.",
+   "reponse": false,
+   "explication": "C'est une unité en usage avec le SI, égale à un décimètre cube.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "celsius-base",
+   "type": "binaire",
+   "domaine": "unités",
+   "enonce": "Le degré Celsius est une unité de base du Système international.",
+   "reponse": false,
+   "explication": "L'unité de base de température est le kelvin ; le degré Celsius est une unité dérivée.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "candela-base",
+   "type": "binaire",
+   "domaine": "unités",
+   "enonce": "La candela est une unité de base du Système international.",
+   "reponse": true,
+   "explication": "C'est l'unité d'intensité lumineuse, l'une des sept unités de base.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "avogadro",
+   "type": "binaire",
+   "domaine": "unités",
+   "enonce": "La constante d'Avogadro vaut environ 6,022 × 10^23 par mole.",
+   "reponse": true,
+   "explication": "Exactement 6,022 140 76 × 10^23 mol⁻¹.",
+   "source": {
+    "type": "document",
+    "cle": "bipm-si-2019",
+    "texte": "Bureau international des poids et mesures (BIPM), Le Système international d'unités, 9e édition, 2019."
+   }
+  },
+  {
+   "id": "unite-astronomique",
+   "type": "intervalle",
+   "domaine": "astronomie",
+   "enonce": "Combien vaut l'unité astronomique (distance de référence Terre–Soleil) ?",
+   "unite": "millions de km",
+   "valeur": 149.5978707,
+   "explication": "Exactement 149 597 870 700 m depuis 2012.",
+   "source": {
+    "type": "document",
+    "cle": "uai-2012-b2",
+    "texte": "Union astronomique internationale, résolution B2 de l'Assemblée générale de 2012 (redéfinition de l'unité astronomique)."
+   }
+  },
+  {
+   "id": "pluton",
+   "type": "binaire",
+   "domaine": "astronomie",
+   "enonce": "Depuis 2006, Pluton n'est plus classée parmi les planètes du système solaire.",
+   "reponse": true,
+   "explication": "Elle est classée planète naine ; le système solaire compte huit planètes.",
+   "source": {
+    "type": "document",
+    "cle": "uai-2006-b5-b6",
+    "texte": "Union astronomique internationale, résolutions B5 et B6 de l'Assemblée générale de 2006 (définition d'une planète ; Pluton, planète naine)."
+   }
+  },
+  {
+   "id": "constitution-ve",
+   "type": "intervalle",
+   "domaine": "histoire",
+   "enonce": "En quelle année a été adoptée la Constitution de la Ve République ?",
+   "unite": "année",
+   "valeur": 1958,
+   "explication": "Constitution du 4 octobre 1958.",
+   "source": {
+    "type": "document",
+    "cle": "constitution-1958",
+    "texte": "Texte officiel : Constitution du 4 octobre 1958 (Légifrance)."
+   }
+  },
+  {
+   "id": "loi-1905",
+   "type": "intervalle",
+   "domaine": "histoire",
+   "enonce": "En quelle année a été promulguée la loi concernant la séparation des Églises et de l'État ?",
+   "unite": "année",
+   "valeur": 1905,
+   "explication": "Loi du 9 décembre 1905.",
+   "source": {
+    "type": "document",
+    "cle": "loi-1905",
+    "texte": "Texte officiel : Loi du 9 décembre 1905 concernant la séparation des Églises et de l'État (Légifrance)."
+   }
+  },
+  {
+   "id": "ddhc-1789",
+   "type": "binaire",
+   "domaine": "histoire",
+   "enonce": "La Déclaration des droits de l'homme et du citoyen date de 1789.",
+   "reponse": true,
+   "explication": "Déclaration du 26 août 1789.",
+   "source": {
+    "type": "document",
+    "cle": "ddhc-1789",
+    "texte": "Texte officiel : Déclaration des droits de l'homme et du citoyen de 1789 (Légifrance)."
+   }
+  }
+ ]
+}

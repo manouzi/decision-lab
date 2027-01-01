@@ -1,0 +1,103 @@
+id: cout-opportunite
+titre: Coût d'opportunité
+famille: decision
+vedette: true
+fictif: true
+accroche: "Le vrai prix d'un choix, c'est ce à quoi il vous fait renoncer."
+
+introduction: |
+  Chaque fois que vous choisissez, vous renoncez à autre chose. Le **coût d'opportunité**
+  est la valeur de la meilleure option à laquelle vous renoncez. Il n'apparaît sur aucune
+  facture : une soirée passée à regarder une série coûte zéro euro, mais elle coûte la soirée.
+
+explication: |
+  L'idée est ancienne. Frédéric Bastiat l'a formulée en opposant « ce qu'on voit » et « ce
+  qu'on ne voit pas » : l'effet visible d'une dépense, et tout ce qui aurait pu être fait
+  autrement avec les mêmes moyens [@bastiat-1850]. En économie, le coût d'un choix n'est pas
+  ce que l'on paie, mais ce que l'on sacrifie [@buchanan-1969].
+
+  Trois conséquences pratiques :
+
+  1. **Il n'existe pas d'option gratuite.** Garder le statu quo a aussi un coût : celui de
+     tout ce que l'on ne fait pas.
+  2. **La comparaison se fait avec la meilleure alternative**, pas avec « ne rien faire ».
+     Un projet rentable à 5 % est une mauvaise affaire si une autre option sûre rapporte 7 %.
+  3. **Le raisonnement se fait à la marge.** La question utile n'est pas « le sport est-il
+     bon pour moi ? », mais « que m'apporte *une heure de plus* de sport, par rapport à une
+     heure de plus d'autre chose ? ». Quand les rendements sont décroissants, la meilleure
+     répartition est souvent un mélange.
+
+  Le coût d'opportunité est subjectif : il dépend de *vos* alternatives et de *vos* valeurs.
+  Deux personnes peuvent faire le même choix à des coûts très différents.
+
+illustration:
+  type: barres
+  legende: "Inès dispose de 10 heures par semaine. Chaque barre montre ce que rapporte l'option ; le coût d'opportunité d'un choix est la hauteur de la meilleure barre *non choisie*."
+  unite: "valeur estimée (points, fictif)"
+  series:
+    - {libelle: "Formation en statistique", valeur: 8}
+    - {libelle: "Mission freelance", valeur: 7}
+    - {libelle: "Projet personnel", valeur: 5}
+    - {libelle: "Repos", valeur: 4}
+
+exemple_professionnel: |
+  L'Atelier Ferrand (fictif) peut accepter une grosse commande répétitive, rentable, qui
+  occupera l'équipe trois mois. Le devis est positif. Mais pendant ces trois mois, l'atelier
+  ne pourra pas répondre à l'appel d'offres d'un musée qui l'aurait fait connaître. Le vrai
+  coût de la commande n'est pas le temps de travail : c'est la visibilité perdue. Le devis
+  ne le montre pas ; la décision doit le rendre visible.
+
+exemple_quotidien: |
+  Théo Brun (fictif) garde une voiture qu'il utilise deux fois par mois « puisqu'elle est
+  payée ». Elle ne lui coûte pas seulement l'assurance et le parking : l'argent immobilisé
+  pourrait financer des locations ponctuelles et un abonnement de transport, et la place de
+  parking pourrait être louée. Le coût d'opportunité de garder la voiture est ce que rapporterait
+  la meilleure de ces alternatives.
+
+experience:
+  composant: cout-opportunite
+  niveau: riche
+  titre: "Répartir dix heures"
+  consigne: |
+    Inès partage 10 heures par semaine entre une formation et une mission rémunérée. Chaque
+    activité rapporte de moins en moins à chaque heure supplémentaire (rendements décroissants).
+    Déplacez le curseur : la courbe montre la valeur totale, et le panneau indique ce que coûte
+    la *dernière* heure accordée à chaque activité. Cherchez le point où ces deux coûts se croisent.
+  prediction: "Avant de toucher au curseur : combien d'heures de formation maximisent la valeur totale ?"
+
+exercice: |
+  Vous avez gagné un billet de concert gratuit pour ce soir ; il ne se revend pas. Un ami
+  vous propose, au même moment, un dîner qui coûterait 40 €. Ce dîner vaut pour vous 50 € :
+  c'est le plus que vous accepteriez de payer pour y aller.
+
+  1. Quel est le coût d'opportunité d'aller au concert ?
+  2. Le billet étant « gratuit », le concert est-il forcément le bon choix ?
+
+correction: |
+  1. Le coût d'opportunité est ce que le dîner vous aurait **apporté de plus que ce qu'il
+     coûte** : 50 € − 40 € = **10 €**. Ce n'est ni 0 € (le billet n'est « gratuit » qu'en
+     apparence), ni 40 € ou 50 € : en allant au concert, vous renoncez au dîner, mais vous
+     gardez aussi les 40 € qu'il aurait coûtés. Compter les 50 € sans déduire les 40 €
+     reviendrait à compter deux fois.
+  2. Non. Le concert est le bon choix s'il vous apporte **plus de 10 €** de satisfaction.
+     La gratuité du billet ne dit rien de la comparaison.
+
+  Posée sous une forme voisine à des économistes, cette question a reçu une majorité de
+  réponses différentes de celle-ci [@ferraro-taylor-2005] ; d'autres auteurs ont répondu que
+  l'énoncé se prêtait à plusieurs définitions du coût d'opportunité [@potter-sanders-2012].
+  La leçon pratique tient dans les deux cas : comparer chaque option à la **meilleure
+  alternative, nette de ce qu'elle coûte**.
+
+limites:
+  - "**Les alternatives sont souvent mal connues.** Le coût d'opportunité suppose d'identifier la meilleure alternative ; en pratique, on ne voit qu'une partie des options."
+  - "**Il est difficile à chiffrer.** Comparer une soirée de repos et une heure de formation mêle des valeurs hétérogènes. Forcer un chiffre peut donner une fausse précision."
+  - "**Risque de paralysie.** Tout choix ayant un coût d'opportunité, chercher systématiquement la meilleure alternative peut coûter plus cher que la décision elle-même."
+  - "**Il ignore les effets de portefeuille** : deux options peuvent être complémentaires (la formation rend la mission plus rentable), ce que la comparaison option par option ne voit pas."
+
+associes:
+  - {id: couts-irrecuperables, relation: "ne regarder que l'avenir"}
+  - {id: rendements-decroissants, relation: "raisonner à la marge"}
+  - {id: effets-second-ordre, relation: "ce qu'on ne voit pas"}
+  - {id: reversibilite, relation: "le coût de renoncer plus tard"}
+
+sources: [bastiat-1850, buchanan-1969, ferraro-taylor-2005, potter-sanders-2012]

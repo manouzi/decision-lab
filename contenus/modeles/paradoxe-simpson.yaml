@@ -1,0 +1,112 @@
+id: paradoxe-simpson
+titre: Paradoxe de Simpson
+famille: probabilites
+fictif: true
+accroche: "Une tendance vraie dans chaque groupe peut s'inverser quand on les réunit."
+
+introduction: |
+  Le **paradoxe de Simpson** survient quand une comparaison donne un résultat dans chaque
+  sous-groupe, et le résultat inverse une fois les sous-groupes additionnés. Un traitement
+  peut réussir mieux chez les patients légers **et** chez les patients graves, et pourtant
+  moins bien au total. Il n'y a pas d'erreur de calcul : les groupes ne sont simplement pas
+  composés de la même façon.
+
+explication: |
+  Edward Simpson a décrit en 1951 comment l'interprétation d'un tableau croisé peut changer
+  selon qu'on regroupe ou non une variable [@simpson-1951]. Le mécanisme est toujours le
+  même : une troisième variable (ici la gravité) influence **à la fois** le choix du
+  traitement et le résultat. C'est un **[[confusion|facteur de confusion]]**.
+
+  Exemple fictif (les chiffres sont inventés pour l'illustration) :
+
+  | | Cas légers | Cas graves | Total |
+  |---|---|---|---|
+  | Traitement A | 180 / 200 (90 %) | 480 / 800 (60 %) | 660 / 1 000 (66 %) |
+  | Traitement B | 680 / 800 (85 %) | 110 / 200 (55 %) | 790 / 1 000 (79 %) |
+
+  A fait mieux dans chaque groupe, mais il a surtout été donné à des cas graves, qui guérissent
+  moins souvent. Le total de A est tiré vers le bas par sa composition, pas par son
+  efficacité.
+
+  Le cas réel le plus cité concerne les admissions en troisième cycle à l'université de
+  Berkeley. Au total, les hommes étaient admis en proportion plus forte que les femmes.
+  Département par département, cet écart disparaissait, et plusieurs départements
+  favorisaient même légèrement les candidates. L'explication proposée par Bickel et ses
+  coauteurs : les femmes candidataient davantage dans des départements très demandés, où
+  le taux d'admission était faible pour tous [@bickel-1975].
+
+  **Faut-il regarder le total ou les groupes ?** Les données seules ne le disent pas. Judea
+  Pearl insiste sur ce point : la réponse dépend de la **structure causale**
+  [@pearl-mackenzie-2018]. Si la gravité influence le choix du traitement, il faut comparer
+  à gravité égale. Mais si la variable de regroupement est elle-même un **effet** du
+  traitement (par exemple une mesure prise après), séparer les groupes peut au contraire
+  fausser la comparaison. Il faut donc un schéma de « qui cause quoi » avant de choisir.
+
+  Réflexes utiles : demander comment les groupes ont été constitués ; vérifier que les
+  compositions sont comparables ; se méfier d'un taux global qui mélange des populations
+  différentes.
+
+illustration:
+  type: barres
+  legende: "Données fictives du tableau : A réussit mieux que B chez les cas légers et chez les cas graves, mais moins bien au total, car il a été donné surtout à des cas graves."
+  unite: "taux de réussite (%)"
+  series:
+    - {libelle: "Cas légers — A", valeur: 90}
+    - {libelle: "Cas légers — B", valeur: 85}
+    - {libelle: "Cas graves — A", valeur: 60}
+    - {libelle: "Cas graves — B", valeur: 55}
+    - {libelle: "Total — A", valeur: 66}
+    - {libelle: "Total — B", valeur: 79}
+
+exemple_professionnel: |
+  Inès Marchal (fictive) compare deux agences commerciales. L'agence Nord a un taux de
+  conversion global plus élevé que l'agence Sud. Mais l'agence Sud traite surtout les gros
+  comptes, plus longs à convertir. Segment par segment (petits clients, gros comptes), l'agence
+  Sud convertit mieux. La conclusion « Nord est plus efficace » venait du mélange des
+  clientèles, pas des équipes.
+
+exemple_quotidien: |
+  Théo (fictif) compare deux pharmacies de garde de son quartier à partir d'avis en ligne :
+  la première a une meilleure note moyenne. Mais la seconde est ouverte la nuit, quand les
+  clients sont pressés et plus sévères. À heure égale, elle est mieux notée. La note globale
+  reflétait surtout le moment de la visite.
+
+experience:
+  composant: paradoxe-simpson
+  niveau: simple
+  titre: "L'inversion"
+  consigne: |
+    Deux traitements fictifs sont donnés à des cas légers et graves. Réglez le taux de
+    réussite de B dans chaque groupe, l'avantage de A dans chaque groupe, et surtout la part
+    de cas graves parmi les patients de A et de B. Cherchez les réglages où A est meilleur
+    dans chaque groupe mais moins bon au total.
+  prediction: "Si A et B traitent la même proportion de cas graves, l'inversion peut-elle encore se produire ?"
+
+exercice: |
+  Une école fictive annonce : « Nos élèves boursiers réussissent moins bien l'examen que la
+  moyenne nationale des boursiers, mais nos élèves non boursiers aussi. Pourtant, notre taux
+  global dépasse la moyenne nationale. » Est-ce possible ? Expliquez, et dites quelle
+  comparaison est la plus pertinente pour juger l'école.
+
+correction: |
+  *C'est possible* si l'école compte une proportion de non-boursiers (groupe qui réussit en
+  moyenne mieux) beaucoup plus forte que la moyenne nationale : sa composition relève le taux
+  global, alors qu'elle fait moins bien dans chaque groupe.
+
+  *Comparaison pertinente* : pour juger ce que l'école apporte, comparer à composition égale,
+  groupe par groupe, car le statut de boursier n'est pas un effet de l'école mais un facteur
+  qui influence à la fois le recrutement et la réussite. Le taux global décrit la population
+  de l'école, pas son efficacité.
+
+limites:
+  - "**Stratifier n'est pas toujours la bonne réponse.** Si la variable de groupe est un effet du traitement, la séparer peut créer un biais ; il faut raisonner sur la structure causale."
+  - "**D'autres facteurs cachés peuvent exister.** Corriger une confusion visible ne garantit pas l'absence d'une autre ; seule une répartition au hasard l'assure en principe."
+  - "**Petits effectifs** : dans les sous-groupes, les taux deviennent instables et une inversion peut n'être que du bruit."
+
+associes:
+  - {id: raisonnement-bayesien, relation: "raisonner sur les fréquences"}
+  - {id: biais-survivance, relation: "comment les groupes sont formés"}
+  - {id: pensee-probabiliste, relation: "lire un taux"}
+  - {id: regression-moyenne, relation: "autre piège des données"}
+
+sources: [simpson-1951, bickel-1975, pearl-mackenzie-2018]

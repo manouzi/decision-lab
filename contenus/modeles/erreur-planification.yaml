@@ -1,0 +1,104 @@
+id: erreur-planification
+titre: Erreur de planification
+famille: biais
+fictif: true
+accroche: "Tout prend plus de temps que prévu, même quand on sait que tout prend plus de temps que prévu."
+
+introduction: |
+  L'**erreur de planification** est la tendance à sous-estimer le temps, le coût et les
+  risques d'un projet, tout en sachant que les projets semblables ont souvent dérapé. On
+  imagine le scénario où tout se passe normalement, étape par étape, et l'on oublie la somme
+  des imprévus, chacun improbable, mais dont l'un au moins finit presque toujours par arriver.
+
+explication: |
+  Le terme vient de Kahneman et Tversky [@kahneman-tversky-1979b] ; Buehler, Griffin et Ross l'ont étudié
+  expérimentalement. Des étudiants devaient prévoir la date de remise d'un travail
+  important : la plupart l'ont remis plus tard que prévu, et en moyenne plus tard même que
+  leur estimation « si tout va mal ». Les participants connaissaient pourtant leurs retards
+  passés, mais ne les jugeaient pas pertinents pour le cas présent, qui leur semblait
+  différent [@buehler-griffin-ross-1994].
+
+  Kahneman et Lovallo expliquent l'erreur par la **vue de l'intérieur** : on construit un
+  scénario à partir des particularités du projet, au lieu d'adopter la **vue de
+  l'extérieur**, qui demande comment se sont terminés les projets comparables
+  [@kahneman-lovallo-1993]. Bent Flyvbjerg en a tiré une méthode pour les grands projets,
+  la **prévision par [[classe-de-reference|classe de référence]]** : choisir un ensemble
+  de projets semblables, regarder la distribution de leurs dépassements, placer son projet
+  dans cette distribution, et n'ajuster qu'ensuite pour ses particularités
+  [@flyvbjerg-2006].
+
+  Pourquoi additionner des estimations « normales » ne marche pas (mécanisme statistique,
+  indépendant du biais psychologique) :
+
+  - la durée d'une tâche est **asymétrique** : elle peut difficilement être deux fois plus
+    courte que prévu, mais elle peut être trois fois plus longue ;
+  - la **somme** des durées typiques de chaque tâche est donc inférieure à la durée typique
+    du projet, et l'écart grandit avec le nombre de tâches ;
+  - les retards sont souvent **corrélés** (même fournisseur, même équipe surchargée), ce qui
+    épaissit encore la queue de la distribution.
+
+  Remèdes qui ont fait leurs preuves au moins en partie : partir des durées **réellement
+  observées** sur des projets semblables ; annoncer une fourchette avec une probabilité
+  plutôt qu'une date ; garder une marge explicite ; imaginer à l'avance les causes d'échec
+  ([[premortem|pré-mortem]]). Savoir que le biais existe ne suffit pas à s'en protéger.
+
+illustration:
+  type: courbes
+  legende: "Durée fictive d'une tâche estimée à « environ 5 jours » (loi log-normale de médiane 5 jours, choisie pour l'illustration). La durée la plus probable (≈ 3,9 j) est inférieure à la médiane (5 j), elle-même inférieure à la moyenne (≈ 5,7 j) : la longue queue à droite est la source des retards."
+  series:
+    - {libelle: "Densité de probabilité (× 100)", formule: lognormale-densite}
+  axe_x: "durée de la tâche (jours)"
+  axe_y: "densité"
+
+exemple_professionnel: |
+  L'Atelier Ferrand (fictif) prépare le déménagement de son atelier. Chaque responsable
+  estime sa partie : démontage, transport, raccordements, remise en service. La somme donne
+  trois semaines. Inès Marchal (fictive) demande combien de temps ont pris les trois derniers
+  déménagements d'ateliers comparables dans la région : entre cinq et huit semaines.
+  L'équipe annonce six semaines aux clients, avec une date de repli à huit.
+
+exemple_quotidien: |
+  Théo (fictif) prévoit de repeindre son salon en un week-end. Il compte le temps de peinture,
+  pas celui de déplacer les meubles, reboucher les trous, laisser sécher, acheter le rouleau
+  oublié et nettoyer. À chaque fois, il finit le week-end suivant ; à chaque fois, il pense
+  que cette fois-ci sera différente.
+
+experience:
+  composant: erreur-planification
+  niveau: simple
+  titre: "La somme des imprévus"
+  consigne: |
+    Un projet fictif compte plusieurs tâches, chacune estimée à 5 jours « en général ». La
+    durée réelle de chaque tâche est tirée au hasard (graine affichée), avec une queue à
+    droite. Réglez le nombre de tâches, l'incertitude, la part de risque commun et la marge :
+    observez la probabilité de tenir l'échéance.
+  prediction: "Dix tâches de « 5 jours environ » : quelle est la probabilité de finir en 50 jours ?"
+
+exercice: |
+  Une équipe fictive doit migrer un logiciel. Sa dernière estimation détaillée donne
+  4 mois. Les cinq migrations comparables qu'elle connaît ont duré 5, 6, 6, 8 et 11 mois.
+  Proposez une estimation selon la vue de l'extérieur, puis la façon de l'ajuster.
+
+correction: |
+  *Vue de l'extérieur* : la classe de référence va de 5 à 11 mois, médiane 6 mois. Aucune
+  migration comparable n'a duré 4 mois : l'estimation détaillée est au-dessous de tout ce qui
+  a été observé.
+
+  *Ajustement* : partir de 6 mois, puis ajuster modérément pour les différences réelles
+  (projet plus petit, équipe déjà expérimentée), en se méfiant de l'impression que « ce
+  projet-ci est différent ». Annoncer une fourchette (par exemple « 6 mois probablement, 8
+  à 9 si des difficultés comparables aux pires cas surviennent ») et prévoir des points de
+  contrôle. Cinq projets, c'est peu : la fourchette reste incertaine.
+
+limites:
+  - "**Trouver une bonne classe de référence est difficile.** Trop large, elle noie les spécificités ; trop étroite, elle ne contient presque rien."
+  - "**Une estimation peut aussi être gonflée** : dans certaines organisations, on surestime pour être sûr de tenir ; l'erreur n'est pas toujours dans le même sens."
+  - "**Les dépassements ne viennent pas que du biais** : incitations à annoncer des coûts bas pour obtenir un budget, changements de périmètre en cours de route."
+
+associes:
+  - {id: pensee-probabiliste, relation: "annoncer une probabilité"}
+  - {id: marge-securite, relation: "prévoir la queue de distribution"}
+  - {id: couts-irrecuperables, relation: "quand le projet dérape"}
+  - {id: incitations, relation: "annoncer bas pour être choisi"}
+
+sources: [kahneman-tversky-1979b, buehler-griffin-ross-1994, kahneman-lovallo-1993, flyvbjerg-2006]

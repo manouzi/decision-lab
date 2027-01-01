@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Planche C — Carnet éditorial</title>
+<link rel="stylesheet" href="../polices.css">
+<style>
+  :root { --fond:#f5f1e8; --surface:#fbf9f4; --encre:#22201c; --encre-2:#57524a; --encre-3:#8d867a;
+          --trait:#ddd5c5; --accent:#8e3b2e; --accent-2:#3c5a78; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fond); color:var(--encre); font-family:"Newsreader"; font-size:19px; line-height:1.6; }
+  .tete { display:flex; justify-content:space-between; align-items:baseline; padding:22px 64px; border-bottom:1px solid var(--trait); font-family:"IBM Plex Sans"; font-size:13px; color:var(--encre-2); }
+  .tete .marque { font-family:"Newsreader"; font-style:italic; font-size:22px; color:var(--encre); }
+  .tete nav { display:flex; gap:26px; }
+  .page { display:grid; grid-template-columns: 200px minmax(0,640px) 280px; gap:48px; padding:56px 64px; }
+  .marge { font-family:"IBM Plex Sans"; font-size:12.5px; line-height:1.5; color:var(--encre-2); }
+  .marge .n { font-family:"IBM Plex Mono"; color:var(--accent); }
+  .surtitre { font-family:"IBM Plex Sans"; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-weight:400; font-size:46px; line-height:1.08; margin:10px 0 18px; letter-spacing:-.01em; }
+  .chapeau { font-size:22px; color:var(--encre-2); font-style:italic; }
+  blockquote { margin:28px 0; padding-left:20px; border-left:2px solid var(--accent); font-style:italic; }
+  .figure { margin:32px 0; border-top:1px solid var(--encre); border-bottom:1px solid var(--trait); padding:12px 0; }
+  .figure figcaption { font-family:"IBM Plex Sans"; font-size:12.5px; color:var(--encre-2); }
+  .st { font-family:"IBM Plex Sans"; font-size:12px; display:block; margin:8px 0; }
+  .bouton { font-family:"IBM Plex Sans"; font-size:14px; border:1px solid var(--encre); padding:8px 16px; display:inline-block; }
+</style>
+</head>
+<body>
+  <div class="tete"><span class="marque">Decision Lab</span><nav><span>Ateliers</span><span>Expériences</span><span style="color:var(--encre)">Bibliothèque</span><span>Dossiers</span></nav><span>PLANCHE C · CARNET ÉDITORIAL</span></div>
+  <div class="page">
+    <div class="marge">
+      <p><span class="n">01</span> Dossier fictif d'Inès Marchal, ouvert il y a 12 jours.</p>
+      <p><span class="n">02</span> Prochaine réévaluation : dans 18 jours.</p>
+    </div>
+    <article>
+      <div class="surtitre">Carnet · Temps et apprentissage</div>
+      <h1>Pourquoi plus d'heures n'apportent pas toujours plus de projets</h1>
+      <p class="chapeau">Une boucle de fatigue peut annuler ce que l'apprentissage apporte. C'est une hypothèse : voici comment l'examiner.</p>
+      <p>Inès suppose que chaque heure d'apprentissage augmente sa compétence, et que la compétence accélère ses projets. Ce lien est plausible ; il est aussi le seul qu'elle a observé. Le lien de la fatigue vers les projets n'est, à ce stade, qu'une intuition.</p>
+      <figure class="figure">
+        <svg viewBox="0 0 640 180" width="100%">
+          <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#22201c"/></marker></defs>
+          <g font-family="Newsreader" font-size="17"><text x="10" y="95">Apprentissage</text><text x="270" y="40">Compétence</text><text x="270" y="160">Fatigue</text><text x="520" y="95">Projets</text></g>
+          <g fill="none" stroke="#22201c"><path d="M120,85 L262,42" stroke-width="2" marker-end="url(#f)"/><path d="M370,40 L512,85" stroke-width="2" marker-end="url(#f)"/>
+          <path d="M120,100 L262,150" stroke-dasharray="5 4" marker-end="url(#f)"/><path d="M335,150 L512,102" stroke-dasharray="5 4" marker-end="url(#f)"/></g>
+          <g font-family="IBM Plex Sans" font-size="14" fill="#8e3b2e"><text x="185" y="55">+</text><text x="440" y="55">+</text><text x="185" y="140">+</text><text x="430" y="140">−</text></g>
+        </svg>
+        <figcaption>Figure 1 — Trait plein : relation observée. Pointillé : intuition non étayée. Un lien dessiné n'est pas une preuve de causalité.</figcaption>
+      </figure>
+      <blockquote>Une conclusion n'est jamais plus solide que son hypothèse la plus fragile.</blockquote>
+      <span class="bouton">Tester cette boucle en 5 minutes →</span>
+    </article>
+    <div class="marge">
+      <p style="font-family:'IBM Plex Sans';font-weight:600;color:var(--encre)">Statut des propositions</p>
+      <span class="st">▮ Fait établi</span><span class="st">▯ Observation</span><span class="st">◇ Hypothèse</span><span class="st">∿ Intuition</span>
+    </div>
+  </div>
+</body>
+</html>

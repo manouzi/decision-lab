@@ -1,0 +1,102 @@
+id: pensee-probabiliste
+titre: Pensée probabiliste
+famille: probabilites
+fictif: true
+accroche: "Remplacer « cela va arriver » par « il y a 70 % de chances que cela arrive »."
+
+introduction: |
+  Penser en probabilités, c'est renoncer aux certitudes binaires (« ça marchera », « ça ne
+  marchera pas ») pour des **degrés de croyance** chiffrés. Une prévision à 70 % n'est ni
+  juste ni fausse sur un seul cas : elle est bonne si, parmi toutes les fois où l'on annonce
+  70 %, l'événement se produit à peu près sept fois sur dix. On peut alors **mesurer** la
+  qualité de ses jugements et l'améliorer.
+
+explication: |
+  Deux qualités distinctes font un bon prévisionniste :
+
+  - la **[[calibration]]** : les probabilités annoncées correspondent aux fréquences
+    observées ;
+  - la **discrimination** (ou résolution) : savoir s'écarter de la moyenne, annoncer 90 % ou
+    10 % quand c'est justifié plutôt que 50 % partout.
+
+  Le **[[score-brier|score de Brier]]**, proposé pour vérifier les prévisions
+  météorologiques [@brier-1950], les combine : c'est la moyenne des carrés des écarts entre
+  la probabilité annoncée et ce qui s'est produit (1 si l'événement a eu lieu, 0 sinon).
+  0 est parfait ; annoncer toujours 50 % donne 0,25. C'est une règle de score **propre** :
+  on obtient le meilleur score attendu en annonçant sa vraie croyance, ni plus ni moins.
+
+  Philip Tetlock a suivi pendant des années des milliers de prévisions d'experts politiques
+  et économiques : en moyenne, elles faisaient à peine mieux que des règles simples, et les
+  experts les plus sûrs d'eux, attachés à une grande théorie, s'en sortaient souvent moins
+  bien que ceux qui combinaient plusieurs points de vue [@tetlock-2005]. Ses travaux
+  ultérieurs ont montré que certaines personnes prévoient durablement mieux que d'autres, et
+  que des pratiques s'apprennent : décomposer la question, partir d'une fréquence de
+  référence, réviser souvent et par petites touches, tenir des comptes de ses erreurs
+  [@tetlock-gardner-2015].
+
+  L'obstacle principal est la **surconfiance**, qui prend plusieurs formes : surestimer sa
+  performance, se croire meilleur que les autres, et surtout donner des fourchettes trop
+  étroites [@moore-healy-2008]. Écrire ses prévisions avec une probabilité et une date, puis
+  les noter, est le moyen le plus direct de la voir.
+
+  Ce que la pensée probabiliste ne dit pas : elle ne transforme pas une mauvaise information
+  en bonne, et un chiffre précis n'est pas une connaissance précise. Annoncer « 63 % » quand
+  on ne distingue pas 55 % de 70 % est une fausse précision.
+
+illustration:
+  type: barres
+  legende: "Calcul exact pour une famille d'événements qui se produisent 8 fois sur 10 : score de Brier attendu selon la probabilité annoncée. Annoncer la vraie fréquence (80 %) donne le meilleur score ; la certitude (100 %) et la prudence excessive (50 %) sont pénalisées."
+  unite: "score de Brier attendu (plus bas = mieux)"
+  series:
+    - {libelle: "Annonce 50 %", valeur: 0.25}
+    - {libelle: "Annonce 80 % (calibrée)", valeur: 0.16}
+    - {libelle: "Annonce 100 %", valeur: 0.2}
+
+exemple_professionnel: |
+  Inès Marchal (fictive) dirige une équipe produit. Au lieu de dire « la version sera prête
+  en mars », elle demande à chacun une probabilité : « 60 % de chances d'être prêts au 15 mars,
+  90 % au 15 avril ». Les engagements pris auprès des clients se calent sur la date à 90 %,
+  pas sur la date souhaitée. Chaque trimestre, l'équipe compare ses probabilités passées à ce
+  qui s'est produit, et découvre qu'elle était trop confiante sur les dates courtes.
+
+exemple_quotidien: |
+  Théo (fictif) hésite à prendre un parapluie. La prévision annonce 30 % de pluie. Il ne se
+  demande pas « va-t-il pleuvoir ? » mais « une chance sur trois de me faire tremper, contre
+  l'encombrement d'un parapluie : qu'est-ce qui me coûte le plus ? ». La probabilité ne
+  décide pas à sa place ; elle rend la décision explicite.
+
+experience:
+  composant: pensee-probabiliste
+  niveau: simple
+  titre: "Le jeu de la calibration"
+  consigne: |
+    Une série d'événements fictifs se produit avec une fréquence réelle que vous réglez. Vous
+    annoncez une probabilité. La simulation tire les issues (graine affichée) et calcule votre
+    score de Brier, ainsi que le score attendu pour chaque annonce possible. Cherchez
+    l'annonce qui minimise le score, puis essayez d'exagérer votre confiance.
+  prediction: "Si l'événement se produit 7 fois sur 10, vaut-il mieux annoncer 70 %, 90 % ou 100 % ?"
+
+exercice: |
+  Un prévisionniste fictif a annoncé « 90 % » pour vingt événements distincts. Douze se sont
+  produits. Que peut-on dire de sa calibration ? Que lui conseiller ?
+
+correction: |
+  S'il était bien calibré, environ 18 des 20 événements (90 %) auraient dû se produire ; il
+  n'y en a que 12, soit 60 %. Vingt cas, c'est peu, mais un écart aussi grand est très
+  improbable par simple hasard : il est **surconfiant**. Conseils : noter systématiquement
+  ses prévisions ; partir d'une fréquence de référence avant d'ajuster ; quand il pense
+  « 90 % », se demander ce qui pourrait faire échouer ; et comparer régulièrement ses
+  annonces aux fréquences observées, par tranche de probabilité.
+
+limites:
+  - "**Un seul cas ne juge rien.** La calibration se mesure sur de nombreuses prévisions ; une prévision à 90 % qui échoue n'est pas forcément mauvaise."
+  - "**Tout n'a pas de fréquence de référence.** Face à des situations inédites ([[incertitude-radicale]]), un chiffre peut donner une précision trompeuse."
+  - "**Bien calibré ne veut pas dire utile** : annoncer la moyenne générale partout est calibré mais n'aide pas à distinguer les cas."
+
+associes:
+  - {id: raisonnement-bayesien, relation: "réviser une probabilité"}
+  - {id: erreur-planification, relation: "surconfiance sur les délais"}
+  - {id: regression-moyenne, relation: "part du hasard"}
+  - {id: marge-securite, relation: "se protéger de l'erreur"}
+
+sources: [brier-1950, tetlock-2005, tetlock-gardner-2015, moore-healy-2008]

@@ -1,0 +1,69 @@
+/* Journal des décisions (architecture). S'appuie sur dossiers.css et les jetons du design system. */
+.journal-table { width: 100%; border-collapse: collapse; margin: var(--e-3) 0; font-size: .93rem; }
+.journal-table caption { text-align: left; padding-bottom: .4rem; }
+.journal-table th { text-align: left; font-weight: 600; color: var(--encre-2); border-bottom: 1px solid var(--encre-3); padding: .4rem .5rem; }
+.journal-table td { border-bottom: 1px solid var(--trait); padding: .45rem .5rem; vertical-align: top; }
+.journal-nowrap { white-space: nowrap; }
+.journal-etat { font-size: .78rem; padding: .1rem .5rem; border-radius: 999px; background: var(--surface-2); color: var(--encre-2); white-space: nowrap; text-transform: none; letter-spacing: 0; }
+.journal-etat-a_reevaluer { color: var(--alerte); }
+.journal-ligne { display: flex; gap: var(--e-3); align-items: end; flex-wrap: wrap; }
+.journal-ligne .journal-large, .journal-large { flex: 1 1 16rem; }
+.journal-item { align-items: center; margin-bottom: .4rem; }
+.journal-libelle { display: block; font-size: .85rem; color: var(--encre-2); margin-bottom: .3rem; }
+.journal-radios { border: 0; padding: 0; margin: 0 0 var(--e-3); }
+.journal-radios legend { font-size: .95rem; margin-bottom: .35rem; padding: 0; }
+.journal-radios label, .journal-cases label, .journal-precision label { margin-right: 1.1rem; display: inline-flex; gap: .35rem; align-items: center; font-size: .93rem; }
+.journal-compact label { margin-right: .6rem; }
+.journal-cases { border: 0; padding: 0; } .journal-cases legend { font-size: .95rem; margin-bottom: .35rem; padding: 0; }
+.journal-prevision { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .5rem; padding: .5rem; background: var(--surface-2); border-radius: var(--r-1); }
+.journal-prevision .journal-p { font-family: var(--police-mono); font-size: .9rem; color: var(--encre-2); }
+:is(.dossiers-liste, .dossiers-page, .journal-page) input.journal-pc { width: 5rem; }
+:is(.dossiers-liste, .dossiers-page, .journal-page) .journal-prevision input[type=date] { width: auto; }
+.journal-fiche .journal-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--e-2) var(--e-5); }
+.journal-bloc h3, .journal-deux h3, .journal-pistes h3, .journal-page .dl-panneau h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--encre-3); margin: var(--e-3) 0 .3rem; font-family: var(--police-texte); font-weight: 600; }
+.journal-bloc ul { margin: 0; padding-left: 1.1rem; } .journal-bloc li { margin: .15rem 0; }
+.journal-deux { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-5); }
+@media (max-width: 44rem) { .journal-deux { grid-template-columns: 1fr; } }
+.journal-questions { padding-left: 0; list-style: none; } .journal-num { color: var(--encre-3); font-variant-numeric: tabular-nums; } .journal-questions li { margin-bottom: .6rem; }
+.journal-precision { margin-top: .4rem; padding-left: .6rem; border-left: 2px solid var(--trait); display: flex; flex-direction: column; gap: .2rem; }
+.journal-pistes { border-top: 1px solid var(--trait); margin-top: var(--e-3); padding-top: var(--e-2); }
+.journal-pistes li { margin-bottom: .5rem; }
+.journal-alerte { border-left: 3px solid var(--alerte); padding: .4rem .7rem; background: var(--surface-2); font-size: .93rem; }
+.journal-regles { margin: var(--e-3) 0; font-size: .9rem; }
+.journal-invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.journal-scores { display: grid; grid-template-columns: 1fr auto; gap: .35rem .8rem; margin: 0; }
+.journal-scores dt { color: var(--encre-2); font-size: .9rem; } .journal-scores dd { margin: 0; text-align: right; }
+.journal-diagramme svg { width: 100%; max-width: 30rem; height: auto; display: block; }
+.journal-axe text { font-size: 11px; fill: var(--encre-2); } .journal-axe path, .journal-axe line { stroke: var(--encre-3); }
+.journal-titre-axe, .journal-aide-svg { font-size: 11px; fill: var(--encre-3); }
+.journal-diagonale { stroke: var(--encre-3); stroke-dasharray: 4 4; }
+.journal-point circle { fill: var(--accent); fill-opacity: .8; }
+.journal-ic { stroke: var(--accent); stroke-width: 1.5; stroke-opacity: .55; }
+.journal-n { font-size: 10px; fill: var(--encre-2); }
+.journal-case { display: inline-flex; gap: .4rem; align-items: center; font-size: .93rem; }
+.journal-st-hypothese { border-color: var(--st-hypothese); } .journal-st-intuition { border-color: var(--st-intuition); }
+.journal-st-observation { border-color: var(--st-observation); } .journal-st-fait { border-color: var(--st-fait); }
+.journal-scores dd.journal-sous, .journal-scores dd.chiffre.journal-sous { grid-column: 1 / -1; text-align: left; font-family: var(--police-texte); font-size: .8rem; color: var(--encre-3); margin-top: -.3rem; }
+:is(.dossiers-liste, .dossiers-page, .journal-page) input[type=date] { width: auto; }
+.journal-point:hover circle, .journal-point:focus circle { fill-opacity: 1; stroke: var(--encre); stroke-width: 1.5; }
+.journal-point:focus { outline: none; }
+.journal-valeurs { margin-top: var(--e-3); font-size: var(--taille-1); }
+.journal-table td.chiffre { text-align: left; }
+/* Exercices de calibration */
+.journal-exercice { max-width: 46rem; }
+.journal-enonce { font-family: var(--police-texte); font-size: var(--taille-4); line-height: 1.35; margin: var(--e-2) 0 var(--e-4); }
+.journal-choix { border: 0; padding: 0; margin: 0 0 var(--e-4); display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.journal-choix legend { width: 100%; padding: 0; margin-bottom: var(--e-2); font-size: .95rem; }
+.journal-choix .dossiers-aide { width: 100%; margin: 0; }
+.journal-pastille { display: inline-flex; align-items: center; padding: .35rem .8rem; border: 1px solid var(--trait-fort); border-radius: 999px; cursor: pointer; }
+.journal-pastille input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.journal-pastille:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.journal-pastille--active { background: var(--encre); color: var(--fond); border-color: var(--encre); }
+.journal-bornes { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: end; margin-bottom: var(--e-3); }
+.journal-bornes label { display: grid; gap: 4px; font-size: .93rem; }
+.journal-bornes input { width: 12rem; }
+.journal-corrections { padding-left: 1.4rem; }
+.journal-corrections li { border-bottom: 1px solid var(--trait); padding: var(--e-3) 0; }
+.journal-corrections li p { margin: .2rem 0; }
+.journal-corrections .journal-faux > p:first-child strong { color: var(--alerte); }
+.journal-espace { height: var(--e-5); }

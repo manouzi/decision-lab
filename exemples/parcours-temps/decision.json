@@ -1,0 +1,647 @@
+{
+  "fictif": true,
+  "dossier": null,
+  "titre": "Répartir son temps : comparaison de cinq stratégies",
+  "personnage": "Inès Marchal (personnage fictif)",
+  "question": "Comment Inès Marchal devrait-elle répartir ses 10 heures hebdomadaires entre quatre compétences à développer et trois projets, sur les 12 prochains mois ?",
+  "objectif": "Progresser réellement sur ses compétences et livrer ses projets sans s'épuiser.",
+  "horizon": "12 mois",
+  "contexte": "Inès dispose d'environ 10 heures par semaine hors travail. Son énergie varie selon les semaines ; deux projets ont une échéance (semaine 20 pour la certification, semaine 40 pour l'application de l'association), le portfolio n'en a pas.",
+  "options": [
+    {
+      "id": "concentration",
+      "libelle": "Concentration sur un seul projet",
+      "description": "Tout le temps va au projet à échéance, puis au suivant.",
+      "reversible": true
+    },
+    {
+      "id": "uniforme",
+      "libelle": "Répartition uniforme",
+      "description": "Chaque objectif reçoit la même part du temps chaque semaine.",
+      "reversible": true
+    },
+    {
+      "id": "dynamique",
+      "libelle": "Priorisation dynamique",
+      "description": "Chaque semaine, le temps va à l'objectif jugé le plus urgent ou le plus rentable.",
+      "reversible": true
+    },
+    {
+      "id": "alternance",
+      "libelle": "Alternance par périodes",
+      "description": "Blocs de 4 à 6 semaines consacrés à un seul objectif, en rotation.",
+      "reversible": true
+    },
+    {
+      "id": "marges",
+      "libelle": "Conservation de marges",
+      "description": "20 % du temps reste volontairement libre pour absorber les imprévus et la fatigue.",
+      "reversible": true
+    }
+  ],
+  "criteres": [
+    {
+      "id": "competences",
+      "libelle": "Niveau moyen final des compétences",
+      "sens": "max",
+      "poids": 0.3,
+      "nature": "quantitatif",
+      "unite": "/100",
+      "domaine": [
+        0,
+        100
+      ],
+      "description": "Indicateur de la simulation (médiane sur les futurs tirés)."
+    },
+    {
+      "id": "projets_livres",
+      "libelle": "Projets livrés",
+      "sens": "max",
+      "poids": 0.3,
+      "nature": "quantitatif",
+      "unite": "projets",
+      "domaine": [
+        0,
+        3
+      ],
+      "description": "Indicateur de la simulation (moyenne sur les futurs tirés).",
+      "contrainte": {
+        "operateur": ">=",
+        "seuil": 1,
+        "justification": "Un des projets a une échéance ferme promise à d'autres personnes : Inès exclut toute stratégie qui, en moyenne, n'en livre pas au moins un. C'est un engagement, pas une préférence."
+      }
+    },
+    {
+      "id": "energie",
+      "libelle": "Énergie moyenne sur l'année",
+      "sens": "max",
+      "poids": 0.2,
+      "nature": "quantitatif",
+      "unite": "/100",
+      "domaine": [
+        0,
+        100
+      ],
+      "description": "Indicateur de la simulation (médiane)."
+    },
+    {
+      "id": "regret",
+      "libelle": "Regret moyen",
+      "sens": "min",
+      "poids": 0.1,
+      "nature": "quantitatif",
+      "unite": "points",
+      "description": "Écart moyen avec la meilleure stratégie dans le même futur (simulation). Dépend des stratégies comparées.",
+      "domaine": [
+        0,
+        500
+      ]
+    },
+    {
+      "id": "epuisement",
+      "libelle": "Semaines d'épuisement",
+      "sens": "min",
+      "poids": 0.1,
+      "nature": "quantitatif",
+      "unite": "semaines",
+      "domaine": [
+        0,
+        52
+      ],
+      "description": "Indicateur de la simulation (moyenne).",
+      "contrainte": {
+        "operateur": "<=",
+        "seuil": 2,
+        "justification": "Limite de santé : plus de deux semaines d'épuisement dans l'année est inacceptable pour Inès, quel que soit le gain."
+      }
+    },
+    {
+      "id": "plaisir",
+      "libelle": "Plaisir et sentiment de sens",
+      "sens": "max",
+      "poids": 0.1,
+      "nature": "ordinal",
+      "echelle": [
+        "faible",
+        "moyen",
+        "élevé"
+      ],
+      "description": "Jugement d'Inès, sur une échelle à trois niveaux. Non converti en nombre : compte dans Pareto, le surclassement et l'ordre lexicographique."
+    },
+    {
+      "id": "valeurs",
+      "libelle": "Cohérence avec ses valeurs",
+      "sens": "max",
+      "poids": 0.0,
+      "nature": "qualitatif",
+      "description": "Discussion libre : ce critère reste qualitatif et n'entre dans aucun score."
+    }
+  ],
+  "evaluations": {
+    "concentration": {
+      "competences": {
+        "valeur": 48.07,
+        "min": 43.8,
+        "max": 56.82,
+        "statut": "hypothese",
+        "note": "Simulation : p50 sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "projets_livres": {
+        "valeur": 2.34,
+        "min": 2.0,
+        "max": 3.0,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "energie": {
+        "valeur": 63.35,
+        "min": 60.04,
+        "max": 66.8,
+        "statut": "hypothese",
+        "note": "Simulation : p50 sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "regret": {
+        "valeur": 1.29,
+        "min": 0.0,
+        "max": 4.7,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "epuisement": {
+        "valeur": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "plaisir": {
+        "valeur": "moyen",
+        "statut": "intuition"
+      },
+      "valeurs": {
+        "valeur": "Sentiment d'accomplissement, mais peur de délaisser l'apprentissage.",
+        "statut": "intuition"
+      }
+    },
+    "uniforme": {
+      "competences": {
+        "valeur": 61.69,
+        "min": 56.81,
+        "max": 66.26,
+        "statut": "hypothese",
+        "note": "Simulation : p50 sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "projets_livres": {
+        "valeur": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "energie": {
+        "valeur": 61.86,
+        "min": 58.74,
+        "max": 64.99,
+        "statut": "hypothese",
+        "note": "Simulation : p50 sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "regret": {
+        "valeur": 76.7,
+        "min": 32.52,
+        "max": 115.88,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "epuisement": {
+        "valeur": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "plaisir": {
+        "valeur": "moyen",
+        "statut": "intuition"
+      },
+      "valeurs": {
+        "valeur": "Équitable, mais sensation de piétiner partout.",
+        "statut": "intuition"
+      }
+    },
+    "dynamique": {
+      "competences": {
+        "valeur": 49.05,
+        "min": 43.87,
+        "max": 55.92,
+        "statut": "hypothese",
+        "note": "Simulation : p50 sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "projets_livres": {
+        "valeur": 2.18,
+        "min": 1.0,
+        "max": 3.0,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "energie": {
+        "valeur": 63.33,
+        "min": 59.95,
+        "max": 66.77,
+        "statut": "hypothese",
+        "note": "Simulation : p50 sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "regret": {
+        "valeur": 9.26,
+        "min": 0.0,
+        "max": 35.49,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "epuisement": {
+        "valeur": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "plaisir": {
+        "valeur": "élevé",
+        "statut": "intuition"
+      },
+      "valeurs": {
+        "valeur": "Stimulant ; demande de décider chaque semaine, ce qui la fatigue parfois.",
+        "statut": "intuition"
+      }
+    },
+    "alternance": {
+      "competences": {
+        "valeur": 64.01,
+        "min": 59.7,
+        "max": 68.47,
+        "statut": "hypothese",
+        "note": "Simulation : p50 sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "projets_livres": {
+        "valeur": 0.3,
+        "min": 0.0,
+        "max": 1.0,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "energie": {
+        "valeur": 67.84,
+        "min": 64.7,
+        "max": 70.97,
+        "statut": "hypothese",
+        "note": "Simulation : p50 sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "regret": {
+        "valeur": 62.28,
+        "min": 14.65,
+        "max": 104.51,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "epuisement": {
+        "valeur": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "plaisir": {
+        "valeur": "élevé",
+        "statut": "intuition"
+      },
+      "valeurs": {
+        "valeur": "Alterne profondeur et variété ; risque d'oubli entre deux blocs.",
+        "statut": "intuition"
+      }
+    },
+    "marges": {
+      "competences": {
+        "valeur": 45.02,
+        "min": 41.94,
+        "max": 50.4,
+        "statut": "hypothese",
+        "note": "Simulation : p50 sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "projets_livres": {
+        "valeur": 2.03,
+        "min": 1.0,
+        "max": 3.0,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "energie": {
+        "valeur": 68.44,
+        "min": 65.18,
+        "max": 71.74,
+        "statut": "hypothese",
+        "note": "Simulation : p50 sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "regret": {
+        "valeur": 24.5,
+        "min": 6.43,
+        "max": 48.06,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "epuisement": {
+        "valeur": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "statut": "hypothese",
+        "note": "Simulation : moyenne sur 2000 futurs, graine 2027. Intervalle : 10 % et 90 % des futurs."
+      },
+      "plaisir": {
+        "valeur": "moyen",
+        "statut": "intuition"
+      },
+      "valeurs": {
+        "valeur": "Rassurant ; frustration possible de « laisser du temps sur la table ».",
+        "statut": "intuition"
+      }
+    }
+  },
+  "valeurs": [
+    "Tenir ses engagements envers les autres",
+    "Apprendre en profondeur plutôt qu'en surface",
+    "Préserver sa santé"
+  ],
+  "incertitudes": [
+    "Niveau d'énergie des prochains mois",
+    "Durée réelle des projets (souvent sous-estimée)",
+    "Vitesse d'oubli entre deux périodes d'apprentissage"
+  ],
+  "hypotheses": [
+    "Les évaluations quantitatives viennent de la simulation sur 12 mois (paramètres par défaut, 2000 futurs, graine 2027) : elles héritent de toutes ses hypothèses. Les intervalles vont de 10 % à 90 % des futurs.",
+    "« Valeur totale créée » n'est pas un critère ici : elle additionne déjà la valeur des projets et celle des compétences, qui sont des critères ; l'ajouter compterait deux fois la même chose.",
+    "Avec les paramètres par défaut, aucune stratégie ne produit de semaine d'épuisement : la limite de santé ne joue pas, mais elle deviendrait éliminatoire dans des conditions plus dures (plus d'imprévus, moins de récupération).",
+    "Les critères « plaisir » et « valeurs » sont des jugements d'Inès, pas des mesures."
+  ],
+  "consequences": [
+    "Concentration : les compétences non travaillées régressent par oubli.",
+    "Marges : le temps libre peut être absorbé par d'autres sollicitations s'il n'est pas protégé.",
+    "Uniforme : aucune activité n'avance assez pour aboutir (aucun projet livré en moyenne)."
+  ],
+  "incertitude": {
+    "description": "Indice global de satisfaction d'Inès à 12 mois (0-100) selon trois futurs possibles. Estimations fictives, à discuter.",
+    "unite": "points (0-100)",
+    "options": [
+      "concentration",
+      "uniforme",
+      "dynamique",
+      "alternance",
+      "marges"
+    ],
+    "scenarios": [
+      "Énergie stable",
+      "Période chargée (énergie en baisse)",
+      "Imprévu majeur (un projet dérape)"
+    ],
+    "gains": [
+      [
+        72,
+        45,
+        30
+      ],
+      [
+        58,
+        50,
+        42
+      ],
+      [
+        75,
+        48,
+        38
+      ],
+      [
+        68,
+        52,
+        40
+      ],
+      [
+        60,
+        56,
+        52
+      ]
+    ],
+    "probabilites": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "statut_probabilites": "intuition",
+    "signal": {
+      "libelle": "Tenir un journal d'énergie pendant un mois avant de choisir",
+      "signaux": [
+        "Énergie plutôt stable",
+        "Alerte de fatigue"
+      ],
+      "vraisemblances": [
+        [
+          0.8,
+          0.2
+        ],
+        [
+          0.3,
+          0.7
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "cout": 1
+    },
+    "attente": {
+      "cout_attente": 3,
+      "revelation": 0.6
+    }
+  },
+  "arbre": {
+    "description": "Inès hésite à s'inscrire à une formation intensive de 6 mois, non remboursable (engagement irréversible). Elle peut aussi attendre 2 mois en observant son énergie (un test imparfait), au prix d'un retard. Valeurs : satisfaction à 12 mois (0-100), fictives.",
+    "racine": {
+      "id": "racine",
+      "type": "decision",
+      "libelle": "Que faire maintenant ?",
+      "enfants": [
+        {
+          "branche": "S'inscrire maintenant",
+          "noeud": {
+            "type": "hasard",
+            "enfants": [
+              {
+                "branche": "Son énergie tient",
+                "probabilite": 0.6,
+                "noeud": {
+                  "type": "terminal",
+                  "valeur": 80
+                }
+              },
+              {
+                "branche": "Son énergie chute",
+                "probabilite": 0.4,
+                "noeud": {
+                  "type": "terminal",
+                  "valeur": 20
+                }
+              }
+            ]
+          }
+        },
+        {
+          "branche": "Attendre 2 mois et observer",
+          "cout": 5,
+          "noeud": {
+            "type": "hasard",
+            "libelle": "Ce que montrent les 2 mois",
+            "enfants": [
+              {
+                "branche": "Énergie rassurante",
+                "probabilite": 0.55,
+                "noeud": {
+                  "id": "apres_rassurant",
+                  "type": "decision",
+                  "libelle": "S'inscrire ?",
+                  "enfants": [
+                    {
+                      "branche": "S'inscrire",
+                      "noeud": {
+                        "type": "hasard",
+                        "enfants": [
+                          {
+                            "branche": "Son énergie tient",
+                            "probabilite": 0.873,
+                            "noeud": {
+                              "type": "terminal",
+                              "valeur": 80
+                            }
+                          },
+                          {
+                            "branche": "Son énergie chute",
+                            "probabilite": 0.127,
+                            "noeud": {
+                              "type": "terminal",
+                              "valeur": 20
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "branche": "Ne pas s'inscrire",
+                      "noeud": {
+                        "type": "terminal",
+                        "valeur": 45
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "branche": "Signes de fatigue",
+                "probabilite": 0.45,
+                "noeud": {
+                  "id": "apres_fatigue",
+                  "type": "decision",
+                  "libelle": "S'inscrire ?",
+                  "enfants": [
+                    {
+                      "branche": "S'inscrire",
+                      "noeud": {
+                        "type": "hasard",
+                        "enfants": [
+                          {
+                            "branche": "Son énergie tient",
+                            "probabilite": 0.267,
+                            "noeud": {
+                              "type": "terminal",
+                              "valeur": 80
+                            }
+                          },
+                          {
+                            "branche": "Son énergie chute",
+                            "probabilite": 0.733,
+                            "noeud": {
+                              "type": "terminal",
+                              "valeur": 20
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "branche": "Ne pas s'inscrire",
+                      "noeud": {
+                        "type": "terminal",
+                        "valeur": 45
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "branche": "Renoncer à la formation",
+          "noeud": {
+            "type": "terminal",
+            "valeur": 45
+          }
+        }
+      ]
+    },
+    "notes": [
+      "Probabilités après observation obtenues par la règle de Bayes à partir de P(énergie tient) = 0,6, P(rassurant | tient) = 0,8 et P(rassurant | chute) = 0,175.",
+      "Le coût d'attente (5 points) représente le retard pris ; c'est l'hypothèse la plus discutable de l'arbre."
+    ]
+  },
+  "cout_benefice": {
+    "description": "Deux façons d'acquérir la compétence « analyse de données » sur 3 ans. Montants en euros fictifs ; les bénéfices traduisent des missions mieux rémunérées, estimées grossièrement.",
+    "taux": 0.05,
+    "periode": "an",
+    "options": [
+      {
+        "id": "formation",
+        "libelle": "Formation certifiante",
+        "couts": [
+          1200,
+          0,
+          0,
+          0
+        ],
+        "benefices": [
+          0,
+          600,
+          900,
+          900
+        ]
+      },
+      {
+        "id": "autonome",
+        "libelle": "Apprentissage autonome",
+        "couts": [
+          150,
+          0,
+          0,
+          0
+        ],
+        "benefices": [
+          0,
+          300,
+          500,
+          600
+        ]
+      }
+    ]
+  },
+  "source_evaluations": {
+    "module": "simulation d'allocation du temps (modélisation)",
+    "tirages": 2000,
+    "graine": 2027,
+    "api": "/api/parcours/temps/evaluations"
+  }
+}

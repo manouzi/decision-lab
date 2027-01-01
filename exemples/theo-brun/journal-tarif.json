@@ -1,0 +1,96 @@
+{
+  "dossier": "ex-theo-brun-dossier-theo",
+  "informations": [
+    "Tarifs observés chez trois confrères : entre +5 % et +20 % au-dessus"
+  ],
+  "hypotheses": [
+    {
+      "texte": "La demande restera suffisante malgré la hausse",
+      "statut": "hypothese"
+    },
+    {
+      "texte": "Les clients réguliers accepteront sans négocier",
+      "statut": "intuition"
+    }
+  ],
+  "options": [
+    {
+      "id": "o1",
+      "libelle": "+8 % pour tous"
+    },
+    {
+      "id": "o2",
+      "libelle": "+8 % pour les nouveaux clients seulement"
+    },
+    {
+      "id": "o3",
+      "libelle": "Statu quo"
+    }
+  ],
+  "raisons": [
+    "Carnet plein",
+    "Écart avec le marché"
+  ],
+  "risques": [
+    "Perte d'un petit client"
+  ],
+  "resultat": {
+    "date": "2026-01-05",
+    "description": "Aucun départ ; deux clients ont négocié un délai d'application. Carnet à 5 semaines en décembre.",
+    "ecart": "Carnet moins plein que prévu en fin d'année (saisonnalité)."
+  },
+  "diagnostic": {
+    "reponses": {
+      "resultat": "partiel",
+      "meme_decision": "oui",
+      "hypothese_fausse": "non",
+      "element_connaissable": "oui",
+      "element_ignore": "oui",
+      "erreur_raisonnement": "non",
+      "contexte_change": "non",
+      "hasard": "non"
+    },
+    "hypotheses_fausses": [],
+    "categories_retenues": [
+      "erreur_raisonnement"
+    ],
+    "lecon": "La baisse de décembre se voyait dans les deux années précédentes : regarder les saisons.",
+    "date": "2026-01-05"
+  },
+  "etiquettes": [],
+  "titre": "Augmenter le tarif journalier de 8 %",
+  "date": "2025-06-01",
+  "situation": "Tarif inchangé depuis deux ans ; carnet de commandes plein sur trois mois.",
+  "option_choisie": "o1",
+  "decision": "+8 % pour tous, annoncé deux mois à l'avance.",
+  "confiance": "moyenne",
+  "resultats_anticipes": "Aucune perte de client ; revenu en hausse.",
+  "previsions": [
+    {
+      "id": "p1",
+      "evenement": "Aucun client ne part à cause de la hausse",
+      "probabilite": 0.8,
+      "echeance": "2025-12-31",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "evenement": "Au moins un client négocie",
+      "probabilite": 0.6,
+      "echeance": "2025-09-30",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p3",
+      "evenement": "Carnet plein à 2 mois fin 2025",
+      "probabilite": 0.7,
+      "echeance": "2025-12-31",
+      "issue": false,
+      "note": ""
+    }
+  ],
+  "date_reevaluation": "2025-12-31",
+  "fictif": true
+}

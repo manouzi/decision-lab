@@ -1,0 +1,45 @@
+/* Future Simulator — styles propres au module. */
+.fu-barre { display: flex; flex-wrap: wrap; gap: var(--e-4); align-items: end; margin: var(--e-4) 0; }
+.fu-barre .dl-champ { min-width: 200px; }
+.fu-colonnes { display: grid; grid-template-columns: minmax(380px, 5fr) 7fr; gap: var(--e-5); align-items: start; margin-top: var(--e-5); }
+.fu-colonnes > div > * + * { margin-top: var(--e-4); }
+@media (max-width: 1100px) { .fu-colonnes { grid-template-columns: 1fr; } }
+.fu-deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--e-4); }
+.fu-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.fu-table th, .fu-table td { text-align: left; padding: var(--e-2); border-bottom: 1px solid var(--trait); vertical-align: top; }
+.fu-table th { font-size: 0.78rem; color: var(--encre-2); font-weight: 600; }
+.fu-table tr.fausse td { background: color-mix(in srgb, var(--alerte) 10%, transparent); }
+.fu-dist { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: end; }
+.fu-dist select { width: 8.5em; }
+.fu-param { display: inline-flex; flex-direction: column; font-size: 0.72rem; color: var(--encre-3); }
+.fu-param input { width: 6.5em; }
+.fu-statut { width: 8.5em; }
+.fu-fausse { font-size: 0.8rem; white-space: nowrap; color: var(--encre-2); cursor: pointer; }
+.fu-calc { display: grid; grid-template-columns: 1fr; gap: var(--e-1); margin-bottom: var(--e-3); }
+.fu-calc label { font-size: 0.85rem; }
+.fu-fragilite { border: 1px solid var(--trait-fort, var(--trait)); border-left: 4px solid var(--alerte); background: var(--surface); padding: var(--e-4) var(--e-5); border-radius: var(--r-2); }
+.fu-fragilite-chiffres { display: flex; flex-wrap: wrap; gap: var(--e-6); margin-bottom: var(--e-3); }
+.fu-lecon { font-family: var(--police-titre); font-size: 1.1rem; margin: var(--e-2) 0; }
+.fu-chiffres { display: flex; flex-wrap: wrap; gap: var(--e-5); margin: var(--e-3) 0; }
+.fu-pile > * + * { margin-top: var(--e-4); }
+.fu-dist { max-width: 330px; }
+.fu-creation { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--e-4) var(--e-5); }
+.fu-creation h4 { font-family: var(--police-titre); font-weight: 400; font-size: 1.1rem; margin: 0 0 var(--e-1); }
+.fu-ids { display: flex; gap: var(--e-2); margin-top: var(--e-1); align-items: center; }
+.fu-ids .dl-saisie { min-width: 0; flex: 1; }
+.fu-nom .dl-saisie { width: 100%; }
+.fu-params { display: grid; grid-template-columns: repeat(auto-fill, minmax(9ch, 1fr)); gap: var(--e-2); flex: 1; min-width: 0; }
+.fu-params .dl-saisie { min-width: 9ch; width: 100%; }
+.fu-blocs { display: flex; flex-direction: column; gap: var(--e-3); margin-bottom: var(--e-3); }
+.fu-bloc { border: 1px solid var(--trait); border-radius: var(--r-2); padding: var(--e-3); display: flex; flex-direction: column; gap: var(--e-2); }
+.fu-bloc.fausse { background: color-mix(in srgb, var(--alerte) 10%, transparent); }
+.fu-bloc-tete { display: flex; gap: var(--e-2); align-items: center; }
+.fu-bloc-tete .fu-libelle { flex: 1; font-weight: 600; }
+.fu-bloc-ligne { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--e-2); }
+.fu-bloc-ligne .dl-saisie { width: 100%; min-width: 0; }
+.fu-bloc .fu-dist { max-width: none; }
+.fu-table td:first-child > .dl-saisie { min-width: 13em; width: 100%; }
+.fu-page .dl-curseur .valeur { white-space: nowrap; }
+.fu-bloc-tete .fu-statut { flex: none; }
+.fu-cent .dl-graphique, .fu-cent > div:last-child { max-width: 240px; }
+.fu-frequence { font-family: var(--police-titre); font-size: 1.35rem; margin: var(--e-2) 0 0; }

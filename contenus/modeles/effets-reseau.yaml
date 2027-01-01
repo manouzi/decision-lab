@@ -1,0 +1,110 @@
+id: effets-reseau
+titre: Effets de réseau
+famille: systemes
+fictif: true
+accroche: "Un service qui vaut d'autant plus que d'autres l'utilisent déjà."
+
+introduction: |
+  Il y a **effet de réseau** quand la valeur d'un produit pour chaque utilisateur augmente avec
+  le nombre d'autres utilisateurs. Un téléphone seul ne sert à rien ; un réseau où tout le
+  monde est joignable devient indispensable. Cette propriété crée des dynamiques particulières :
+  démarrage difficile, accélération une fois un seuil franchi, et tendance à ce qu'un seul
+  acteur l'emporte.
+
+explication: |
+  Katz et Shapiro ont formalisé ces « externalités de réseau » et leurs conséquences sur la
+  concurrence et la compatibilité entre produits [@katz-shapiro-1985]. Ils distinguent deux
+  familles :
+
+  - **Effets directs** : chaque nouvel utilisateur est directement utile aux autres (téléphone,
+    messagerie).
+  - **Effets indirects** : plus d'utilisateurs attirent plus de produits complémentaires (une
+    plateforme attire des applications, qui attirent des utilisateurs).
+
+  Shapiro et Varian en tirent des leçons stratégiques pour l'économie de l'information : la
+  **rétroaction positive** renforce le plus fort et affaiblit le plus faible, les **standards** et la
+  compatibilité deviennent des enjeux centraux, et les coûts de changement enferment les
+  utilisateurs [@shapiro-varian-1999]. Brian Arthur a montré qu'avec des rendements
+  croissants, de petits événements historiques peuvent décider quelle technologie
+  s'impose, et l'y verrouiller, même si elle n'est pas la meilleure [@arthur-1989].
+
+  **Combien vaut un réseau ?** Une heuristique populaire, souvent appelée « loi de Metcalfe »,
+  suppose que la valeur croît comme le nombre de paires possibles, $n(n-1)/2$, donc comme
+  $n^2$. C'est une hypothèse, pas une loi établie : toutes les connexions ne se valent pas, et
+  d'autres auteurs proposent des croissances plus lentes, comme $n \log n$. La forme exacte
+  compte peu pour le raisonnement qualitatif ; ce qui compte est que la valeur par
+  utilisateur **augmente** avec la taille.
+
+  Conséquences pratiques (interprétation, à vérifier au cas par cas) :
+
+  - Il existe une **masse critique** : en dessous, la valeur par utilisateur ne couvre pas
+    l'effort d'adoption et le réseau stagne ou se vide ; au-dessus, il attire de lui-même.
+  - Les marchés à effets de réseau tendent vers la **concentration**, mais pas toujours : si
+    les utilisateurs utilisent plusieurs services à la fois ou si les effets saturent, plusieurs
+    acteurs coexistent.
+  - Les effets jouent **dans les deux sens** : un réseau qui perd des membres perd aussi de la
+    valeur pour ceux qui restent.
+
+illustration:
+  type: courbes
+  legende: "Trois hypothèses sur la valeur d'un réseau de n utilisateurs (unités arbitraires) : proportionnelle à n (pas d'effet de réseau), en n log n, ou en nombre de paires n(n−1)/2. Les formes sont des hypothèses de modélisation, pas des mesures."
+  series:
+    - {libelle: "Nombre de paires n(n−1)/2", formule: n-carre}
+    - {libelle: "n log n", formule: n-log-n}
+    - {libelle: "Proportionnelle à n", formule: identite, pointille: true}
+  axe_x: "nombre d'utilisateurs n"
+  axe_y: "valeur totale"
+
+exemple_professionnel: |
+  L'Atelier Ferrand (fictif) lance une place de marché entre artisans et clients. Les premiers
+  mois, les clients ne trouvent presque personne, et les artisans ne voient presque pas de
+  demandes : chacun attend l'autre. L'équipe décide de concentrer ses efforts sur une seule
+  ville et un seul métier, puis d'assurer elle-même une partie de l'offre au départ. L'idée
+  n'est pas de grandir partout, mais d'atteindre localement la masse critique où la
+  plateforme devient utile d'elle-même.
+
+exemple_quotidien: |
+  Théo (fictif) trouve une application de messagerie plus agréable que celle qu'il utilise.
+  Mais ses amis n'y sont pas : elle ne lui sert donc à rien. Il reste sur l'ancienne, comme
+  eux, pour la même raison. La qualité intrinsèque compte moins que « qui est déjà là ».
+
+experience:
+  composant: effets-reseau
+  niveau: simple
+  titre: "La masse critique"
+  consigne: |
+    Chaque utilisateur fictif tire d'un réseau une valeur qui dépend du nombre d'autres
+    membres, selon l'hypothèse choisie. Il reste si cette valeur dépasse son coût d'usage
+    (temps, abonnement). Réglez la valeur d'une connexion et le coût d'usage : repérez la
+    taille à partir de laquelle rester devient intéressant.
+  prediction: "Si le coût d'usage double, la masse critique double-t-elle aussi, quelle que soit l'hypothèse de valeur ?"
+
+exercice: |
+  Une association fictive veut lancer un service de prêt d'outils entre voisins. Expliquez
+  pourquoi le service risque de ne jamais décoller, puis proposez deux façons de franchir la
+  masse critique.
+
+correction: |
+  *Pourquoi* : un voisin n'a intérêt à s'inscrire que s'il trouve déjà des outils à
+  emprunter, et n'a intérêt à prêter que s'il existe des emprunteurs. Au début, la valeur par
+  membre est faible, inférieure à l'effort d'inscription : le réseau peut rester vide.
+
+  *Parades possibles* : réduire la taille du « marché » visé (un seul immeuble ou un seul
+  quartier, pour atteindre vite une densité suffisante) ; amorcer l'offre soi-même (un stock
+  d'outils de l'association) ; rendre le service utile même à un seul utilisateur (un
+  inventaire de ses propres outils) ; baisser le coût d'entrée. Chacune agit soit sur la
+  valeur au départ, soit sur le coût d'adoption.
+
+limites:
+  - "**La forme de la valeur est incertaine.** n², n log n ou saturation : les chiffres dérivés d'une « loi » de valeur sont des hypothèses, pas des mesures."
+  - "**Tous les membres ne se valent pas.** Un réseau de cent personnes qui comptent pour vous vaut plus qu'un réseau d'un million d'inconnus ; la densité locale compte plus que la taille totale."
+  - "**Les effets peuvent s'inverser** : encombrement, bruit, baisse de qualité quand le réseau grandit trop vite."
+  - "**La domination n'est pas garantie** : usage simultané de plusieurs services, faibles coûts de changement ou différenciation permettent la coexistence."
+
+associes:
+  - {id: boucles-retroaction, relation: "boucle de renforcement"}
+  - {id: effets-seuil, relation: "masse critique"}
+  - {id: dependance-chemin, relation: "verrouillage"}
+  - {id: croissance-exponentielle, relation: "accélération"}
+
+sources: [katz-shapiro-1985, shapiro-varian-1999, arthur-1989]

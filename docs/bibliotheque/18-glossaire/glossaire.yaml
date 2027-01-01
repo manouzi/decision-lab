@@ -1,0 +1,413 @@
+# Glossaire des concepts (propriété : pédagogie).
+# Chaque entrée : id, terme, definition (Markdown court, citations [@cle] permises),
+# variantes (autres formes reconnues par [[...]]), voir (ids liés),
+# page (id de page « NN-slug/nom » qui approfondit), modele (id du module Mental Models),
+# references (clés de references.yaml).
+# Renvoi depuis une page : [[Terme]] ou [[id|texte affiché]].
+
+- id: premiers-principes
+  terme: Premiers principes
+  variantes: [raisonnement par premiers principes]
+  definition: "Reconstruire un problème à partir de ce que l'on tient pour vrai au plus bas niveau (contraintes physiques, coûts réels, besoins), plutôt que par analogie avec ce qui se fait déjà."
+  voir: [hypothese-implicite, analogie]
+  modele: premiers-principes
+  references: [descartes-1637]
+
+- id: analogie
+  terme: Raisonnement par analogie
+  definition: "Conclure qu'une situation se comportera comme une autre, jugée semblable. Rapide et souvent utile ; trompeur quand la ressemblance est superficielle."
+  voir: [premiers-principes, classe-de-reference]
+
+- id: cout-opportunite
+  terme: Coût d'opportunité
+  variantes: [coûts d'opportunité, coût d’opportunité]
+  definition: "Ce à quoi l'on renonce en choisissant : la valeur de la meilleure autre option disponible. Il n'apparaît sur aucune facture."
+  voir: [couts-irrecuperables, arbitrage]
+  modele: cout-opportunite
+  references: [buchanan-1969, bastiat-1850]
+
+- id: arbitrage
+  terme: Arbitrage
+  definition: "Choix entre des biens ou des objectifs qui ne peuvent pas être obtenus ensemble ; toute décision réelle en comporte."
+  voir: [cout-opportunite, critere]
+
+- id: effets-second-ordre
+  terme: Effets de second ordre
+  variantes: [effet de second ordre, conséquences de second ordre]
+  definition: "Les conséquences des conséquences : ce qui se passe une fois que le système, et les gens qui le composent, ont réagi au premier effet."
+  voir: [boucle-retroaction, incitations, consequences-inattendues]
+  modele: effets-second-ordre
+  references: [merton-1936, bastiat-1850]
+
+- id: consequences-inattendues
+  terme: Conséquences inattendues
+  definition: "Effets d'une action délibérée que ses auteurs n'avaient ni voulus ni prévus ; ils ne sont pas forcément négatifs [@merton-1936]."
+  voir: [effets-second-ordre]
+
+- id: boucle-retroaction
+  terme: Boucle de rétroaction
+  variantes: [boucles de rétroaction, rétroaction, boucle]
+  definition: "Chaîne causale qui revient à son point de départ. Une boucle *amplificatrice* (R) renforce le changement ; une boucle *stabilisatrice* (B) le freine vers un but."
+  voir: [delai, stock-flux, croissance-exponentielle]
+  modele: boucles-retroaction
+  references: [meadows-2008, sterman-2000]
+
+- id: delai
+  terme: Délai
+  definition: "Temps entre une cause et son effet. Dans une boucle stabilisatrice, un délai suffit à produire des oscillations."
+  voir: [boucle-retroaction]
+
+- id: stock-flux
+  terme: Stock et flux
+  variantes: [stock, flux]
+  definition: "Un stock est une quantité accumulée (trésorerie, compétences, confiance) ; un flux la fait varier (entrées, sorties). Les stocks donnent aux systèmes leur inertie."
+  voir: [boucle-retroaction, delai]
+  references: [meadows-2008]
+
+- id: effets-reseau
+  terme: Effets de réseau
+  variantes: [effet de réseau, externalité de réseau]
+  definition: "Situation où la valeur d'un produit ou d'un service pour chaque utilisateur augmente avec le nombre d'utilisateurs."
+  voir: [boucle-retroaction, dependance-chemin, effet-seuil]
+  modele: effets-reseau
+  references: [katz-shapiro-1985, shapiro-varian-1999]
+
+- id: rendements-decroissants
+  terme: Rendements décroissants
+  variantes: [rendement décroissant]
+  definition: "Au-delà d'un certain point, chaque unité supplémentaire d'effort ou de ressource rapporte moins que la précédente."
+  voir: [optimisation-locale, cout-opportunite]
+  modele: rendements-decroissants
+  references: [ricardo-1817, marshall-1890]
+
+- id: croissance-exponentielle
+  terme: Croissance exponentielle
+  variantes: [exponentielle]
+  definition: "Croissance d'un pourcentage constant par période : la quantité double à intervalle régulier. Notre intuition la sous-estime systématiquement [@wagenaar-sagaria-1975]."
+  voir: [boucle-retroaction, temps-doublement]
+  modele: croissance-exponentielle
+  references: [bartlett-1978, stango-zinman-2009]
+
+- id: temps-doublement
+  terme: Temps de doublement
+  variantes: [règle de 70]
+  definition: "Durée nécessaire pour qu'une quantité en croissance exponentielle double. Approximation : 70 divisé par le taux de croissance en pour cent (règle de 70)."
+  voir: [croissance-exponentielle]
+
+- id: loi-contraintes
+  terme: Loi des contraintes
+  variantes: [théorie des contraintes, goulot d'étranglement, goulot]
+  definition: "Le débit d'un système est limité par son maillon le plus étroit ; améliorer ailleurs ne change presque rien."
+  voir: [optimisation-locale, effet-levier]
+  modele: loi-contraintes
+  references: [goldratt-cox-1984]
+
+- id: effet-seuil
+  terme: Effet de seuil
+  variantes: [effets de seuil, point de bascule, basculement]
+  definition: "Changement brusque du comportement d'un système quand une variable franchit une valeur critique ; le retour en arrière peut exiger bien plus que le simple recul de la variable."
+  voir: [resilience, effets-reseau]
+  modele: effets-seuil
+  references: [scheffer-2001, granovetter-1978]
+
+- id: dependance-chemin
+  terme: Dépendance au chemin
+  variantes: [verrouillage]
+  definition: "L'état présent dépend de la séquence d'événements passés, pas seulement des conditions actuelles ; de petits accidents précoces peuvent verrouiller une trajectoire."
+  voir: [effets-reseau, reversibilite]
+  modele: dependance-chemin
+  references: [arthur-1989, david-1985]
+
+- id: pensee-probabiliste
+  terme: Pensée probabiliste
+  variantes: [raisonnement probabiliste]
+  definition: "Raisonner en degrés de plausibilité plutôt qu'en certitudes : plusieurs futurs possibles, chacun avec une probabilité, révisable."
+  voir: [raisonnement-bayesien, calibration]
+  modele: pensee-probabiliste
+  references: [tetlock-gardner-2015]
+
+- id: raisonnement-bayesien
+  terme: Raisonnement bayésien
+  variantes: [mise à jour bayésienne, théorème de Bayes, bayésien]
+  definition: "Réviser une croyance à la lumière d'un indice en combinant la probabilité de départ (a priori) et la force de l'indice (rapport de vraisemblance)."
+  voir: [a-priori, rapport-vraisemblance, taux-de-base]
+  modele: raisonnement-bayesien
+  references: [bayes-1763, gigerenzer-hoffrage-1995]
+
+- id: a-priori
+  terme: Probabilité a priori
+  variantes: [a priori, prior]
+  definition: "Ce que l'on croit avant d'examiner un nouvel indice. Sans elle, la force d'un indice ne dit rien de la conclusion."
+  voir: [raisonnement-bayesien, taux-de-base]
+
+- id: rapport-vraisemblance
+  terme: Rapport de vraisemblance
+  variantes: [rapports de vraisemblance]
+  definition: "Combien de fois l'indice observé est plus probable si l'hypothèse est vraie que si elle est fausse. Un rapport de 1 n'apprend rien."
+  voir: [raisonnement-bayesien]
+
+- id: taux-de-base
+  terme: Taux de base
+  variantes: [négligence du taux de base]
+  definition: "Fréquence d'un phénomène dans la population de référence. L'oublier est l'une des erreurs de jugement les mieux documentées [@kahneman-tversky-1973]."
+  voir: [a-priori, classe-de-reference]
+
+- id: classe-de-reference
+  terme: Classe de référence
+  variantes: [prévision par classe de référence, vue extérieure]
+  definition: "Ensemble de cas comparables dont on connaît l'issue ; partir de leurs résultats (la « vue extérieure ») avant d'ajuster à son cas particulier [@flyvbjerg-2006]."
+  voir: [erreur-planification, taux-de-base]
+
+- id: regression-moyenne
+  terme: Régression vers la moyenne
+  variantes: [régression à la moyenne]
+  definition: "Quand une mesure dépend en partie du hasard, une valeur extrême est en général suivie d'une valeur plus proche de la moyenne, sans qu'aucune cause n'intervienne."
+  voir: [pensee-probabiliste, biais-survivance]
+  modele: regression-moyenne
+  references: [galton-1886, stigler-1997]
+
+- id: effet-levier
+  terme: Effet de levier
+  variantes: [point de levier, levier]
+  definition: "Un petit changement, appliqué au bon endroit d'un système, produit un effet important. Le mot désigne aussi l'endettement qui amplifie gains et pertes."
+  voir: [loi-contraintes, boucle-retroaction]
+  modele: effet-levier
+  references: [meadows-1999]
+
+- id: marge-securite
+  terme: Marge de sécurité
+  definition: "Écart volontaire entre ce que l'on prévoit et ce qu'il faut pour que tout se passe bien ; elle protège contre les erreurs d'estimation que l'on ne voit pas."
+  voir: [resilience, reversibilite]
+  modele: marge-securite
+  references: [graham-1949]
+
+- id: reversibilite
+  terme: Réversibilité
+  variantes: [irréversibilité, décision réversible]
+  definition: "Possibilité de revenir sur une décision à un coût raisonnable. Une décision irréversible mérite plus d'information avant d'être prise [@arrow-fisher-1974]."
+  voir: [valeur-option, marge-securite]
+  modele: reversibilite
+
+- id: valeur-option
+  terme: Valeur d'option
+  definition: "Valeur de garder un choix ouvert pour décider plus tard, quand on en saura davantage [@dixit-pindyck-1994]."
+  voir: [reversibilite]
+
+- id: resilience
+  terme: Résilience
+  definition: "Capacité d'un système à absorber des chocs et à se réorganiser en gardant ses fonctions essentielles [@holling-1973]."
+  voir: [marge-securite, effet-seuil, complexite]
+  modele: resilience
+
+- id: complexite
+  terme: Complexité
+  variantes: [système complexe, systèmes complexes]
+  definition: "Propriété d'un système fait de nombreux éléments en interaction dont le comportement d'ensemble ne se déduit pas simplement de celui des parties."
+  voir: [emergence, boucle-retroaction]
+  modele: complexite
+  references: [simon-1962, mitchell-2009]
+
+- id: emergence
+  terme: Émergence
+  variantes: [émergent, propriété émergente]
+  definition: "Apparition, au niveau d'un ensemble, de structures ou de comportements que l'on ne trouve chez aucun des éléments pris isolément [@anderson-1972]."
+  voir: [complexite]
+  modele: emergence
+  references: [schelling-1978, holland-1998]
+
+- id: optimisation-locale
+  terme: Optimisation locale et globale
+  variantes: [optimum local, optimisation locale, optimum global]
+  definition: "Améliorer chaque partie séparément ne garantit pas le meilleur ensemble ; on peut aussi se retrouver sur un sommet local, meilleur que son voisinage mais loin du meilleur possible."
+  voir: [loi-contraintes, rendements-decroissants]
+  modele: optimisation-locale
+  references: [levinthal-1997]
+
+- id: goodhart
+  terme: Loi de Goodhart
+  variantes: [Goodhart]
+  definition: "Quand un indicateur devient un objectif, il cesse d'être un bon indicateur : les gens optimisent le chiffre plutôt que ce qu'il mesurait [@strathern-1997]."
+  voir: [incitations, principal-agent]
+  modele: goodhart
+  references: [goodhart-1984, campbell-1979]
+
+- id: principal-agent
+  terme: Problème principal-agent
+  variantes: [principal-agent, relation d'agence]
+  definition: "Quand une personne (l'agent) agit pour le compte d'une autre (le principal) avec des intérêts et une information différents, ses choix peuvent diverger de ce que voudrait le principal."
+  voir: [incitations, goodhart]
+  modele: principal-agent
+  references: [jensen-meckling-1976, holmstrom-1979]
+
+- id: biais-confirmation
+  terme: Biais de confirmation
+  variantes: [confirmation]
+  definition: "Tendance à chercher, retenir et interpréter les informations de façon à confirmer ce que l'on croit déjà [@nickerson-1998]."
+  voir: [biais-cognitif, condition-refutation]
+  modele: biais-confirmation
+  references: [wason-1960, lord-ross-lepper-1979]
+
+- id: biais-survivance
+  terme: Biais de survivance
+  variantes: [biais du survivant]
+  definition: "Erreur qui consiste à tirer des conclusions des seuls cas encore visibles (les survivants) en oubliant ceux qui ont disparu du champ."
+  voir: [biais-selection, regression-moyenne]
+  modele: biais-survivance
+  references: [mangel-samaniego-1984, brown-1992]
+
+- id: biais-selection
+  terme: Biais de sélection
+  definition: "Déformation des conclusions due à la façon dont les cas observés ont été choisis ou se sont choisis eux-mêmes."
+  voir: [biais-survivance]
+
+- id: couts-irrecuperables
+  terme: Coûts irrécupérables
+  variantes: [coût irrécupérable, sunk cost, coûts engloutis]
+  definition: "Dépenses passées qu'aucune décision future ne peut récupérer ; en bonne logique elles ne devraient pas peser sur le choix, et pourtant elles pèsent [@arkes-blumer-1985]."
+  voir: [cout-opportunite, escalade-engagement]
+  modele: couts-irrecuperables
+  references: [thaler-1980]
+
+- id: escalade-engagement
+  terme: Escalade de l'engagement
+  definition: "Tendance à réinvestir dans une voie qui échoue parce que l'on s'y est déjà engagé [@staw-1976]."
+  voir: [couts-irrecuperables]
+
+- id: paradoxe-simpson
+  terme: Paradoxe de Simpson
+  definition: "Une tendance présente dans chaque sous-groupe s'inverse quand on agrège les groupes, parce que leur composition diffère."
+  voir: [pensee-probabiliste, confusion]
+  modele: paradoxe-simpson
+  references: [simpson-1951, bickel-1975]
+
+- id: confusion
+  terme: Facteur de confusion
+  variantes: [variable de confusion]
+  definition: "Variable qui influence à la fois la cause supposée et l'effet, et crée une association sans lien causal direct entre eux [@pearl-mackenzie-2018]."
+  voir: [paradoxe-simpson]
+
+- id: erreur-planification
+  terme: Erreur de planification
+  variantes: [sophisme de la planification]
+  definition: "Tendance à sous-estimer durées, coûts et risques d'un projet, même quand on sait que les projets semblables ont dérapé [@buehler-griffin-ross-1994]."
+  voir: [classe-de-reference, marge-securite]
+  modele: erreur-planification
+  references: [kahneman-lovallo-1993]
+
+- id: theorie-jeux
+  terme: Théorie des jeux
+  variantes: [jeu, dilemme du prisonnier]
+  definition: "Étude des situations où le résultat de chacun dépend aussi des choix des autres, qui raisonnent de leur côté."
+  voir: [equilibre-nash, incitations]
+  modele: theorie-jeux
+  references: [von-neumann-morgenstern-1944, axelrod-1984]
+
+- id: equilibre-nash
+  terme: Équilibre de Nash
+  definition: "Situation où aucun joueur ne gagne à changer seul de stratégie, les autres restant inchangés [@nash-1950]. Un équilibre n'est pas forcément bon pour tous."
+  voir: [theorie-jeux]
+
+- id: incitations
+  terme: Incitations
+  variantes: [incitation]
+  definition: "Ce qui rend une conduite plus ou moins avantageuse pour celui qui la choisit : argent, statut, temps, règles. Les gens répondent aux incitations réelles, pas à celles que l'on espérait [@kerr-1975]."
+  voir: [goodhart, principal-agent, effets-second-ordre]
+  modele: incitations
+  references: [gneezy-rustichini-2000]
+
+- id: externalites
+  terme: Externalités
+  variantes: [externalité]
+  definition: "Effets d'une activité sur des tiers qui ne sont ni consultés ni compensés ; positives ou négatives [@pigou-1920]."
+  voir: [incitations, tragedie-communs]
+  modele: externalites
+  references: [coase-1960]
+
+- id: tragedie-communs
+  terme: Tragédie des communs
+  definition: "Épuisement d'une ressource partagée quand chacun a intérêt à en prélever davantage [@hardin-1968] ; Ostrom a montré que des communautés savent souvent l'éviter par des règles [@ostrom-1990]."
+  voir: [externalites, theorie-jeux]
+
+- id: biais-cognitif
+  terme: Biais cognitif
+  variantes: [biais cognitifs, biais]
+  definition: "Écart systématique, et donc prévisible, entre un jugement et une norme de référence (logique, probabilités). Tous les biais décrits n'ont pas la même solidité expérimentale."
+  voir: [biais-confirmation, heuristique]
+  references: [tversky-kahneman-1974]
+
+- id: heuristique
+  terme: Heuristique
+  variantes: [heuristiques]
+  definition: "Règle de jugement simple et rapide. Souvent efficace dans son environnement habituel, elle produit des erreurs prévisibles ailleurs [@gigerenzer-gaissmaier-2011]."
+  voir: [biais-cognitif]
+
+- id: calibration
+  terme: Calibration
+  variantes: [calibré, bien calibré]
+  definition: "Accord entre la confiance affichée et la fréquence réelle de succès : parmi les affirmations dites « sûres à 70 % », environ 70 % devraient se vérifier."
+  voir: [pensee-probabiliste, score-brier]
+  references: [moore-healy-2008]
+
+- id: score-brier
+  terme: Score de Brier
+  definition: "Moyenne du carré de l'écart entre la probabilité annoncée et ce qui est arrivé (1 ou 0). Plus il est bas, meilleures sont les prévisions [@brier-1950]."
+  voir: [calibration]
+
+- id: qualite-decision
+  terme: Qualité d'une décision
+  variantes: [bonne décision]
+  definition: "Elle se juge sur ce que l'on savait et pouvait savoir au moment de décider — information, options, valeurs, raisonnement — et non sur le résultat obtenu, qui dépend aussi du hasard [@howard-1988]."
+  voir: [biais-resultat, pensee-probabiliste]
+  page: 01-mieux-reflechir/bonne-decision
+
+- id: biais-resultat
+  terme: Biais de résultat
+  definition: "Juger une décision sur son issue plutôt que sur sa qualité au moment où elle a été prise [@baron-hershey-1988]."
+  voir: [qualite-decision, biais-retrospectif]
+
+- id: biais-retrospectif
+  terme: Biais rétrospectif
+  variantes: [« je le savais »]
+  definition: "Une fois l'issue connue, elle paraît avoir été plus prévisible qu'elle ne l'était [@fischhoff-1975]."
+  voir: [biais-resultat]
+
+- id: hypothese-implicite
+  terme: Hypothèse implicite
+  variantes: [hypothèses implicites]
+  definition: "Ce qu'un raisonnement suppose vrai sans le dire. La rendre explicite permet de la tester."
+  voir: [premiers-principes, condition-refutation]
+
+- id: condition-refutation
+  terme: Condition de réfutation
+  variantes: [réfutabilité, conditions de réfutation]
+  definition: "Observation qui, si elle se produisait, montrerait qu'une affirmation est fausse. Une affirmation sans condition de réfutation ne peut pas être mise à l'épreuve [@popper-1959]."
+  voir: [biais-confirmation, hypothese-implicite]
+
+- id: premortem
+  terme: Prémortem
+  variantes: [pré-mortem]
+  definition: "Imaginer que le projet a échoué, puis écrire pourquoi. Le changement de perspective fait surgir des risques que l'optimisme masquait [@klein-2007]."
+  voir: [inversion, erreur-planification]
+
+- id: inversion
+  terme: Inversion
+  definition: "Aborder un problème par son contraire : qu'est-ce qui garantirait l'échec ? Puis éviter ces causes."
+  voir: [premortem]
+
+- id: critere
+  terme: Critère
+  variantes: [critères]
+  definition: "Dimension sur laquelle on compare des options (coût, durée, plaisir, risque). Un critère n'est pas une contrainte : une contrainte élimine, un critère départage."
+  voir: [arbitrage]
+
+- id: incertitude-radicale
+  terme: Incertitude radicale
+  variantes: [incertitude knightienne]
+  definition: "Situation où l'on ne peut pas attribuer de probabilités fiables, parce que l'on ne connaît même pas la liste des issues possibles [@knight-1921]."
+  voir: [pensee-probabiliste, resilience]
+
+- id: modele
+  terme: Modèle
+  variantes: [modèles]
+  definition: "Représentation simplifiée d'une réalité, construite pour répondre à une question. « Tous les modèles sont faux » au sens où ils omettent ; certains sont utiles [@box-1976]."
+  voir: [hypothese-implicite, incertitude-radicale]

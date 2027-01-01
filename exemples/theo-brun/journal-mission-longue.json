@@ -1,0 +1,106 @@
+{
+  "dossier": "ex-theo-brun-dossier-theo",
+  "informations": [
+    "Deux clients réguliers représentent 60 % du chiffre d'affaires",
+    "Trésorerie : environ 3 mois de dépenses",
+    "L'éditeur a déjà prolongé d'autres indépendants (dit par un collègue)"
+  ],
+  "hypotheses": [
+    {
+      "texte": "Les deux clients réguliers accepteront des délais un peu plus longs",
+      "statut": "hypothese"
+    },
+    {
+      "texte": "La mission sera prolongée",
+      "statut": "intuition"
+    },
+    {
+      "texte": "Le rythme de 3 jours laisse assez de temps aux autres clients",
+      "statut": "hypothese"
+    }
+  ],
+  "options": [
+    {
+      "id": "o1",
+      "libelle": "Accepter 3 jours par semaine"
+    },
+    {
+      "id": "o2",
+      "libelle": "Négocier 2 jours"
+    },
+    {
+      "id": "o3",
+      "libelle": "Refuser"
+    }
+  ],
+  "raisons": [
+    "Revenu stable pendant 9 mois",
+    "Portfolio dans l'édition",
+    "Trésorerie courte"
+  ],
+  "risques": [
+    "Dépendance à un seul client",
+    "Fatigue"
+  ],
+  "resultat": {
+    "date": "2026-06-20",
+    "description": "Mission prolongée de 6 mois. Un client régulier est parti chez une agence. Chiffre d'affaires en hausse de 12 %.",
+    "ecart": "La perte d'un client, jugée peu probable, s'est produite."
+  },
+  "diagnostic": {
+    "reponses": {
+      "resultat": "partiel",
+      "meme_decision": "oui",
+      "hypothese_fausse": "oui",
+      "element_connaissable": "incertain",
+      "element_ignore": "non",
+      "erreur_raisonnement": "non",
+      "contexte_change": "non",
+      "hasard": "incertain"
+    },
+    "hypotheses_fausses": [
+      0
+    ],
+    "categories_retenues": [
+      "hypothese_incorrecte"
+    ],
+    "lecon": "Vérifier l'hypothèse « ils attendront » en posant directement la question aux clients.",
+    "date": "2026-06-22"
+  },
+  "etiquettes": [],
+  "titre": "Accepter la mission longue chez un éditeur",
+  "date": "2025-09-02",
+  "situation": "Un éditeur propose à Théo une mission de 9 mois, 3 jours par semaine, à un tarif journalier inférieur de 10 % à son tarif habituel.",
+  "option_choisie": "o1",
+  "decision": "Accepter à 3 jours par semaine, en prévenant les clients réguliers.",
+  "confiance": "moyenne",
+  "resultats_anticipes": "Revenu plus régulier ; au plus un client régulier mécontent.",
+  "previsions": [
+    {
+      "id": "p1",
+      "evenement": "La mission est prolongée au-delà de 9 mois",
+      "probabilite": 0.6,
+      "echeance": "2026-06-30",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "evenement": "Perte d'au moins un client régulier",
+      "probabilite": 0.3,
+      "echeance": "2026-06-30",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p3",
+      "evenement": "Chiffre d'affaires annuel en hausse",
+      "probabilite": 0.7,
+      "echeance": "2026-09-01",
+      "issue": true,
+      "note": ""
+    }
+  ],
+  "date_reevaluation": "2026-06-15",
+  "fictif": true
+}

@@ -1,0 +1,96 @@
+id: goodhart
+titre: Loi de Goodhart
+famille: humains
+vedette: true
+fictif: true
+accroche: "Quand une mesure devient une cible, elle cesse d'être une bonne mesure."
+
+introduction: |
+  Un indicateur est utile parce qu'il reflète quelque chose que l'on ne peut pas observer
+  directement : la qualité d'un service, la santé d'un patient, l'apprentissage d'un élève.
+  Dès que l'on récompense ou sanctionne les gens sur cet indicateur, ils apprennent à faire
+  monter **le chiffre**, parfois au détriment de **ce qu'il mesurait**.
+
+explication: |
+  L'économiste Charles Goodhart a formulé l'idée en 1975 à propos de la politique monétaire :
+  une régularité statistique observée tend à s'effondrer dès qu'on s'appuie sur elle pour
+  piloter [@goodhart-1984]. La formulation populaire, plus générale, vient de l'anthropologue
+  Marilyn Strathern [@strathern-1997]. Donald Campbell avait énoncé une loi voisine pour les
+  indicateurs sociaux : plus un indicateur quantitatif sert à prendre des décisions sociales,
+  plus il est exposé aux pressions de corruption et plus il déforme les processus qu'il devait
+  surveiller [@campbell-1979].
+
+  Pourquoi cela arrive :
+
+  - **L'indicateur ne capte qu'une partie de l'objectif.** Optimiser la partie visible
+    déplace l'effort loin de la partie invisible [@holmstrom-milgrom-1991].
+  - **Il existe des moyens moins coûteux de faire bouger le chiffre** que d'améliorer la
+    réalité : reclasser, sélectionner, reporter, tricher.
+  - **La relation statistique change** quand on l'exploite, comme l'avait aussi souligné la
+    critique de Lucas en macroéconomie [@lucas-1976].
+
+  Manheim et Garrabrant distinguent plusieurs variantes, de la simple corrélation qui se
+  dégrade aux extrêmes jusqu'à la manipulation adverse [@manheim-garrabrant-2018]. Jerry Muller
+  documente de nombreux exemples dans la santé, l'éducation, la police et l'entreprise
+  [@muller-2018].
+
+illustration:
+  type: courbes
+  legende: "Simulation fictive : quand la pression sur l'indicateur augmente, l'indicateur continue de monter alors que la qualité réelle finit par baisser. L'écart entre les deux courbes est l'effort détourné."
+  series:
+    - {libelle: "Indicateur mesuré", formule: goodhart-mesure}
+    - {libelle: "Qualité réelle", formule: goodhart-reel}
+  axe_x: "pression sur l'indicateur"
+  axe_y: "niveau"
+
+exemple_professionnel: |
+  Un centre d'appels fictif fixe un objectif de durée moyenne d'appel inférieure à quatre
+  minutes. La durée baisse. Mais les conseillers raccrochent sur les cas difficiles, qui
+  rappellent : le nombre d'appels augmente et la satisfaction baisse. Un meilleur dispositif
+  combine plusieurs indicateurs (taux de résolution au premier appel, satisfaction), les
+  observe sans les transformer tous en objectifs, et garde du jugement humain.
+
+exemple_quotidien: |
+  Théo (fictif) veut « lire plus » et se fixe 30 livres par an. Il choisit des livres courts,
+  abandonne les lectures exigeantes et lit en diagonale pour tenir le rythme. L'indicateur
+  (nombre de livres) monte ; l'objectif réel (apprendre, réfléchir) recule.
+
+experience:
+  composant: goodhart
+  niveau: riche
+  titre: "L'indicateur qui se détache"
+  consigne: |
+    Cent agents fictifs partagent leur effort entre améliorer vraiment leur travail et
+    « soigner » l'indicateur. Le second est moins coûteux pour certains. Augmentez la prime
+    liée à l'indicateur et observez les deux courbes. Testez ensuite les parades : ajouter un
+    second indicateur, auditer au hasard.
+  prediction: "Si l'on double la prime liée à l'indicateur, la qualité réelle va-t-elle monter, stagner ou baisser ?"
+
+exercice: |
+  Une équipe fictive de développement est évaluée sur le « nombre de bogues corrigés par
+  semaine ». Décrivez deux façons de faire monter l'indicateur sans améliorer le logiciel,
+  puis proposez un dispositif de mesure plus robuste.
+
+correction: |
+  *Façons de jouer l'indicateur* : découper un bogue en plusieurs tickets ; corriger
+  d'abord les bogues triviaux ; introduire (même sans le vouloir) des bogues faciles à
+  corriger ; reclasser des demandes d'évolution en bogues.
+
+  *Dispositif plus robuste* : plusieurs indicateurs complémentaires (bogues signalés par les
+  utilisateurs, temps de résolution des bogues graves), observés plutôt que récompensés ;
+  revue qualitative d'un échantillon ; discussion régulière de ce que les chiffres ne
+  montrent pas. Aucun dispositif n'est immunisé : l'objectif est de rendre la manipulation
+  plus coûteuse que l'amélioration réelle.
+
+limites:
+  - "**Elle n'interdit pas de mesurer.** Sans mesure, on pilote à l'aveugle ; la loi invite à mesurer plusieurs choses, à garder du jugement et à surveiller les effets de la mesure."
+  - "**L'ampleur varie.** Un indicateur proche de l'objectif réel et difficile à manipuler résiste mieux ; la loi décrit une tendance, pas une fatalité."
+  - "**Formulation populaire imprécise** : la phrase connue n'est pas de Goodhart lui-même, et recouvre plusieurs mécanismes distincts qu'il faut identifier au cas par cas."
+
+associes:
+  - {id: incitations, relation: "les gens suivent la récompense"}
+  - {id: principal-agent, relation: "intérêts divergents"}
+  - {id: effets-second-ordre, relation: "réaction à la mesure"}
+  - {id: optimisation-locale, relation: "optimiser la mauvaise cible"}
+
+sources: [goodhart-1984, strathern-1997, campbell-1979, holmstrom-milgrom-1991, manheim-garrabrant-2018, muller-2018]

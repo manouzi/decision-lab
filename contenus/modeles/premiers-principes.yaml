@@ -1,0 +1,104 @@
+id: premiers-principes
+titre: Raisonnement par premiers principes
+famille: pensee
+fictif: true
+accroche: "Décomposer un problème jusqu'à ce qui est sûr, puis reconstruire au lieu de copier."
+
+introduction: |
+  La plupart du temps, nous raisonnons **par analogie** : « ce genre de chose coûte tant »,
+  « on a toujours fait comme ça ». C'est rapide et souvent suffisant. Raisonner **par premiers
+  principes**, c'est au contraire décomposer un problème en éléments dont on est sûr, puis
+  reconstruire la réponse à partir d'eux, sans reprendre d'office la conclusion des autres.
+
+explication: |
+  L'idée a une longue histoire philosophique. Dans le *Discours de la méthode*, Descartes
+  propose de ne recevoir pour vrai que ce que l'on connaît évidemment être tel, de diviser
+  chaque difficulté en autant de parcelles qu'il se peut, puis de conduire ses pensées par
+  ordre, des objets les plus simples aux plus composés [@descartes-1637]. Le vocabulaire
+  actuel de la « pensée par premiers principes » est plus récent et plus pratique, mais
+  il reprend ce double mouvement : **décomposer**, puis **recomposer**.
+
+  En pratique, la démarche tient en trois questions :
+
+  1. **Qu'est-ce que je crois savoir, et pourquoi ?** Séparer ce qui est établi (une loi
+     physique, un prix de matière constaté) de ce qui est une habitude ou une convention.
+  2. **Quels sont les composants élémentaires ?** Un coût se décompose en matières, temps,
+     énergie, marge ; un délai en étapes ; une règle en objectifs qu'elle sert.
+  3. **Que donne la reconstruction ?** Si la somme des composants est très inférieure au
+     prix « habituel », l'écart mérite une explication : il cache une contrainte réelle,
+     une inefficacité, ou une [[hypothese-implicite]] que personne n'a remise en cause.
+
+  Le raisonnement par [[analogie]] n'est pas l'ennemi : il résume l'expérience accumulée,
+  et il est bien moins coûteux. On peut interpréter les premiers principes comme un outil à
+  réserver aux décisions importantes, ou aux situations où l'analogie semble mener à une
+  impasse. Le danger inverse existe : croire qu'une décomposition rapide a tout capturé,
+  alors que des composants invisibles (risques, coordination, réglementation, savoir-faire)
+  expliquent justement le prix constaté.
+
+  Un bon usage consiste donc à confronter les deux : l'analogie donne un ordre de grandeur,
+  la décomposition indique où chercher. Quand elles divergent, on a appris quelque chose,
+  soit sur le problème, soit sur ce que l'on avait oublié de compter.
+
+illustration:
+  type: barres
+  legende: "Décomposition fictive du coût d'une étagère sur mesure. La dernière barre est le prix « habituel » obtenu par analogie ; la somme des composants (environ 290) en est loin. L'écart est une question, pas une conclusion."
+  unite: "euros (fictif)"
+  series:
+    - {libelle: "Bois et quincaillerie", valeur: 90}
+    - {libelle: "Temps de fabrication", valeur: 150}
+    - {libelle: "Énergie et outillage", valeur: 20}
+    - {libelle: "Livraison", valeur: 30}
+    - {libelle: "Prix habituel (analogie)", valeur: 520, classe: mm-neutre}
+
+exemple_professionnel: |
+  L'Atelier Ferrand (fictif) facture ses escaliers sur mesure « au prix du marché ». Inès
+  Marchal, qui reprend la gestion, décompose un escalier type : bois, heures de découpe,
+  heures de pose, déplacements. Elle découvre que la pose représente plus de la moitié du
+  coût, à cause de deux allers-retours systématiques sur le chantier. Ce n'est ni le bois ni
+  la marge qui pèse : c'est une habitude d'organisation. Réorganiser la prise de mesures
+  change davantage le coût que négocier avec le fournisseur.
+
+exemple_quotidien: |
+  Théo Brun (fictif) pense qu'un abonnement de salle de sport « coûte forcément 40 € par
+  mois, comme partout ». En décomposant son besoin (courir, renforcer le dos, garder une
+  régularité), il constate que deux des trois objectifs n'exigent pas de salle. La
+  comparaison n'est plus entre deux salles, mais entre une salle et un tout autre arrangement.
+
+experience:
+  composant: premiers-principes
+  niveau: simple
+  titre: "Reconstruire un prix"
+  consigne: |
+    Une étagère fictive se vend « habituellement » 520 €. Réglez les composants élémentaires
+    (matières, temps, taux horaire, énergie, livraison) et comparez le coût reconstruit au
+    prix obtenu par analogie. Repérez le composant qui pèse le plus.
+  prediction: "Avant de toucher aux curseurs : quel composant pèse le plus dans le coût ?"
+
+exercice: |
+  Un service fictif de traduction facture 0,15 € par mot « parce que c'est le tarif du
+  secteur ». Décomposez ce prix en composants élémentaires (au moins trois), puis indiquez
+  deux composants invisibles qu'une décomposition naïve risquerait d'oublier.
+
+correction: |
+  *Composants élémentaires possibles* : temps de traduction par mot (vitesse × taux horaire),
+  temps de relecture, outils et licences, gestion commerciale et administrative.
+
+  *Composants invisibles fréquemment oubliés* : le temps non facturable (recherche de
+  clients, devis perdus), le risque d'erreur et sa responsabilité, la spécialisation
+  (un texte juridique exige plus de vérifications), les périodes creuses. Si la somme
+  reconstruite reste très inférieure au tarif, l'écart peut venir de ces composants ;
+  ce n'est qu'après les avoir comptés que l'on peut parler d'inefficacité.
+
+limites:
+  - "**La décomposition peut être incomplète.** Les composants oubliés (risque, coordination, savoir-faire) sont souvent ceux qui expliquent le prix constaté."
+  - "**Elle coûte cher.** Raisonner à partir de zéro demande du temps et de l'expertise ; l'analogie reste le bon outil pour la plupart des décisions courantes."
+  - "**Les « principes » ne sont pas toujours sûrs.** Ce que l'on croit élémentaire peut être une convention ; chaque brique mérite la même vérification que la conclusion."
+  - "**Le modèle ne dit pas quoi faire de l'écart** : il signale une question, qu'il faut ensuite instruire avec des faits."
+
+associes:
+  - {id: cout-opportunite, relation: "compter ce qui n'apparaît pas"}
+  - {id: loi-contraintes, relation: "trouver ce qui limite vraiment"}
+  - {id: biais-confirmation, relation: "remettre en cause ses évidences"}
+  - {id: optimisation-locale, relation: "sortir de la variante du connu"}
+
+sources: [descartes-1637]

@@ -1,0 +1,111 @@
+id: resilience
+titre: Résilience
+famille: systemes
+fictif: true
+accroche: "Un système résilient n'évite pas les chocs : il les encaisse sans perdre ce qui le fait fonctionner."
+
+introduction: |
+  On confond souvent **stabilité** et **résilience**. Un système stable revient vite à son
+  équilibre après une petite perturbation. Un système résilient peut subir des chocs
+  importants, se transformer en partie, et continuer à remplir ses fonctions essentielles.
+  Un système peut être très stable au quotidien et pourtant fragile face à un grand choc.
+
+explication: |
+  L'écologue Holling a introduit cette distinction en 1973 : la stabilité mesure la vitesse
+  du retour à l'équilibre, la [[resilience]] mesure la capacité d'un système à absorber des
+  changements tout en persistant [@holling-1973]. Un système peut fluctuer beaucoup et être
+  très résilient ; un autre, très régulier, peut basculer d'un coup vers un autre état
+  lorsqu'un [[effet-seuil]] est franchi.
+
+  Walker et Salt ont popularisé cette « pensée résiliente » pour les systèmes socio-écologiques
+  [@walker-salt-2006]. Une de leurs idées centrales : **optimiser un système pour
+  l'efficacité réduit souvent sa résilience**. Supprimer les réserves, les redondances et
+  la diversité améliore la performance en temps normal et fragilise face à l'imprévu.
+
+  Plusieurs propriétés sont couramment associées à la résilience :
+
+  - **Des réserves et des tampons** : stocks, trésorerie, temps libre dans un planning.
+  - **La redondance** : plusieurs fournisseurs, plusieurs personnes capables d'une tâche.
+  - **La diversité** : des éléments qui ne réagissent pas tous de la même façon au même choc.
+  - **La modularité** : un problème local reste local au lieu de se propager.
+  - **Des [[boucle-retroaction|boucles de rétroaction]] rapides** : le système perçoit tôt
+    qu'il s'approche d'un seuil.
+
+  Taleb va plus loin avec la notion d'*antifragilité* : certains systèmes ne se contentent
+  pas de résister au désordre, ils en tirent profit, comme un organisme qui se renforce
+  sous l'effet de contraintes modérées [@taleb-2012]. Le concept est stimulant mais plus
+  débattu ; on peut le traiter comme une hypothèse utile plutôt que comme un résultat établi.
+
+  En pratique, la résilience se paie en efficacité : une réserve est une ressource qui ne
+  rapporte rien tant que rien ne va mal. La question n'est donc pas « plus de résilience ou
+  pas », mais **quel niveau de réserve justifient la fréquence et la gravité des chocs
+  plausibles**. On rejoint la [[marge-securite]], appliquée non plus à une décision mais à
+  un système entier.
+
+illustration:
+  type: boucle
+  legende: "Arbitrage entre résilience et efficacité : les réserves réduisent les pertes lors des chocs (boucle R), mais elles pèsent sur le rendement en temps normal (boucle B). Diagramme fictif."
+  noeuds: ["Réserves", "Capacité d'absorption", "Pertes lors des chocs", "Rendement courant"]
+  liens:
+    - ["Réserves", "Capacité d'absorption", "+"]
+    - ["Capacité d'absorption", "Pertes lors des chocs", "−"]
+    - ["Pertes lors des chocs", "Réserves", "−"]
+    - ["Réserves", "Rendement courant", "−"]
+    - ["Rendement courant", "Réserves", "+"]
+  boucles: [{libelle: "R", noeuds: ["Réserves", "Capacité d'absorption", "Pertes lors des chocs"]}, {libelle: "B", noeuds: ["Réserves", "Rendement courant"]}]
+
+exemple_professionnel: |
+  Une entreprise fictive de distribution travaille en flux tendu avec un fournisseur unique :
+  ses coûts sont parmi les plus bas du secteur. Une panne chez ce fournisseur arrête toute
+  l'activité pendant trois semaines. Inès Marchal, chargée du retour d'expérience, propose un
+  second fournisseur pour les références critiques et quelques jours de stock de sécurité.
+  Les coûts augmentent légèrement ; une panne du même type ne serait plus qu'un ralentissement.
+
+exemple_quotidien: |
+  Théo Brun (fictif) dépense chaque mois la totalité de son salaire. Tout va bien tant que
+  rien ne change ; une réparation imprévue l'oblige à un crédit coûteux. Garder l'équivalent
+  d'un ou deux mois de dépenses de côté réduit son « rendement » apparent, mais transforme
+  une crise en simple contrariété.
+
+experience:
+  composant: resilience
+  niveau: simple
+  titre: "Réserve ou rendement"
+  consigne: |
+    Deux cents entreprises fictives placent une partie de leur capital en réserve (qui ne
+    rapporte rien) et investissent le reste. Des chocs aléatoires surviennent ; une
+    entreprise dont la réserve ne couvre pas un choc disparaît. Réglez la part de réserve,
+    la fréquence et la gravité des chocs : comparez la survie et le capital final.
+  prediction: "Existe-t-il une part de réserve qui maximise à la fois la survie et le capital final médian ?"
+
+exercice: |
+  Une petite équipe fictive de quatre personnes assure le support d'un logiciel. Chaque
+  personne est spécialiste d'un module, et personne ne connaît les modules des autres.
+  L'équipe est très efficace.
+
+  1. En quoi ce système est-il efficace mais peu résilient ?
+  2. Proposez deux mesures pour améliorer sa résilience, et leur coût.
+
+correction: |
+  1. Tant que tout le monde est présent, chaque demande va au meilleur spécialiste : c'est
+     efficace. Mais une absence ou un départ laisse un module sans personne capable de
+     répondre : le choc n'est pas absorbé, il se transmet directement aux utilisateurs.
+  2. *Redondance* : former un second référent par module (coût : du temps de formation,
+     un peu moins de spécialisation). *Réserve* : documenter les procédures courantes et
+     garder une marge dans le planning (coût : du temps non consacré aux demandes). Dans les
+     deux cas, on échange un peu d'efficacité contre une meilleure capacité d'absorption.
+
+limites:
+  - "**Le mot est très polysémique.** En psychologie, en ingénierie et en écologie, il ne désigne pas exactement la même chose ; il faut préciser : résilience de quoi, face à quoi."
+  - "**On ne la mesure bien qu'après coup.** Tant que le choc n'est pas survenu, la résilience reste une estimation fondée sur des propriétés (réserves, diversité), pas une observation."
+  - "**Elle a un coût permanent.** Réserves et redondances pèsent sur l'efficacité ; surdimensionner la protection face à des chocs improbables est aussi une erreur."
+  - "**La persistance n'est pas toujours souhaitable.** Un système résilient peut aussi être un système indésirable difficile à changer."
+
+associes:
+  - {id: marge-securite, relation: "la réserve face à l'incertitude"}
+  - {id: effets-seuil, relation: "distance au point de bascule"}
+  - {id: complexite, relation: "modularité et propagation"}
+  - {id: optimisation-locale, relation: "l'efficacité qui fragilise"}
+  - {id: boucles-retroaction, relation: "percevoir et corriger"}
+
+sources: [holling-1973, walker-salt-2006, taleb-2012]

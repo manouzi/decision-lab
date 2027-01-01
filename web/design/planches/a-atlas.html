@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Planche A — Atlas interactif</title>
+<link rel="stylesheet" href="../polices.css">
+<style>
+  :root { --fond:#efe9dc; --surface:#f7f3ea; --encre:#1f2a36; --encre-2:#4a5563; --encre-3:#7d8590;
+          --trait:#cfc6b2; --accent:#a4561f; --accent-2:#2f6b6a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fond); color:var(--encre); font-family:"IBM Plex Sans"; font-size:15px; line-height:1.5;
+         background-image: linear-gradient(var(--trait) 1px, transparent 1px), linear-gradient(90deg, var(--trait) 1px, transparent 1px);
+         background-size: 96px 96px; background-position:-1px -1px; }
+  .cadre { margin:28px; border:1px solid var(--encre); background:var(--surface); min-height:840px; display:grid;
+           grid-template-columns: 300px 1fr; grid-template-rows: auto 1fr auto; }
+  header { grid-column:1/3; display:flex; align-items:baseline; gap:24px; padding:16px 24px; border-bottom:1px solid var(--encre); }
+  header .marque { font-family:"Fraunces"; font-size:22px; font-weight:600; letter-spacing:.01em; font-variation-settings:"opsz" 72; }
+  header nav { display:flex; gap:20px; font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:var(--encre-2); }
+  header nav a.actif { color:var(--encre); border-bottom:2px solid var(--accent); }
+  aside { border-right:1px solid var(--trait); padding:24px; }
+  .planche-no { font-family:"IBM Plex Mono"; font-size:11px; color:var(--encre-3); letter-spacing:.1em; }
+  h1 { font-family:"Fraunces"; font-weight:500; font-size:34px; line-height:1.1; margin:8px 0 12px; font-variation-settings:"opsz" 96; }
+  aside p { color:var(--encre-2); }
+  .legende { margin-top:24px; border-top:1px solid var(--trait); padding-top:12px; font-size:13px; }
+  .legende div { display:flex; align-items:center; gap:10px; margin:6px 0; }
+  main { position:relative; }
+  .boussole { position:absolute; right:24px; top:20px; font-family:"IBM Plex Mono"; font-size:11px; color:var(--encre-3); text-align:right; }
+  footer { grid-column:1/3; border-top:1px solid var(--encre); display:grid; grid-template-columns: repeat(4,1fr); }
+  footer div { padding:12px 24px; border-right:1px solid var(--trait); font-size:13px; }
+  footer b { display:block; font-family:"Fraunces"; font-weight:500; font-size:20px; }
+  .echelle { font-family:"IBM Plex Mono"; font-size:11px; }
+</style>
+</head>
+<body>
+<div class="cadre">
+  <header>
+    <span class="marque">Decision Lab</span>
+    <nav><a>Ateliers</a><a class="actif">Carte</a><a>Expériences</a><a>Bibliothèque</a><a>Dossiers</a></nav>
+    <span style="margin-left:auto" class="planche-no">PLANCHE A · ATLAS INTERACTIF</span>
+  </header>
+  <aside>
+    <div class="planche-no">DOSSIER 01 · FICTIF · INÈS MARCHAL</div>
+    <h1>Temps, apprentissage et projets</h1>
+    <p>Une carte n'est pas le territoire. Chaque lien est une hypothèse à examiner : son trait dit combien elle est étayée.</p>
+    <div class="legende">
+      <div><svg width="40" height="8"><line x1="0" y1="4" x2="40" y2="4" stroke="#1f2a36" stroke-width="2.5"/></svg> relation démontrée</div>
+      <div><svg width="40" height="8"><line x1="0" y1="4" x2="40" y2="4" stroke="#1f2a36" stroke-width="1.5" stroke-dasharray="5 4"/></svg> relation incertaine</div>
+      <div><svg width="40" height="12"><text x="0" y="10" font-size="12" fill="#a4561f">+ / −</text></svg> même sens / sens opposé</div>
+      <div><svg width="40" height="12"><line x1="0" y1="6" x2="40" y2="6" stroke="#1f2a36"/><line x1="17" y1="1" x2="15" y2="11" stroke="#1f2a36"/><line x1="23" y1="1" x2="21" y2="11" stroke="#1f2a36"/></svg> délai</div>
+    </div>
+  </aside>
+  <main>
+    <div class="boussole">N ↑<br>échelle : composants<br>zoom 2 / 4</div>
+    <svg viewBox="0 0 900 600" width="100%" height="600">
+      <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a36"/></marker></defs>
+      <g fill="none" stroke="#1f2a36">
+        <path d="M250,170 C350,120 450,120 560,170" stroke-width="2.5" marker-end="url(#f)"/>
+        <path d="M600,220 C620,320 560,380 470,400" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#f)"/>
+        <path d="M420,410 C320,400 240,330 230,230" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#f)"/>
+        <path d="M640,180 C740,200 780,300 760,420" stroke-width="2.5" marker-end="url(#f)"/>
+        <line x1="505" y1="392" x2="499" y2="408" /><line x1="513" y1="394" x2="507" y2="410"/>
+      </g>
+      <g font-family="IBM Plex Sans" font-size="15" fill="#a4561f" font-weight="600">
+        <text x="400" y="118">+</text><text x="618" y="330">−</text><text x="268" y="350">+</text><text x="775" y="300">+</text>
+      </g>
+      <g font-family="Fraunces" font-size="40" fill="#2f6b6a" opacity=".8"><text x="395" y="290">R</text></g>
+      <text x="380" y="312" font-family="IBM Plex Mono" font-size="11" fill="#4a5563">boucle amplificatrice</text>
+      <g font-family="IBM Plex Sans" font-size="14">
+        <g transform="translate(150,170)"><rect x="0" y="-22" width="170" height="44" fill="#f7f3ea" stroke="#1f2a36"/><text x="14" y="5">Heures d'apprentissage</text></g>
+        <g transform="translate(560,170)"><circle r="38" fill="#f7f3ea" stroke="#1f2a36"/><text x="-32" y="5">Compétence</text></g>
+        <g transform="translate(420,410)"><rect x="-10" y="-22" width="140" height="44" fill="#f7f3ea" stroke="#1f2a36" stroke-dasharray="3 3"/><text x="4" y="5">Fatigue</text><text x="4" y="40" font-family="IBM Plex Mono" font-size="10" fill="#7d8590">HYPOTHÈSE</text></g>
+        <g transform="translate(700,450)"><rect x="0" y="-22" width="140" height="44" fill="#1f2a36"/><text x="14" y="5" fill="#f7f3ea">Projets livrés</text></g>
+      </g>
+    </svg>
+  </main>
+  <footer>
+    <div>Nœuds<b>12</b></div><div>Liens incertains<b>7 / 15</b></div><div>Boucles<b>2 R · 1 B</b></div><div class="echelle">0 ─── 1 ─── 2 semaines</div>
+  </footer>
+</div>
+</body>
+</html>

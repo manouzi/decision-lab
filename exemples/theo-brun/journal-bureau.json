@@ -1,0 +1,96 @@
+{
+  "dossier": "ex-theo-brun-dossier-theo",
+  "informations": [
+    "Engagement de 3 mois minimum",
+    "Deux graphistes y travaillent déjà"
+  ],
+  "hypotheses": [
+    {
+      "texte": "L'atelier améliorera la concentration",
+      "statut": "intuition"
+    },
+    {
+      "texte": "Des contacts professionnels en naîtront",
+      "statut": "hypothese"
+    }
+  ],
+  "options": [
+    {
+      "id": "o1",
+      "libelle": "Poste fixe"
+    },
+    {
+      "id": "o2",
+      "libelle": "Carnet de 10 jours"
+    },
+    {
+      "id": "o3",
+      "libelle": "Rester à domicile"
+    }
+  ],
+  "raisons": [
+    "Réversible",
+    "Coût limité"
+  ],
+  "risques": [
+    "Bruit",
+    "Coût"
+  ],
+  "resultat": {
+    "date": "2026-07-01",
+    "description": "Poste fixe pris en mars. Une mission via une graphiste de l'atelier. Présence : 2,5 jours par semaine.",
+    "ecart": "Mission obtenue alors qu'elle semblait peu probable."
+  },
+  "diagnostic": {
+    "reponses": {
+      "resultat": "conforme",
+      "meme_decision": "oui",
+      "hypothese_fausse": "non",
+      "element_connaissable": "aucun",
+      "element_ignore": "non",
+      "erreur_raisonnement": "non",
+      "contexte_change": "non",
+      "hasard": "oui"
+    },
+    "hypotheses_fausses": [],
+    "categories_retenues": [],
+    "lecon": "Rien à corriger ; la mission obtenue tient en partie à la chance.",
+    "date": "2026-07-01"
+  },
+  "etiquettes": [],
+  "titre": "Louer un poste dans un atelier partagé",
+  "date": "2026-01-12",
+  "situation": "Travail à domicile jugé isolant ; atelier partagé à 15 minutes à vélo.",
+  "option_choisie": "o2",
+  "decision": "Prendre un carnet de 10 jours avant de s'engager.",
+  "confiance": "moyenne",
+  "resultats_anticipes": "Passage à un poste fixe si l'essai est concluant.",
+  "previsions": [
+    {
+      "id": "p1",
+      "evenement": "Passage à un poste fixe après le carnet",
+      "probabilite": 0.6,
+      "echeance": "2026-03-31",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "evenement": "Au moins une mission obtenue par un contact de l'atelier",
+      "probabilite": 0.3,
+      "echeance": "2026-09-30",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p3",
+      "evenement": "Plus de 3 jours par semaine à l'atelier en moyenne",
+      "probabilite": 0.4,
+      "echeance": "2026-06-30",
+      "issue": false,
+      "note": ""
+    }
+  ],
+  "date_reevaluation": "2026-06-30",
+  "fictif": true
+}

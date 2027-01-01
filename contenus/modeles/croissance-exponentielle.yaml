@@ -1,0 +1,88 @@
+id: croissance-exponentielle
+titre: Croissance exponentielle
+famille: systemes
+vedette: true
+fictif: true
+accroche: "Tout paraît calme jusqu'aux derniers doublements."
+
+introduction: |
+  Une quantité croît de façon **exponentielle** quand elle augmente d'un même *pourcentage*
+  à chaque période, et non d'une même quantité. Elle double alors à intervalle régulier.
+  Au début, rien ne semble se passer ; à la fin, tout arrive d'un coup.
+
+explication: |
+  Si une grandeur croît de $r$ % par période, elle est multipliée par $(1 + r/100)$ à chaque
+  pas. Après $n$ périodes : $x_n = x_0 (1 + r/100)^n$. Le **temps de doublement** vaut
+  environ $70 / r$ périodes : c'est la « règle de 70 » (à 7 % par an, doublement en dix ans
+  environ). Elle découle de $\ln 2 \approx 0{,}693$.
+
+  Le physicien Albert Bartlett a consacré des décennies à expliquer une propriété déroutante :
+  à chaque doublement, la quantité ajoutée dépasse le total de tout ce qui existait avant
+  [@bartlett-1978]. Un nénuphar qui double chaque jour et couvre l'étang le 30ᵉ jour n'en
+  couvre que la moitié le 29ᵉ, et moins de 1 % le 23ᵉ.
+
+  Notre intuition extrapole en ligne droite. Des expériences montrent que l'on sous-estime
+  fortement les valeurs atteintes par une croissance exponentielle [@wagenaar-sagaria-1975],
+  et ce biais se retrouve dans les décisions financières des ménages, qui sous-estiment les
+  intérêts composés d'une épargne ou d'un crédit [@stango-zinman-2009].
+
+  Une croissance exponentielle est produite par une [[boucle-retroaction|boucle amplificatrice]]
+  seule. Dans le monde réel, elle rencontre toujours une limite : une ressource, un marché,
+  une boucle stabilisatrice. La vraie question est donc souvent : *quand et comment la
+  croissance va-t-elle s'infléchir ?*
+
+illustration:
+  type: courbes
+  legende: "Même point de départ, même valeur au 10ᵉ pas : la croissance linéaire ajoute une quantité fixe, l'exponentielle multiplie. Elles semblent proches au début, puis divergent brutalement."
+  series:
+    - {libelle: "Linéaire (+10 par pas)", formule: lineaire}
+    - {libelle: "Exponentielle (×1,27 par pas)", formule: exponentielle}
+  axe_x: "pas de temps"
+  axe_y: "quantité"
+
+exemple_professionnel: |
+  Une start-up fictive annonce « +15 % d'utilisateurs par mois ». En un an, cela fait
+  ×5,35 ; en deux ans, ×28,6. Les serveurs dimensionnés « avec une marge confortable » sont
+  saturés au bout de quelques mois. À l'inverse, la même règle rappelle qu'un taux de 15 % par
+  mois ne peut pas durer : au bout de cinq ans, il faudrait plus de 4 000 fois plus d'utilisateurs.
+
+exemple_quotidien: |
+  Inès (fictive) a un découvert de 500 € sur une carte à 20 % par an, et ne rembourse rien.
+  La dette double en un peu moins de quatre ans (70 / 20 = 3,5 ans environ, un peu plus
+  précisément 3,8). Sur un crédit, la même mécanique qui fait la force de l'épargne joue contre elle.
+
+experience:
+  composant: croissance-exponentielle
+  niveau: riche
+  titre: "L'étang aux nénuphars"
+  consigne: |
+    Les nénuphars doublent chaque jour et recouvrent tout l'étang le 30ᵉ jour. Prédisez
+    d'abord le jour où l'étang était à moitié couvert, puis à un quart. Ensuite, changez le
+    taux de croissance et comparez au doublement estimé par la règle de 70. Basculez l'échelle
+    logarithmique : une exponentielle y devient une droite.
+  prediction: "Quel jour l'étang était-il couvert à moitié ?"
+
+exercice: |
+  Une population fictive de bactéries double toutes les 20 minutes. À midi, la boîte est
+  pleine. (1) À quelle heure était-elle à moitié pleine ? (2) Un biologiste trouve trois
+  nouvelles boîtes à 11 h 40 : combien de temps gagne-t-il ? (3) Combien d'argent faut-il
+  à 3 % par an pour doubler ? Vérifiez avec la règle de 70.
+
+correction: |
+  1. À 11 h 40, vingt minutes avant — un seul doublement.
+  2. Quatre boîtes au total, c'est deux doublements de plus : 40 minutes. Quadrupler
+     l'espace ne donne que deux périodes de répit.
+  3. 70 / 3 ≈ 23,3 ans ; le calcul exact donne $\ln 2 / \ln 1{,}03 \approx 23{,}4$ ans.
+
+limites:
+  - "**Aucune croissance exponentielle ne dure.** Extrapoler un taux observé au-delà de la période où il a été mesuré est une erreur fréquente ; la forme en S est plus réaliste."
+  - "**Sur peu de points, exponentielle et autres courbes se ressemblent.** Distinguer une exponentielle d'une logistique au début de la croissance est statistiquement difficile."
+  - "**La règle de 70 est une approximation** valable pour des taux modérés (environ 1 à 15 %)."
+
+associes:
+  - {id: boucles-retroaction, relation: "produite par une boucle R"}
+  - {id: effets-seuil, relation: "l'infléchissement"}
+  - {id: effets-reseau, relation: "croissance auto-entretenue"}
+  - {id: erreur-planification, relation: "intuition linéaire"}
+
+sources: [bartlett-1978, wagenaar-sagaria-1975, stango-zinman-2009, meadows-2008]

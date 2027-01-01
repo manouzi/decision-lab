@@ -1,0 +1,76 @@
+{
+  "dossier": "ex-theo-brun-dossier-theo",
+  "informations": [
+    "Aucune panne à ce jour",
+    "Sauvegardes automatiques en place"
+  ],
+  "hypotheses": [
+    {
+      "texte": "L'ordinateur actuel tiendra jusqu'à l'automne",
+      "statut": "hypothese"
+    },
+    {
+      "texte": "Le nouveau modèle sera disponible en octobre",
+      "statut": "intuition"
+    }
+  ],
+  "options": [
+    {
+      "id": "o1",
+      "libelle": "Acheter maintenant"
+    },
+    {
+      "id": "o2",
+      "libelle": "Attendre l'automne"
+    }
+  ],
+  "raisons": [
+    "Pas de panne",
+    "Nouveau modèle attendu"
+  ],
+  "risques": [
+    "Panne pendant une mission"
+  ],
+  "resultat": {
+    "date": "2026-11-25",
+    "description": "Aucune panne. Le nouveau modèle est sorti en novembre ; achat le 20 novembre.",
+    "ecart": "Sortie décalée d'un mois."
+  },
+  "diagnostic": null,
+  "etiquettes": [],
+  "titre": "Reporter le changement d'ordinateur",
+  "date": "2026-07-15",
+  "situation": "Ordinateur de 5 ans, lent sur les fichiers lourds ; nouveau modèle annoncé pour l'automne.",
+  "option_choisie": "o2",
+  "decision": "Attendre l'automne, avec sauvegarde renforcée.",
+  "confiance": "moyenne",
+  "resultats_anticipes": "Achat en octobre sans interruption de travail.",
+  "previsions": [
+    {
+      "id": "p1",
+      "evenement": "Aucune panne bloquante avant octobre",
+      "probabilite": 0.85,
+      "echeance": "2026-10-31",
+      "issue": true,
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "evenement": "Nouveau modèle disponible en octobre",
+      "probabilite": 0.6,
+      "echeance": "2026-10-31",
+      "issue": false,
+      "note": ""
+    },
+    {
+      "id": "p3",
+      "evenement": "Achat réalisé avant fin novembre",
+      "probabilite": 0.75,
+      "echeance": "2026-11-30",
+      "issue": true,
+      "note": ""
+    }
+  ],
+  "date_reevaluation": "2026-10-31",
+  "fictif": true
+}

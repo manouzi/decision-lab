@@ -1,0 +1,114 @@
+id: theorie-jeux
+titre: Théorie des jeux
+famille: humains
+fictif: true
+accroche: "Votre meilleur choix dépend de ce que feront les autres, qui raisonnent sur ce que vous ferez."
+
+introduction: |
+  La **théorie des jeux** étudie les situations où le résultat de chacun dépend des choix des
+  autres : négociation, concurrence, coopération. On ne peut pas y décider comme face à la
+  nature, car l'autre anticipe, réagit, et sait que vous anticipez. Elle aide à voir pourquoi
+  des personnes raisonnables aboutissent parfois à un résultat que personne ne veut.
+
+explication: |
+  Von Neumann et Morgenstern ont fondé la discipline en 1944 en formalisant les jeux et le
+  comportement stratégique [@von-neumann-morgenstern-1944]. John Nash a défini la notion
+  d'**[[equilibre-nash|équilibre]]** qui porte son nom : une situation où aucun joueur ne
+  gagne à changer seul de stratégie, et montré que tout jeu fini en admet au moins un,
+  éventuellement en stratégies mixtes, c'est-à-dire en choisissant au hasard selon certaines
+  probabilités [@nash-1950]. Un manuel de référence en présente les outils de base
+  [@osborne-2004].
+
+  Le **dilemme du prisonnier** est le jeu le plus connu. Deux joueurs choisissent de
+  coopérer ou de trahir. Quoi que fasse l'autre, trahir rapporte davantage ; pourtant, si les
+  deux trahissent, chacun gagne moins que s'ils avaient coopéré. L'équilibre est mauvais
+  pour tous : l'intérêt individuel et l'intérêt collectif divergent.
+
+  Tout change quand le jeu se **répète**. Robert Axelrod a organisé des tournois où des
+  stratégies proposées par des chercheurs s'affrontaient sur de nombreux tours. La stratégie
+  simple **donnant-donnant** (coopérer d'abord, puis imiter le dernier coup de l'autre) a
+  obtenu le meilleur score. Axelrod en tire des qualités : être bienveillant (ne pas trahir
+  le premier), réagir à la trahison, pardonner, rester lisible [@axelrod-1984]. Ce résultat
+  dépend de la population de stratégies en présence : aucune stratégie n'est la meilleure
+  dans tous les environnements.
+
+  Thomas Schelling a montré l'importance des **points focaux** (solutions sur lesquelles on
+  se coordonne sans se parler) et des **engagements crédibles** : limiter ses propres options
+  peut renforcer sa position [@schelling-1960].
+
+  Les expériences rappellent que les joueurs réels ne sont pas purement calculateurs. Dans
+  le **jeu de l'ultimatum**, beaucoup de répondants refusent une offre jugée injuste, même
+  si refuser leur coûte, et beaucoup de proposants offrent bien plus que le minimum
+  [@guth-1982]. Dans les jeux de bien public, la possibilité de **sanctionner** les
+  profiteurs, même à ses frais, aide à maintenir la coopération [@fehr-gachter-2000].
+
+illustration:
+  type: barres
+  legende: "Gains du dilemme du prisonnier pour le joueur « je », avec les valeurs utilisées dans les tournois d'Axelrod. Trahir rapporte plus quel que soit le choix de l'autre (5 > 3, 1 > 0), mais la trahison mutuelle (1) est pire que la coopération mutuelle (3)."
+  unite: "gain du joueur « je »"
+  series:
+    - {libelle: "Je coopère, l'autre coopère", valeur: 3}
+    - {libelle: "Je trahis, l'autre coopère", valeur: 5}
+    - {libelle: "Je coopère, l'autre trahit", valeur: 0}
+    - {libelle: "Nous trahissons tous deux", valeur: 1}
+
+exemple_professionnel: |
+  Deux entreprises fictives se partagent un marché local. Chacune peut baisser ses prix pour
+  attirer les clients de l'autre. Si une seule baisse, elle gagne ; si les deux baissent,
+  leurs marges fondent. Sur un seul échange, la baisse semble rationnelle ; sur des années
+  de concurrence, chacune observe l'autre et réagit. La théorie éclaire ces dynamiques ; elle
+  ne justifie évidemment pas une entente illégale sur les prix.
+
+exemple_quotidien: |
+  Dans une colocation fictive, Inès et Théo peuvent faire la vaisselle ou la laisser à
+  l'autre. Chacun préfère que l'autre la fasse ; si personne ne la fait, l'évier déborde.
+  Ils finissent par adopter une règle simple, lisible et réciproque : chacun fait la
+  vaisselle de son repas, et l'on en reparle si l'un oublie deux fois.
+
+experience:
+  composant: theorie-jeux
+  niveau: simple
+  titre: "Le tournoi"
+  consigne: |
+    Cinq stratégies fictives s'affrontent toutes deux à deux au dilemme du prisonnier répété
+    (chacune joue aussi contre une copie d'elle-même). Réglez le nombre de tours et la
+    probabilité d'erreur (un coup joué à l'inverse de l'intention, tiré selon la graine) :
+    observez le classement.
+  prediction: "Si le jeu ne dure qu'un tour, quelle stratégie gagne le tournoi ?"
+
+exercice: |
+  Deux voisins fictifs doivent chacun entretenir la moitié d'une haie mitoyenne. Si tous deux
+  l'entretiennent, la haie est belle (gain 3 chacun). Si un seul le fait, il travaille pour
+  rien et l'autre profite (0 pour celui qui travaille, 4 pour l'autre). Si aucun ne le fait,
+  la haie dépérit (1 chacun). Identifiez l'équilibre de Nash du jeu joué une fois, puis
+  expliquez ce qui change si les voisins vivent côte à côte pendant vingt ans.
+
+correction: |
+  *Jeu joué une fois* : quoi que fasse l'autre, ne pas entretenir rapporte plus (4 > 3 et
+  1 > 0). L'équilibre est que personne n'entretient (1 chacun), alors que l'entretien mutuel
+  donnerait 3 à chacun : c'est un dilemme du prisonnier.
+
+  *Jeu répété* : chaque voisin peut conditionner son comportement à celui de l'autre
+  (entretenir tant que l'autre entretient). La menace de réciprocité et la valeur de la
+  relation future rendent la coopération stable, à condition que le futur compte assez et
+  que chacun puisse voir ce que fait l'autre. Une règle explicite (un calendrier) facilite
+  encore la coordination.
+
+  *Subtilité* : si la fin est connue avec certitude (« exactement vingt ans »), la théorie
+  prédit, par induction à rebours, la trahison dès le premier tour : au dernier tour, rien
+  n'incite à coopérer, donc rien non plus à l'avant-dernier, et ainsi de suite. La coopération
+  est un équilibre quand la fin est incertaine ou lointaine et que le futur pèse assez : ici,
+  il faut que le facteur d'actualisation dépasse $(T - R)/(T - P) = (4 - 3)/(4 - 1) = 1/3$.
+
+limites:
+  - "**Les gains sont rarement connus.** Les modèles supposent que l'on connaît les préférences de chacun ; en réalité, on les devine."
+  - "**Les joueurs ne sont pas parfaitement rationnels** : équité, réciprocité, émotions et normes pèsent, comme le montrent les expériences."
+  - "**Plusieurs équilibres sont fréquents**, et la théorie ne dit pas toujours lequel sera atteint ; l'histoire et les points focaux décident."
+
+associes:
+  - {id: incitations, relation: "changer les gains change le jeu"}
+  - {id: externalites, relation: "intérêt individuel et collectif"}
+  - {id: principal-agent, relation: "information asymétrique"}
+  - {id: effets-second-ordre, relation: "anticiper la réaction"}
+
+sources: [von-neumann-morgenstern-1944, nash-1950, osborne-2004, axelrod-1984, schelling-1960, guth-1982, fehr-gachter-2000]

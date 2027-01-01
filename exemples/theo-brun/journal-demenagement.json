@@ -1,0 +1,61 @@
+{
+  "dossier": "ex-theo-brun-dossier-theo",
+  "informations": [
+    "Loyer : +6 %",
+    "Trajet vers l'atelier : 10 minutes à vélo"
+  ],
+  "hypotheses": [
+    {
+      "texte": "Le gain de temps compensera la hausse de loyer",
+      "statut": "hypothese"
+    }
+  ],
+  "options": [
+    {
+      "id": "o1",
+      "libelle": "Déménager près de la gare"
+    },
+    {
+      "id": "o2",
+      "libelle": "Renouveler le bail actuel"
+    }
+  ],
+  "raisons": [
+    "Trajets",
+    "Accès aux trains pour les clients éloignés"
+  ],
+  "risques": [
+    "Dossier refusé",
+    "Bruit"
+  ],
+  "resultat": null,
+  "diagnostic": null,
+  "etiquettes": [],
+  "titre": "Déménager près de la gare",
+  "date": "2026-11-20",
+  "situation": "Bail qui se termine en février ; logement proche de la gare légèrement plus cher.",
+  "option_choisie": "o1",
+  "decision": "Déposer un dossier pour le logement près de la gare.",
+  "confiance": "moyenne",
+  "resultats_anticipes": "Emménagement en février ; déplacements clients simplifiés.",
+  "previsions": [
+    {
+      "id": "p1",
+      "evenement": "Dossier accepté",
+      "probabilite": 0.55,
+      "echeance": "2027-01-15",
+      "issue": null,
+      "note": ""
+    },
+    {
+      "id": "p2",
+      "evenement": "Au moins deux déplacements clients en train par mois au printemps",
+      "probabilite": 0.5,
+      "echeance": "2027-05-31",
+      "issue": null,
+      "note": ""
+    }
+  ],
+  "date_reevaluation": "2027-05-31",
+  "fictif": true
+}

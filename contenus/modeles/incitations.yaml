@@ -1,0 +1,104 @@
+id: incitations
+titre: Incitations
+famille: humains
+fictif: true
+accroche: "Montrez-moi comment on est récompensé, je vous dirai comment on se comporte."
+
+introduction: |
+  Les gens réagissent à ce qui est récompensé et sanctionné, pas à ce que l'on espère d'eux.
+  Une **incitation** est tout ce qui rend un comportement plus ou moins avantageux : argent,
+  reconnaissance, temps, contraintes. Bien conçue, elle aligne les intérêts ; mal conçue, elle
+  produit exactement ce qu'elle récompense, même quand ce n'est pas ce que l'on voulait.
+
+explication: |
+  Steven Kerr en a fait un article devenu classique, « Sur la folie de récompenser A en
+  espérant B » : dans de nombreuses organisations, on dit valoriser un comportement
+  (travail d'équipe, qualité, vision à long terme) tout en récompensant un autre
+  (performance individuelle, volume, résultats du trimestre) — puis on s'étonne d'obtenir
+  le second [@kerr-1975].
+
+  Holmström et Milgrom ont expliqué pourquoi : quand une personne partage son effort entre
+  plusieurs tâches, une prime forte sur ce qui se mesure bien **détourne** l'effort de ce qui
+  se mesure mal. Il peut alors être préférable de payer un fixe, de limiter les incitations,
+  ou de séparer les tâches entre personnes [@holmstrom-milgrom-1991].
+
+  Les incitations ne se réduisent pas non plus à un prix. Gneezy et Rustichini ont étudié
+  des crèches où des parents arrivaient en retard pour chercher leurs enfants. Dans
+  certaines, une amende a été introduite : les retards ont **augmenté**, et ne sont pas
+  revenus à leur niveau initial quand l'amende a été supprimée [@gneezy-rustichini-2000].
+  Interprétation courante, suggérée par le titre de l'article (« une amende est un prix ») :
+  l'amende a transformé une obligation morale envers le personnel en service payant.
+
+  Questions à poser avant de créer une incitation :
+
+  - **Qu'est-ce qui est vraiment récompensé ?** Le chiffre, ou le résultat qu'il représente ?
+  - **Quel est le moyen le moins coûteux de toucher la récompense ?** C'est celui que
+    certains trouveront (voir la [[goodhart|loi de Goodhart]]).
+  - **Qu'est-ce qui n'est pas mesuré**, et risque donc d'être négligé ?
+  - **Quelle motivation existait déjà ?** Une incitation externe peut l'affaiblir.
+
+  À retenir : les incitations sont rarement neutres. Elles agissent, souvent fortement, mais
+  pas toujours dans la direction prévue. Observer ce qu'un système récompense réellement est
+  souvent plus instructif que lire ce qu'il proclame.
+
+illustration:
+  type: chaine
+  legende: "Payer à la pièce : enchaînement possible, à vérifier dans chaque contexte. L'effet dépend de ce qui est contrôlé et de la motivation des personnes."
+  etapes:
+    - {ordre: 0, libelle: "Paiement à la pièce"}
+    - {ordre: 1, libelle: "Plus de pièces produites"}
+    - {ordre: 2, libelle: "Moins de soin par pièce"}
+    - {ordre: 2, libelle: "Entraide réduite entre collègues"}
+    - {ordre: 3, libelle: "Plus de défauts et de retours clients"}
+
+exemple_professionnel: |
+  Un service client fictif prime ses conseillers au nombre de dossiers clôturés. Les clôtures
+  montent ; les clients, eux, rappellent, car beaucoup de dossiers ont été fermés sans être
+  résolus. La direction ajoute une mesure de réouverture et un contrôle d'échantillon : les
+  chiffres baissent, mais les problèmes réellement résolus augmentent.
+
+exemple_quotidien: |
+  Inès (fictive) promet à son fils un euro par livre lu. Il lit davantage, mais surtout des
+  livres très courts, et n'ouvre plus un livre sans demander s'il « compte ». Inès supprime
+  la récompense et propose à la place une sortie à la bibliothèque chaque samedi, où il
+  choisit lui-même.
+
+experience:
+  composant: incitations
+  niveau: simple
+  titre: "À la pièce ou au fixe ?"
+  consigne: |
+    Un ouvrier fictif choisit sa cadence. Aller plus vite fatigue et augmente le taux de
+    défauts. Réglez la part de la paie liée au nombre de pièces, la probabilité de contrôle
+    et la retenue par défaut détecté : observez la quantité, les défauts qui partent chez les
+    clients et le résultat pour l'atelier.
+  prediction: "Sans contrôle, payer davantage à la pièce améliore-t-il toujours le résultat de l'atelier ?"
+
+exercice: |
+  Un hôpital fictif veut réduire les temps d'attente aux urgences. Il envisage de primer les
+  équipes sur la part de patients pris en charge en moins de quatre heures. Listez trois
+  effets indésirables possibles et proposez des garde-fous.
+
+correction: |
+  *Effets possibles* : prendre en charge « administrativement » à la dernière minute sans
+  soin réel ; traiter en priorité les cas simples pour tenir le délai ; transférer
+  rapidement des patients vers d'autres services qui se retrouvent saturés ; délaisser les
+  patients qui ont déjà dépassé les quatre heures, puisqu'ils ne « comptent » plus.
+
+  *Garde-fous* : suivre aussi la distribution complète des attentes (pas seulement un seuil),
+  les retours aux urgences et les indicateurs de qualité des soins ; auditer un échantillon
+  de dossiers ; associer les équipes à la définition des mesures ; utiliser les chiffres pour
+  comprendre avant de récompenser.
+
+limites:
+  - "**Les comportements ne sont pas que calculateurs.** Normes, fierté du travail, confiance comptent, et une incitation maladroite peut les abîmer."
+  - "**L'effet dépend du contexte** : la même prime peut motiver ici et décourager ailleurs ; les résultats expérimentaux ne se transposent pas mécaniquement."
+  - "**Ne pas inciter est aussi une incitation** : l'absence de récompense, ou une récompense égale pour tous, façonne aussi les comportements."
+
+associes:
+  - {id: goodhart, relation: "l'indicateur devient la cible"}
+  - {id: principal-agent, relation: "aligner les intérêts"}
+  - {id: effets-second-ordre, relation: "réactions imprévues"}
+  - {id: theorie-jeux, relation: "les règles font le jeu"}
+
+sources: [kerr-1975, holmstrom-milgrom-1991, gneezy-rustichini-2000]

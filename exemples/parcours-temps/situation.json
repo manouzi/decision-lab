@@ -1,0 +1,161 @@
+{
+  "fictif": true,
+  "titre": "Inès Marchal : douze mois, trop d'envies, dix heures par semaine",
+  "question": "Comment répartir intelligemment une quantité limitée de temps entre plusieurs objectifs d'apprentissage et plusieurs projets ?",
+  "personnage": {
+    "nom": "Inès Marchal",
+    "fictif": true,
+    "portrait": "Personnage entièrement fictif. 31 ans, gestionnaire de données dans une mutuelle (fictive), à temps plein. Elle veut évoluer vers l'analyse de données. Hors travail, elle peut consacrer environ dix heures par semaine à apprendre et à ses projets, moins quand la vie déborde.",
+    "contraintes": [
+      "Environ 10 h par semaine, le soir et le samedi matin.",
+      "Un examen de certification en statistiques en semaine 20 : inscription payée, non remboursable.",
+      "Une application promise à son association de quartier pour la semaine 40.",
+      "Des imprévus fréquents : famille, heures supplémentaires, petits soucis de santé."
+    ],
+    "objectifs": [
+      "Devenir crédible en analyse de données d'ici un an.",
+      "Tenir ses engagements (examen, association).",
+      "Ne pas s'épuiser."
+    ]
+  },
+  "competences": [
+    {
+      "id": "stats",
+      "libelle": "Statistiques appliquées",
+      "niveau_initial": 0.3,
+      "vitesse": 0.012,
+      "demi_vie": 26,
+      "entretien": 1.0,
+      "plancher": 0.25,
+      "cible": 0.85,
+      "valeur": 40,
+      "prerequis": {},
+      "synergies": {
+        "python": 0.3
+      }
+    },
+    {
+      "id": "python",
+      "libelle": "Programmation Python",
+      "niveau_initial": 0.35,
+      "vitesse": 0.014,
+      "demi_vie": 30,
+      "entretien": 1.0,
+      "plancher": 0.3,
+      "cible": 0.85,
+      "valeur": 40,
+      "prerequis": {},
+      "synergies": {}
+    },
+    {
+      "id": "ml",
+      "libelle": "Apprentissage automatique",
+      "niveau_initial": 0.1,
+      "vitesse": 0.012,
+      "demi_vie": 20,
+      "entretien": 1.5,
+      "plancher": 0.05,
+      "cible": 0.85,
+      "valeur": 60,
+      "prerequis": {
+        "stats": 0.4,
+        "python": 0.4
+      },
+      "synergies": {}
+    },
+    {
+      "id": "anglais",
+      "libelle": "Anglais professionnel",
+      "niveau_initial": 0.5,
+      "vitesse": 0.01,
+      "demi_vie": 40,
+      "entretien": 0.5,
+      "plancher": 0.45,
+      "cible": 0.85,
+      "valeur": 20,
+      "prerequis": {},
+      "synergies": {}
+    }
+  ],
+  "projets": [
+    {
+      "id": "certification",
+      "libelle": "Certification en statistiques",
+      "effort": 40,
+      "valeur": 50,
+      "echeance": 20,
+      "penalite_retard": 0.8,
+      "incertitude": 0.25,
+      "competences": {
+        "stats": 1.0
+      }
+    },
+    {
+      "id": "appli",
+      "libelle": "Application pour l'association",
+      "effort": 80,
+      "valeur": 70,
+      "echeance": 40,
+      "penalite_retard": 0.5,
+      "incertitude": 0.4,
+      "competences": {
+        "python": 0.7,
+        "ml": 0.3
+      }
+    },
+    {
+      "id": "portfolio",
+      "libelle": "Portfolio d'analyses",
+      "effort": 60,
+      "valeur": 60,
+      "echeance": null,
+      "penalite_retard": 0.0,
+      "incertitude": 0.3,
+      "competences": {
+        "stats": 0.5,
+        "python": 0.3,
+        "ml": 0.2
+      }
+    }
+  ],
+  "parametres": {
+    "valeur_partielle": 0.25
+  },
+  "hypotheses": [
+    {
+      "id": "h-heures",
+      "texte": "Inès dispose réellement de 10 h par semaine sur toute l'année.",
+      "statut": "hypothese"
+    },
+    {
+      "id": "h-imprevus",
+      "texte": "Un imprévu une semaine sur quatre, de 4 h en moyenne.",
+      "statut": "intuition"
+    },
+    {
+      "id": "h-fragmentation",
+      "texte": "Chaque activité supplémentaire dans la semaine fait perdre 5 % du temps.",
+      "statut": "intuition"
+    },
+    {
+      "id": "h-apprentissage",
+      "texte": "Les vitesses d'apprentissage et d'oubli retenues pour chaque compétence.",
+      "statut": "hypothese"
+    },
+    {
+      "id": "h-efforts",
+      "texte": "Les efforts estimés des projets (40, 80 et 60 h à pleine compétence).",
+      "statut": "hypothese"
+    },
+    {
+      "id": "h-valeurs",
+      "texte": "Les valeurs en points attribuées aux projets et aux compétences.",
+      "statut": "intuition"
+    },
+    {
+      "id": "h-partiel",
+      "texte": "Un projet inachevé garde 25 % de sa valeur, au prorata de son avancement.",
+      "statut": "intuition"
+    }
+  ]
+}

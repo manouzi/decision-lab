@@ -1,0 +1,74 @@
+# Biais à examiner face à une affirmation (propriété : pédagogie).
+# solidite : ce que dit la recherche sur la robustesse de l'effet, sans exagérer.
+#   "solide" : effet reproduit à de nombreuses reprises ; "discute" : existence ou ampleur débattues.
+- id: confirmation
+  titre: Biais de confirmation
+  question: "Ai-je cherché des informations qui pourraient me contredire, ou seulement celles qui me donnent raison ?"
+  solidite: solide
+  sources: [nickerson-1998, wason-1960]
+- id: raisonnement-motive
+  titre: Raisonnement motivé
+  question: "Ai-je intérêt, personnellement ou émotionnellement, à ce que ce soit vrai ?"
+  solidite: solide
+  sources: [kunda-1990]
+- id: disponibilite
+  titre: Heuristique de disponibilité
+  question: "Mon jugement vient-il d'exemples frappants ou récents plutôt que de fréquences réelles ?"
+  solidite: solide
+  sources: [tversky-kahneman-1973]
+- id: ancrage
+  titre: Ancrage
+  question: "Un premier chiffre entendu a-t-il pu orienter mon estimation ?"
+  solidite: solide
+  sources: [tversky-kahneman-1974, klein-manylabs-2014]
+- id: taux-de-base
+  titre: Négligence du taux de base
+  question: "Ai-je tenu compte de la fréquence habituelle du phénomène avant de juger ce cas ?"
+  solidite: solide
+  sources: [kahneman-tversky-1973]
+- id: survivance
+  titre: Biais de survivance
+  question: "Les cas que je vois ont-ils passé un filtre ? Qui manque dans les données ?"
+  solidite: solide
+  sources: [brown-1992]
+- id: retrospectif
+  titre: Biais rétrospectif
+  question: "Est-ce que je juge comme « évident » ce qui ne l'était pas avant de connaître l'issue ?"
+  solidite: solide
+  sources: [fischhoff-1975]
+- id: resultat
+  titre: Biais de résultat
+  question: "Est-ce que je juge une décision à son issue plutôt qu'à ce qui était connu au moment de décider ?"
+  solidite: solide
+  sources: [baron-hershey-1988]
+- id: exces-confiance
+  titre: Excès de confiance
+  question: "Ma certitude est-elle proportionnée à mes preuves ? Sur des questions semblables, avais-je souvent raison ?"
+  solidite: solide
+  sources: [moore-healy-2008]
+- id: statu-quo
+  titre: Biais du statu quo
+  question: "Est-ce que je préfère cette conclusion simplement parce qu'elle ne demande aucun changement ?"
+  solidite: solide
+  sources: [samuelson-zeckhauser-1988]
+- id: cadrage
+  titre: Effet de cadrage
+  question: "Aurais-je la même opinion si l'information était présentée autrement (gains plutôt que pertes, taux de réussite plutôt que d'échec) ?"
+  solidite: solide
+  sources: [tversky-kahneman-1981]
+- id: couts-irrecuperables
+  titre: Coûts irrécupérables
+  question: "Est-ce que je défends cette position parce que j'y ai déjà beaucoup investi ?"
+  solidite: solide
+  sources: [arkes-blumer-1985]
+- id: tache-aveugle
+  titre: Tache aveugle des biais
+  question: "Est-ce que je vois les biais des autres plus facilement que les miens ?"
+  solidite: solide
+  sources: [pronin-lin-ross-2002]
+- id: aversion-pertes
+  titre: Aversion aux pertes
+  question: "Est-ce que la peur de perdre pèse plus que l'espoir de gagner un montant équivalent ?"
+  solidite: discute
+  note: "Effet classique de la théorie des perspectives ; son ampleur et sa généralité sont discutées."
+  sources: [kahneman-tversky-1979, gal-rucker-2018]

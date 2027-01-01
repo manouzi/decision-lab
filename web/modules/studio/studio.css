@@ -1,0 +1,90 @@
+/* Decision Studio et Strategy Lab. Uniquement les jetons du design system
+   (CONTRATS §7) : aucune couleur ni police en dur. Classes préfixées « studio- ».
+   Règle : aucune couleur « gagnante » ; les séries d'options ont des teintes
+   d'égale intensité. */
+.studio, .strategie { font-family: var(--police-ui); color: var(--encre); }
+.studio h2, .strategie h2 { font-family: var(--police-titre); font-weight: 400; font-size: var(--taille-3); margin: var(--e-6) 0 var(--e-3); }
+.studio h3, .strategie h3 { font-family: var(--police-ui); font-size: var(--taille-1); font-weight: 600; margin: var(--e-4) 0 var(--e-2); }
+.studio p, .strategie p { max-width: var(--mesure); }
+.studio-sous-titre { color: var(--encre-2); margin: 0 0 16px; max-width: 75ch; }
+.studio-barre { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0 16px; }
+.studio-petit { font-size: var(--taille-0); color: var(--encre-2); }
+.studio-panneau { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-1); padding: 16px 18px; margin: 0 0 16px; }
+.studio-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.studio-hyp { background: var(--surface-2); border-radius: var(--r-1); padding: 10px 14px; font-size: .88rem; color: var(--encre-2); margin: 10px 0; }
+.studio-hyp summary { cursor: pointer; font-weight: 600; color: var(--encre); }
+.studio-hyp ul { margin: 6px 0 0; padding-left: 18px; }
+.studio-hyp .studio-titre-liste { font-weight: 600; margin-top: 6px; }
+.studio-avert { border-left: 3px solid var(--alerte); padding: 6px 12px; margin: 8px 0; background: var(--surface); font-size: .92rem; }
+.studio-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.studio-table th, .studio-table td { border-bottom: 1px solid var(--trait); padding: 6px 8px; text-align: left; vertical-align: top; }
+.studio-table th { font-weight: 600; color: var(--encre-2); }
+.studio-table td.n, .studio-table th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.studio-table td.n { font-family: var(--police-mono); }
+.studio-table input, .studio-table select { font: inherit; width: 100%; box-sizing: border-box; padding: 3px 5px; border: 1px solid var(--trait); border-radius: 4px; background: var(--fond); }
+.studio-table input[type=number] { max-width: 110px; text-align: right; }
+.studio-table input[type=checkbox] { width: auto; }
+.studio-barre-val { height: 10px; background: var(--encre-3); border-radius: 2px; display: inline-block; vertical-align: middle; }
+.studio-champ { display: flex; flex-direction: column; gap: 3px; margin: 0 0 10px; }
+.studio-champ span { font-size: .85rem; color: var(--encre-2); }
+.studio-champ input, .studio-champ textarea, .studio-champ select { font: inherit; padding: 6px 8px; border: 1px solid var(--trait); border-radius: 4px; background: var(--fond); }
+.studio-liste-edit li { display: flex; gap: 6px; margin-bottom: 4px; }
+.studio-liste-edit input { flex: 1; font: inherit; padding: 4px 6px; border: 1px solid var(--trait); border-radius: 4px; background: var(--fond); }
+.studio-pastille { display: inline-block; font-size: .78rem; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--trait); color: var(--encre-2); margin: 0 4px 2px 0; }
+.studio-carte-option { border: 1px solid var(--trait); border-radius: var(--r-1); padding: 12px 14px; background: var(--surface); }
+.studio-carte-option h3 { margin-top: 0; }
+.studio-carte-option ul { padding-left: 18px; margin: 4px 0; }
+.studio-prediction { border: 1px dashed var(--encre-3); border-radius: var(--r-1); padding: 10px 14px; margin: 0 0 14px; }
+.studio-graphe svg { display: block; max-width: 100%; height: auto; }
+.studio-graphe text { font-family: var(--police-ui); font-size: 11px; fill: var(--encre-2); }
+.studio-graphe .axe path, .studio-graphe .axe line { stroke: var(--trait); }
+.studio-code { font-family: var(--police-mono); font-size: .85rem; width: 100%; min-height: 260px; box-sizing: border-box; }
+.studio-erreur { color: var(--alerte); }
+
+/* Matrice */
+.studio-matrice-cadre { overflow-x: auto; }
+.studio-matrice { border-collapse: separate; border-spacing: 0; font-size: .9rem; min-width: 100%; }
+.studio-matrice caption { caption-side: top; text-align: left; font-size: .82rem; color: var(--encre-3); padding: 0 0 8px; }
+.studio-matrice th, .studio-matrice td { border-bottom: 1px solid var(--trait); border-right: 1px solid var(--trait); padding: 6px 8px; vertical-align: top; }
+.studio-matrice thead th { background: var(--surface-2); text-align: left; min-width: 120px; }
+.studio-matrice .studio-m-coin { min-width: 150px; }
+.studio-m-critere-nom { font-weight: 600; }
+.studio-m-critere-info { font-size: .75rem; color: var(--encre-3); display: flex; gap: 6px; flex-wrap: wrap; }
+.studio-m-nature { font-style: italic; }
+.studio-m-poids { font-size: .8rem; display: block; margin-top: 4px; white-space: nowrap; }
+.studio-m-poids input { width: 52px; font: inherit; padding: 1px 4px; }
+.studio-m-part { color: var(--encre-3); margin-left: 4px; }
+.studio-m-sans-poids, .studio-m-note { font-size: .75rem; color: var(--encre-3); font-style: italic; }
+.studio-m-pastille-contrainte { display: inline-block; font-size: .75rem; padding: 0 6px; border: 1px solid var(--alerte); color: var(--alerte); border-radius: 3px; margin-top: 3px; font-weight: 600; }
+.studio-m-option { text-align: left; font-weight: 500; background: var(--surface); }
+.studio-m-irreversible { font-size: .75rem; color: var(--encre-3); font-style: italic; }
+.studio-m-cellule { background: var(--surface); min-width: 110px; }
+.studio-m-champ { font: inherit; width: 100%; box-sizing: border-box; padding: 2px 4px; border: 1px solid transparent; background: transparent; border-radius: 3px; }
+.studio-m-champ:hover, .studio-m-champ:focus { border-color: var(--trait); background: var(--fond); }
+.studio-m-texte { font-size: .82rem; resize: vertical; min-width: 180px; }
+.studio-m-intervalle { display: block; font-size: .75rem; color: var(--encre-3); font-variant-numeric: tabular-nums; }
+.studio-m-meta { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+.studio-m-viole { background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--alerte) 10%, transparent) 6px 8px); }
+.studio-m-hors { font-size: .68rem; color: var(--alerte); font-weight: 600; }
+
+/* Prose (réflexion) en serif ; interface en police d'interface ; nombres en mono tabulaire. */
+.studio .prose, .strategie .prose, .studio-prose { font-family: var(--police-texte); font-size: var(--taille-2); line-height: var(--interligne); }
+.studio-m-poids input.chiffre, .studio-m-champ.chiffre { text-align: right; }
+.studio-panneau h2:first-child, .studio-panneau h3:first-child { margin-top: 0; }
+.studio-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--trait-fort); }
+.studio-liste li { border-bottom: 1px solid var(--trait); }
+.studio-liste a { display: block; padding: var(--e-4) 0; text-decoration: none; color: var(--encre); }
+.studio-liste a:hover .studio-liste-titre { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.studio-liste-titre { font-family: var(--police-texte); font-size: 21px; line-height: 1.3; display: block; }
+.studio-liste .meta { display: block; margin-top: var(--e-1); }
+.studio .studio-titre-section, .strategie .studio-titre-section { font-family: var(--police-titre); font-size: var(--taille-5); font-weight: 400; color: var(--encre); margin: var(--e-7) 0 var(--e-4); }
+.studio .studio-titre-section--aside, .strategie .studio-titre-section--aside { margin-top: 0; font-size: var(--taille-4); }
+.studio-axe-titre { font-family: var(--police-ui); font-size: 11px; fill: var(--encre-2); }
+.studio-accueil { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--e-8); align-items: start; }
+@media (max-width: 900px) { .studio-accueil { grid-template-columns: 1fr; gap: var(--e-5); } }
+.studio-etapes { margin: 0; padding-left: 1.3em; }
+.studio-etapes li { margin-bottom: var(--e-3); }
+.dl-bouton[aria-pressed="true"] { border-color: var(--encre); background: var(--surface-2); }
+.studio-accueil > div > .studio-titre-section:first-child { margin-top: 0; }
+.studio-liste-alertes { margin: var(--e-2) 0 0; padding-left: 1.2em; }
+.studio-liste-alertes li { margin-bottom: var(--e-1); }

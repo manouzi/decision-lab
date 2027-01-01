@@ -1,0 +1,115 @@
+id: effet-levier
+titre: Effet de levier
+famille: systemes
+fictif: true
+accroche: "Le même effort produit des effets très différents selon l'endroit du système où on l'applique."
+
+introduction: |
+  Un levier permet de soulever une charge lourde avec une force modeste, à condition de
+  l'appliquer au bon endroit. Dans un système, c'est pareil : certaines interventions
+  changent peu de choses malgré beaucoup d'énergie, d'autres transforment le comportement
+  avec un effort limité. Chercher l'**effet de levier**, c'est chercher ces points.
+
+explication: |
+  Donella Meadows a proposé une liste célèbre des « points de levier », les endroits où
+  intervenir dans un système, classés du moins au plus puissant [@meadows-1999]. En bas de
+  l'échelle se trouvent **les paramètres** (les nombres : un taux, une subvention, un
+  objectif chiffré) ; c'est là que se concentre l'essentiel de l'attention, pour des
+  effets souvent modestes. Plus haut viennent **les délais**, **les boucles de rétroaction**
+  et **les flux d'information** (qui voit quoi, et quand). Plus haut encore, **les règles**,
+  **les objectifs** du système, et enfin **les paradigmes**, les croyances partagées d'où
+  naissent les objectifs. Meadows présente elle-même cette liste comme provisoire et
+  remarque que les points de levier sont souvent contre-intuitifs : on les identifie, puis
+  on les pousse dans la mauvaise direction.
+
+  Plusieurs raisons expliquent qu'un même effort ait des effets si différents :
+
+  - **Les stocks et les [[stock-flux|flux]]** : agir sur une fuite (les départs de clients)
+    peut valoir plus qu'augmenter une arrivée, parce que l'effet s'accumule dans le stock.
+  - **Les [[boucle-retroaction|boucles]]** : une petite action qui renforce une boucle
+    amplificatrice se multiplie avec le temps ; une action contrée par une boucle
+    stabilisatrice s'évapore.
+  - **La [[loi-contraintes|contrainte]]** : améliorer ce qui limite le système a un effet
+    direct ; améliorer le reste, aucun.
+
+  Le mot désigne aussi, en finance, l'usage de l'endettement : emprunter pour investir
+  amplifie le rendement des fonds propres, **dans les deux sens**. Le principe commun est
+  l'amplification ; la leçon commune est qu'un levier amplifie aussi les erreurs.
+
+  En pratique, on peut interpréter la recherche de levier comme une discipline : avant
+  d'agir, se demander où l'effet s'accumule, quelles boucles vont renforcer ou annuler
+  l'action, et si l'on s'attaque à un paramètre alors qu'une règle ou un objectif est en
+  cause. Cette lecture est une grille d'analyse, pas une mesure : le classement de Meadows
+  ne dit pas de combien une intervention est plus forte qu'une autre.
+
+illustration:
+  type: barres
+  legende: "Quelques niveaux de la liste de Meadows, du moins au plus puissant. Les hauteurs sont purement indicatives : le classement est un ordre qualitatif, pas une mesure."
+  unite: "puissance relative (indicative)"
+  series:
+    - {libelle: "Paramètres (taux, montants)", valeur: 1, classe: mm-neutre}
+    - {libelle: "Délais", valeur: 2, classe: mm-neutre}
+    - {libelle: "Boucles de rétroaction", valeur: 3}
+    - {libelle: "Flux d'information", valeur: 4}
+    - {libelle: "Règles du système", valeur: 5}
+    - {libelle: "Objectifs", valeur: 6}
+    - {libelle: "Paradigmes", valeur: 7}
+
+exemple_professionnel: |
+  Un éditeur fictif de logiciel perd des clients. La direction augmente le budget
+  publicitaire (un paramètre) : les arrivées montent, les départs aussi. Inès Marchal
+  propose plutôt de transmettre chaque semaine aux développeurs les motifs de résiliation
+  (un flux d'information qui n'existait pas). Les corrections portent enfin sur ce qui fait
+  partir les clients ; le stock de clients se met à croître sans dépense publicitaire
+  supplémentaire.
+
+exemple_quotidien: |
+  Théo Brun (fictif) veut moins grignoter. Il essaie la volonté (un effort répété chaque
+  soir). Il change ensuite une règle : ne plus acheter de biscuits. L'effort se fait une
+  fois par semaine au magasin, au lieu de chaque soir devant le placard.
+
+experience:
+  composant: effet-levier
+  niveau: simple
+  titre: "Le même effort, quatre endroits"
+  consigne: |
+    Une base de clients fictive évolue mois après mois : acquisition, bouche-à-oreille,
+    départs, plafond du marché. Vous disposez d'un effort d'amélioration de même taille,
+    à appliquer à un seul endroit. Comparez le gain obtenu selon le point d'application,
+    puis changez l'horizon : le classement des leviers change-t-il ?
+  prediction: "Sur trois ans, quel levier rapporte le plus : plus d'acquisition, plus de bouche-à-oreille, moins de départs, ou un marché plus grand ?"
+
+exercice: |
+  Une ville fictive veut réduire les embouteillages. Trois propositions :
+  (a) baisser le prix du stationnement en périphérie de 10 % ;
+  (b) afficher en temps réel les temps de trajet comparés voiture / transports ;
+  (c) changer la règle d'urbanisme qui impose des places de parking à chaque construction.
+
+  Classez ces interventions selon la grille de Meadows et discutez l'effet que chacune
+  peut avoir.
+
+correction: |
+  (a) est un **paramètre** : facile à mettre en œuvre, effet probablement limité.
+  (b) agit sur un **flux d'information** : elle change ce que voient les automobilistes au
+  moment de décider ; son effet dépend de l'existence d'alternatives crédibles.
+  (c) change une **règle** : elle modifie à long terme la structure de la ville et les
+  choix de transport, avec un effet potentiellement fort mais lent, et des
+  [[effets-second-ordre]] à examiner (report du stationnement dans la rue, par exemple).
+
+  Le classement est une grille d'analyse : il ne garantit pas que (c) l'emporte dans ce cas
+  précis. Il invite surtout à ne pas s'arrêter aux paramètres.
+
+limites:
+  - "**Le classement est qualitatif.** Meadows le présente comme une réflexion ouverte ; il ne permet pas de chiffrer l'effet d'une intervention."
+  - "**Les leviers puissants sont difficiles à actionner.** Changer un objectif ou un paradigme se heurte à des résistances fortes ; l'effet théorique n'est pas l'effet obtenu."
+  - "**Un levier amplifie dans les deux sens.** Une intervention puissante mal orientée fait beaucoup de dégâts, comme l'endettement amplifie les pertes."
+  - "**Le bon point dépend de l'état du système et de l'horizon** : un levier faible à court terme peut dominer à long terme, et inversement."
+
+associes:
+  - {id: loi-contraintes, relation: "agir sur ce qui limite"}
+  - {id: boucles-retroaction, relation: "actions amplifiées ou annulées"}
+  - {id: effets-second-ordre, relation: "l'effet au-delà du premier ordre"}
+  - {id: incitations, relation: "changer les règles du jeu"}
+  - {id: complexite, relation: "points d'intervention contre-intuitifs"}
+
+sources: [meadows-1999, meadows-2008]

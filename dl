@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Decision Lab — démarrage, arrêt, état, sauvegardes.
+#   ./dl start              démarre le serveur local (127.0.0.1:${DECISION_LAB_PORT:-8420}) en arrière-plan
+#   ./dl stop               arrête le serveur lancé par ./dl start (par son PID)
+#   ./dl status             état du serveur
+#   ./dl save [motif]       point de reprise : copie horodatée et cohérente de la base
+#   ./dl restore [fichier]  liste les sauvegardes, ou en restaure une (confirmation, sauvegarde préalable)
+#   ./dl export [fichier]   export JSON lisible de toutes les données
+#   ./dl import <fichier>   fusionne un export (sauvegarde préalable ; --remplacer pour les conflits)
+#   ./dl exemples           installe les exemples fictifs (n'écrase jamais vos données)
+#   ./dl verifier           contrôle d'intégrité de la base
+#   ./dl docs | check       bibliothèque HTML | contrôle déterministe (tests + doc)
+# Variables : DECISION_LAB_PORT, DECISION_LAB_DONNEES (répertoire des données).
+set -euo pipefail
+cd "$(dirname "$0")"
+umask 077
+PORT="${DECISION_LAB_PORT:-8420}"
+DONNEES="${DECISION_LAB_DONNEES:-$PWD/donnees}"
+export DECISION_LAB_DONNEES="$DONNEES"
+RUN="$DONNEES/run"
+PID="$RUN/serveur-$PORT.pid"
+LOG="$RUN/serveur-$PORT.log"
+mkdir -p "$RUN"; chmod 700 "$DONNEES" "$RUN" 2>/dev/null || true
+
+# Le PID noté est-il encore un serveur Decision Lab vivant ? (protège d'un PID réutilisé)
+en_marche() {
+  [[ -f "$PID" ]] || return 1
+  local p; p=$(cat "$PID")
+  [[ "$p" =~ ^[0-9]+$ ]] && kill -0 "$p" 2>/dev/null \
+    && tr '\0' ' ' <"/proc/$p/cmdline" 2>/dev/null | grep -q "decision-lab serve"
+}
+sante() { curl -sf --max-time 2 "http://127.0.0.1:$PORT/api/systeme/sante" 2>/dev/null; }
+port_pris() { ss -Htln "sport = :$PORT" 2>/dev/null | grep -q .; }
+
+demarrer() {
+  if en_marche; then echo "déjà en marche (PID $(cat "$PID")) : http://127.0.0.1:$PORT/"; return 0; fi
+  if [[ -f "$PID" ]]; then
+    echo "PID obsolète $(cat "$PID") (arrêt brutal précédent ?) : nettoyé ; la base sera contrôlée au démarrage."
+    rm -f "$PID"
+  fi
+  if port_pris; then
+    if sante | grep -q '"etat":"ok"'; then
+      echo "un autre Decision Lab répond déjà sur le port $PORT (lancé ailleurs) : http://127.0.0.1:$PORT/"
+    else
+      echo "port $PORT déjà occupé par un autre programme : choisissez DECISION_LAB_PORT=<port libre>"
+    fi
+    return 1
+  fi
+  uv sync --quiet
+  # Point de reprise quotidien automatique (au plus un par jour, jamais de suppression).
+  if [[ -f "$DONNEES/decision-lab.sqlite" ]] && [[ -z "$(find "$DONNEES/sauvegardes" -name '*-demarrage.sqlite' -mmin -1440 2>/dev/null | head -1)" ]]; then
+    .venv/bin/decision-lab save --motif demarrage >/dev/null || echo "avertissement : sauvegarde de démarrage impossible"
+  fi
+  .venv/bin/decision-lab-docs >/dev/null 2>&1 || true
+  # setsid : le serveur ne dépend pas du terminal ; $! est le PID du processus Python lui-même.
+  nohup setsid .venv/bin/decision-lab serve --port "$PORT" >"$LOG" 2>&1 </dev/null &
+  echo $! >"$PID"
+  for _ in $(seq 1 60); do
+    if sante | grep -q '"etat":"ok"'; then
+      echo "Decision Lab : http://127.0.0.1:$PORT/  (PID $(cat "$PID"), données : $DONNEES)"; return 0; fi
+    if ! en_marche; then break; fi
+    sleep 0.25
+  done
+  echo "échec du démarrage, voir $LOG :"; tail -n 20 "$LOG" || true
+  arreter >/dev/null || true
+  return 1
+}
+
+arreter() {
+  if ! en_marche; then rm -f "$PID"; echo "pas en marche"; return 0; fi
+  local p; p=$(cat "$PID")
+  kill -TERM "$p" 2>/dev/null || true
+  for _ in $(seq 1 40); do kill -0 "$p" 2>/dev/null || break; sleep 0.25; done
+  if kill -0 "$p" 2>/dev/null; then echo "arrêt forcé (PID $p)"; kill -KILL "$p" 2>/dev/null || true; fi
+  rm -f "$PID"; echo "arrêté (PID $p)"
+}
+
+case "${1:-status}" in
+  start) demarrer ;;
+  stop) arreter ;;
+  restart) arreter; demarrer ;;
+  status)
+    if en_marche; then
+      if sante >/dev/null; then echo "en marche (PID $(cat "$PID")) : http://127.0.0.1:$PORT/"
+      else echo "processus présent (PID $(cat "$PID")) mais ne répond pas : ./dl restart"; exit 1; fi
+    else echo "arrêté"; [[ -f "$PID" ]] && echo "(PID obsolète : sera nettoyé au prochain start)"; exit 0; fi ;;
+  save) shift; uv run --quiet decision-lab save ${1:+--motif "$1"} ;;
+  restore|export|import|exemples|verifier) c="$1"; shift; uv run --quiet decision-lab "$c" "$@" ;;
+  docs) uv run decision-lab-docs ;;
+  check) ./check.sh ;;
+  *) sed -n '2,15p' "$0"; exit 1 ;;
+esac

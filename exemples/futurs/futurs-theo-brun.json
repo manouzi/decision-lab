@@ -1,0 +1,102 @@
+{
+  "titre": "Théo Brun : se lancer en indépendant avec quatre mois de réserve ?",
+  "question": "Théo tiendra-t-il douze mois sans que sa trésorerie passe sous zéro ?",
+  "fictif": true,
+  "description": "Théo Brun est un personnage fictif, graphiste salarié qui envisage de devenir indépendant. Chiffres inventés.",
+  "variables": [
+    {
+      "id": "tjm",
+      "libelle": "Tarif journalier",
+      "unite": "€",
+      "distribution": {
+        "type": "triangulaire",
+        "min": 250,
+        "mode": 350,
+        "max": 450
+      },
+      "statut": "hypothese"
+    },
+    {
+      "id": "jours",
+      "libelle": "Jours facturés dans le mois",
+      "unite": "jours",
+      "distribution": {
+        "type": "pert",
+        "min": 0,
+        "mode": 8,
+        "max": 16
+      },
+      "statut": "intuition",
+      "alternative": {
+        "type": "pert",
+        "min": 0,
+        "mode": 5,
+        "max": 14
+      }
+    },
+    {
+      "id": "charges",
+      "libelle": "Dépenses mensuelles (vie + activité)",
+      "unite": "€",
+      "distribution": {
+        "type": "normale",
+        "moyenne": 2300,
+        "ecart_type": 200
+      },
+      "statut": "observation"
+    },
+    {
+      "id": "reserve",
+      "libelle": "Réserve de départ",
+      "unite": "€",
+      "distribution": {
+        "type": "uniforme",
+        "min": 8500,
+        "max": 10500
+      },
+      "statut": "fait"
+    }
+  ],
+  "evenements": [
+    {
+      "id": "retard",
+      "libelle": "Un client paie avec un mois de retard",
+      "probabilite": 0.3,
+      "statut": "intuition"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "encaisse",
+      "libelle": "Encaissé dans le mois",
+      "expression": "tjm * jours * 0.78 * (0.5 if retard else 1)",
+      "unite": "€"
+    }
+  ],
+  "temporel": {
+    "pas": 12,
+    "unite": "mois",
+    "etats": [
+      {
+        "id": "tresorerie",
+        "libelle": "Trésorerie",
+        "initial": "reserve",
+        "evolution": "tresorerie + encaisse - charges"
+      }
+    ],
+    "variables_par_pas": [
+      "jours",
+      "charges",
+      "retard"
+    ]
+  },
+  "sortie": "tresorerie",
+  "reussite": {
+    "expression": "min_tresorerie > 0",
+    "libelle": "La trésorerie ne passe jamais sous zéro"
+  },
+  "evenement_rare": {
+    "expression": "min_tresorerie < -5000",
+    "libelle": "Découvert de plus de 5 000 €"
+  }
+}
