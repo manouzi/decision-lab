@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problème principal-agent — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Problème principal-agent</h1>
+  <p class="chapeau">Celui qui agit pour vous n’a pas exactement vos intérêts, et vous ne voyez pas tout ce qu’il fait.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Dès qu’une personne (le <strong>principal</strong>) confie une tâche à une autre (l’<strong>agent</strong>), deux
+problèmes apparaissent : leurs intérêts ne coïncident pas tout à fait, et le principal ne
+peut pas observer tout ce que fait l’agent. Un propriétaire et son gérant, un client et son
+artisan, un patient et son médecin : l’agent en sait plus, et il peut en profiter, même
+sans malhonnêteté.</p>
+<p><strong>Au travail.</strong> Une entreprise fictive confie ses placements à un gérant payé en fonction de la
+performance du trimestre. Le gérant n’a aucun intérêt à la fraude ; mais il a intérêt à
+prendre davantage de risques à court terme, car une perte lointaine lui coûte peu et un
+gain rapide lui rapporte beaucoup. Un contrat mieux conçu étale la rémunération sur
+plusieurs années et la relie aussi au risque pris, pas seulement au rendement.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>Jensen et Meckling ont décrit l’entreprise comme un nœud de relations d’agence, en
+particulier entre actionnaires et dirigeants. Ils appellent <strong>coûts d’agence</strong> la somme de
+trois éléments : les dépenses de surveillance du principal, les engagements que l’agent
+prend pour rassurer, et la perte résiduelle due aux décisions qui restent divergentes
+<cite class="citation">(<a href="#ref-jensen-meckling-1976" title="Jensen et Meckling — Theory of the firm: Managerial behavior, agency costs and ownership structure">Jensen et Meckling, 1976</a>)</cite>.</p>
+<p>Le cœur du problème est l’<strong>aléa moral</strong> : l’effort n’est pas observable, seul le
+résultat l’est, et le résultat dépend aussi du hasard. Holmström a montré que tout
+indicateur apportant une information sur l’effort mérite d’entrer dans le contrat, et
+qu’un contrat doit arbitrer entre <strong>incitation</strong> (lier la rémunération au résultat) et
+<strong>assurance</strong> (ne pas faire porter à l’agent un risque qu’il ne contrôle pas)
+<cite class="citation">(<a href="#ref-holmstrom-1979" title="Holmström — Moral hazard and observability">Holmström, 1979</a>)</cite>. Plus le résultat est bruité, plus une prime forte coûte cher en risque,
+et plus il vaut la peine de mieux mesurer.</p>
+<p>Avec Milgrom, il a ajouté une difficulté : quand l’agent a <strong>plusieurs tâches</strong> dont
+certaines se mesurent mal, une prime forte sur les tâches mesurables détourne l’effort des
+autres. Des incitations faibles, un salaire fixe ou une restriction des tâches peuvent
+alors être préférables <cite class="citation">(<a href="#ref-holmstrom-milgrom-1991" title="Holmström et Milgrom — Multitask principal-agent analyses: Incentive contracts, asset ownership, and job design">Holmström et Milgrom, 1991</a>)</cite>.</p>
+<p>Les leviers classiques, chacun avec ses coûts :</p>
+<ul>
+<li><strong>aligner</strong> : intéresser l’agent au résultat (primes, participation) ;</li>
+<li><strong>observer</strong> : surveiller, auditer, mesurer plus finement ;</li>
+<li><strong>sélectionner</strong> et <strong>faire confiance</strong> : choisir des agents dont les valeurs rejoignent
+les siennes, construire une relation durable où la réputation compte.</li>
+</ul>
+<p>Aucun levier ne supprime le problème : il s’agit de le rendre moins coûteux. Et le
+principal est lui-même souvent l’agent de quelqu’un d’autre.</p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Théo (fictif) fait rénover sa salle de bains et paie l’artisan à l’heure. L’artisan n’a pas
+de raison particulière d’aller vite. Avec un forfait, le risque change de camp : l’artisan
+a intérêt à aller vite, peut-être au détriment des finitions invisibles. Aucun contrat
+n’aligne tout ; Théo choisit le forfait, avec une visite de contrôle avant la pose du
+carrelage.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">La prime et le risque</h4>
+<p>Un agent fictif choisit son effort selon la part du résultat qu’il touche. Plus cette
+part est grande, plus il travaille, mais plus il supporte un hasard qu’il ne contrôle pas.
+Réglez la part variable, le bruit de la mesure et l’aversion au risque : observez les
+gains du principal, ceux de l’agent, et la part qui maximise leur total.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Une association fictive emploie des démarcheurs pour recueillir des dons réguliers. Elle
+envisage de les payer uniquement à la commission. Identifiez le principal, l’agent, ce qui
+est mal observable, et deux effets indésirables possibles. Proposez un contrat plus
+équilibré.</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p><em>Principal</em> : l’association ; <em>agent</em> : le démarcheur. <em>Mal observable</em> : la qualité de
+l’échange (pression exercée, information donnée), la durée probable des dons obtenus.</p>
+<p><em>Effets possibles</em> : dons obtenus sous pression puis vite annulés ; image de l’association
+dégradée ; démarcheurs exposés à un revenu très variable, qui partent vite. <em>Contrat plus
+équilibré</em> : un fixe, une commission modérée calculée sur les dons <strong>encore actifs</strong> après
+quelques mois, un contrôle qualitatif d’un échantillon d’échanges. Le contrat reste un
+compromis entre incitation, risque et coût de la mesure.</p>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Les agents ne sont pas que calculateurs.</strong> Motivation intrinsèque, normes professionnelles et loyauté comptent ; un contrat très incitatif peut même les affaiblir.</li>
+<li><strong>Le principal est souvent mal identifié.</strong> Dans une organisation, il y a des chaînes de délégation, et des principaux multiples aux intérêts divergents.</li>
+<li><strong>Les modèles formels supposent beaucoup</strong> : préférences connues, risques chiffrables, contrats exécutables. Ils éclairent l’arbitrage sans donner la prime exacte.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/incitations.html">Incitations</a> — ce que le contrat récompense</li>
+<li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a> — l’indicateur devient la cible</li>
+<li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a> — interaction stratégique</li>
+<li><a href="../06-modeles-mentaux/externalites.html">Externalités</a> — coûts reportés sur d’autres</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-jensen-meckling-1976" title="Jensen et Meckling — Theory of the firm: Managerial behavior, agency costs and ownership structure">Jensen et Meckling, 1976</a> ; <a href="#ref-holmstrom-1979" title="Holmström — Moral hazard and observability">Holmström, 1979</a> ; <a href="#ref-holmstrom-milgrom-1991" title="Holmström et Milgrom — Multitask principal-agent analyses: Incentive contracts, asset ownership, and job design">Holmström et Milgrom, 1991</a>)</cite>.</p>
+</section>
+
+</div>
+
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-holmstrom-1979"><span class="ref-auteurs">Holmström, Bengt</span> (1979). Moral hazard and observability. <i>Bell Journal of Economics</i>, 10(1), 74–91. <a class="externe" rel="noopener" href="https://doi.org/10.2307/3003320">doi:10.2307/3003320</a></li><li id="ref-holmstrom-milgrom-1991"><span class="ref-auteurs">Holmström, Bengt et Milgrom, Paul</span> (1991). Multitask principal-agent analyses: Incentive contracts, asset ownership, and job design. <i>Journal of Law, Economics, &amp; Organization</i>, 7, 24–52. <a class="externe" rel="noopener" href="https://doi.org/10.1093/jleo/7.special_issue.24">doi:10.1093/jleo/7.special_issue.24</a></li><li id="ref-jensen-meckling-1976"><span class="ref-auteurs">Jensen, Michael C. et Meckling, William H.</span> (1976). Theory of the firm: Managerial behavior, agency costs and ownership structure. <i>Journal of Financial Economics</i>, 3(4), 305–360. <a class="externe" rel="noopener" href="https://doi.org/10.1016/0304-405X(76)90026-X">doi:10.1016/0304-405X(76)90026-X</a></li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/premiers-principes.html"><span>Précédent</span>Raisonnement par premiers principes</a><a class="suiv" href="../06-modeles-mentaux/rendements-decroissants.html"><span>Suivant</span>Rendements décroissants</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

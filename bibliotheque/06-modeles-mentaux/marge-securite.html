@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marge de sécurité — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Marge de sécurité</h1>
+  <p class="chapeau">Prévoir plus que le nécessaire, parce que l’estimation du nécessaire est elle-même incertaine.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Un pont est conçu pour supporter bien plus que la charge prévue ; on part à la gare en
+avance ; on garde quelques mois de dépenses de côté. Dans chaque cas, on paie un peu
+d’efficacité pour se protéger contre l’erreur. Cet écart volontaire entre ce que l’on
+prévoit et ce que l’on juge nécessaire s’appelle la <strong>marge de sécurité</strong>.</p>
+<p><strong>Au travail.</strong> L’Atelier Ferrand (fictif) promet des délais de livraison calculés sur la durée <strong>médiane</strong>
+des commandes précédentes. Une commande sur deux arrive donc en retard, par construction.
+(Promettre la durée <em>moyenne</em> ne change pas grand-chose : les délais sont asymétriques, quelques
+commandes très longues tirent la moyenne vers le haut, et une bonne part des commandes, un peu
+moins de la moitié, dépasse encore le délai promis.)
+Inès Marchal propose d’annoncer le délai médian plus une marge proportionnelle à la
+variabilité observée : les délais annoncés sont un peu plus longs, mais presque tous
+tenus, et les clients sont plus satisfaits qu’avec des promesses plus courtes mais
+souvent manquées.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>En investissement, Benjamin Graham a fait de la <a class="terme" href="../18-glossaire/index.html#g-marge-securite" data-def="Écart volontaire entre ce que l’on prévoit et ce qu’il faut pour que tout se passe bien ; elle protège contre les erreurs d’estimation que l’on ne voit pas.">marge de sécurité</a> le principe central de
+la prudence : n’acheter qu’avec un écart confortable entre le prix payé et la valeur
+estimée, pour que les erreurs d’estimation et la malchance ne suffisent pas à provoquer
+une perte sérieuse <cite class="citation">(<a href="#ref-graham-1949" title="Graham — The Intelligent Investor">Graham, 1949</a>)</cite>. En ingénierie, l’idée équivalente est le coefficient
+de sécurité : dimensionner au-delà de la charge attendue.</p>
+<p>La logique est la même dans les deux cas. <strong>On ne se protège pas contre la situation
+prévue, mais contre l’erreur de prévision.</strong> Trois éléments déterminent la marge utile :</p>
+<ol>
+<li><strong>L’incertitude</strong> : plus l’estimation est fragile, plus la marge doit être grande.
+Une marge fixe (« toujours 10 % ») ignore ce point.</li>
+<li><strong>Le coût de la défaillance</strong> : un retard de train ne se traite pas comme
+l’effondrement d’un pont. Quand l’échec est grave ou <a class="terme" href="../18-glossaire/index.html#g-reversibilite" data-def="Possibilité de revenir sur une décision à un coût raisonnable. Une décision irréversible mérite plus d’information avant d’être prise (Arrow et Fisher, 1974).">irréversible</a>,
+une marge large se justifie même si elle semble coûteuse.</li>
+<li><strong>Le coût de la marge</strong> : capacité inutilisée, argent immobilisé, temps d’attente.
+La marge n’est jamais gratuite ; elle se choisit en comparant ces coûts.</li>
+</ol>
+<p>Un point contre-intuitif : la probabilité de défaillance ne diminue pas linéairement avec
+la marge. Avec une incertitude de forme « normale », les premières unités de marge
+réduisent fortement le risque, les suivantes de moins en moins : on retrouve des
+<a class="terme" href="../18-glossaire/index.html#g-rendements-decroissants" data-def="Au-delà d’un certain point, chaque unité supplémentaire d’effort ou de ressource rapporte moins que la précédente.">rendements décroissants</a>. À l’inverse, si les écarts extrêmes sont plus fréquents que
+ne le suppose la courbe normale, une marge calculée sur cette courbe peut donner une
+confiance excessive <cite class="citation">(<a href="#ref-taleb-2007" title="Taleb — The Black Swan: The Impact of the Highly Improbable">Taleb, 2007</a>)</cite>.</p>
+<p>La marge de sécurité s’érode aussi avec le temps : dans une organisation qui cherche
+l’efficacité, toute réserve inutilisée ressemble à un gaspillage, et on la réduit par
+petites touches, jusqu’au jour où elle manque. On peut interpréter cette érosion comme
+une forme d’<a class="terme" href="../18-glossaire/index.html#g-optimisation-locale" data-def="Améliorer chaque partie séparément ne garantit pas le meilleur ensemble ; on peut aussi se retrouver sur un sommet local, meilleur que son voisinage mais loin du meilleur possible.">optimisation locale et globale</a> : chaque réduction est rationnelle isolément, la
+somme fragilise le système.</p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Théo Brun (fictif) met vingt-cinq minutes pour aller à la gare, parfois quarante. Partir
+vingt-cinq minutes avant le train revient à accepter de le manquer régulièrement. Pour un
+train ordinaire, il prend dix minutes de marge ; pour un vol international, il en prend
+bien plus : le coût de l’échec n’est pas le même.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Combien de marge ?</h4>
+<p>Une demande fictive est incertaine autour d’une valeur attendue de 100. Choisissez la
+capacité prévue (donc la marge), l’incertitude de la demande, et le coût d’une
+défaillance comparé au coût d’une unité de capacité. Observez la probabilité de
+défaillance et le coût total attendu.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Un traiteur fictif doit préparer des repas pour une réception. Le client annonce
+« environ 80 invités, peut-être jusqu’à 100 ». Un repas préparé en trop coûte 15 € ;
+un invité sans repas coûte très cher à la réputation du traiteur.</p>
+<ol>
+<li>Faut-il préparer 80 repas ? Pourquoi ?</li>
+<li>Quels éléments feraient préparer une marge plus large ou plus étroite ?</li>
+</ol>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<ol>
+<li>Non : préparer exactement la valeur annoncée revient à manquer de repas dès que le
+nombre réel dépasse 80, ce qui arrive souvent avec une estimation incertaine. Le coût
+d’un manque étant bien supérieur à 15 €, une marge se justifie.</li>
+<li><em>Marge plus large</em> : incertitude plus grande (client peu fiable), coût de la
+défaillance plus élevé (client important), impossibilité de compléter sur place.
+<em>Marge plus étroite</em> : repas en trop réutilisables, possibilité d’un plan de secours
+(plats simples préparés au dernier moment), estimation confirmée par des inscriptions.</li>
+<li><em>Pour aller plus loin</em> : il existe une règle exacte (problème dit « du vendeur de
+journaux »). Notez <span class="math inline"><span class="math">c<sub>m</sub></span></span> le coût d’un invité sans repas et <span class="math inline"><span class="math">c<sub>s</sub> = 15</span></span> € le coût d’un repas
+en trop. Le nombre de repas qui minimise le coût attendu est le quantile de la demande de
+rang <span class="math inline"><span class="math">c<sub>m</sub> / (c<sub>m</sub> + c<sub>s</sub>)</span></span>. Si un manque coûte 135 €, ce rang vaut 0,9 : préparer de quoi
+couvrir 90 % des cas. Et si la demande suit à peu près une loi normale, la marge est
+proportionnelle à l’écart-type : <strong>doubler l’incertitude double la marge</strong> pour garder
+le même risque, contrairement à l’intuition des rendements décroissants.</li>
+</ol>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Elle suppose de connaître l’incertitude.</strong> Une marge calculée sur une variabilité sous-estimée donne une fausse impression de sécurité.</li>
+<li><strong>Elle a un coût réel.</strong> Capacité inutilisée, argent immobilisé ou délais allongés pèsent en permanence ; une marge excessive peut être un mauvais choix.</li>
+<li><strong>Elle incite à prendre plus de risques.</strong> Se savoir protégé pousse parfois à consommer la marge (rouler plus vite avec de meilleurs freins), ce qui réduit la protection effective.</li>
+<li><strong>Elle ne protège pas contre l’imprévu total.</strong> Une marge couvre les écarts sur une variable connue, pas les événements qui changent la nature du problème.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/resilience.html">Résilience</a> — absorber les chocs</li>
+<li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a> — quand l’échec est irréversible</li>
+<li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a> — raisonner sur une distribution</li>
+<li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a> — estimations trop optimistes</li>
+<li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a> — chaque unité de marge protège moins</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-graham-1949" title="Graham — The Intelligent Investor">Graham, 1949</a> ; <a href="#ref-taleb-2007" title="Taleb — The Black Swan: The Impact of the Highly Improbable">Taleb, 2007</a>)</cite>.</p>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-marge-securite">Marge de sécurité</a> · <a class="terme" href="../18-glossaire/index.html#g-optimisation-locale">Optimisation locale et globale</a> · <a class="terme" href="../18-glossaire/index.html#g-rendements-decroissants">Rendements décroissants</a> · <a class="terme" href="../18-glossaire/index.html#g-reversibilite">Réversibilité</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-graham-1949"><span class="ref-auteurs">Graham, Benjamin</span> (1949). <i>The Intelligent Investor</i>. Harper &amp; Brothers.</li><li id="ref-taleb-2007"><span class="ref-auteurs">Taleb, Nassim Nicholas</span> (2007). <i>The Black Swan: The Impact of the Highly Improbable</i>. Random House.</li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/loi-contraintes.html"><span>Précédent</span>Loi des contraintes</a><a class="suiv" href="../06-modeles-mentaux/optimisation-locale.html"><span>Suivant</span>Optimisation locale</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

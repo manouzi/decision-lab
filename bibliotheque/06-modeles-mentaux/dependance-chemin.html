@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dépendance au chemin — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Dépendance au chemin</h1>
+  <p class="chapeau">Avec les mêmes règles, de petits hasards du début peuvent décider durablement de l’issue.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Pourquoi une technologie, une norme ou une habitude s’impose-t-elle plutôt qu’une autre ?
+On suppose spontanément que c’est la meilleure qui gagne. La <strong>dépendance au chemin</strong>
+rappelle une autre possibilité : ce qui est arrivé tôt, parfois par hasard, conditionne ce
+qui devient possible ensuite. L’état présent s’explique alors par l’histoire autant que
+par les mérites.</p>
+<p><strong>Au travail.</strong> Une entreprise fictive a choisi, il y a dix ans, un format de fichiers maison pour ses
+plans. Tous les outils internes, modèles et formations s’appuient désormais dessus.
+Un format standard serait plus pratique pour travailler avec les partenaires, mais le
+coût de migration augmente chaque année. Inès Marchal, qui arrive comme responsable
+technique, note que la question aurait coûté une semaine à trancher au départ ; elle en
+coûte aujourd’hui plusieurs mois.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>Arthur a formalisé le mécanisme pour des technologies concurrentes en présence de
+<strong>rendements croissants</strong> : plus une technologie est adoptée, plus elle devient
+attrayante (apprentissage, compatibilité, réseau d’utilisateurs) <cite class="citation">(<a href="#ref-arthur-1989" title="Arthur — Competing technologies, increasing returns, and lock-in by historical events">Arthur, 1989</a>)</cite>. Dans ce
+cadre, les premiers choix, influencés par de petits événements fortuits, sont amplifiés
+par une <a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction" data-def="Chaîne causale qui revient à son point de départ. Une boucle amplificatrice ® renforce le changement ; une boucle stabilisatrice (B) le freine vers un but.">boucle de rétroaction</a> amplificatrice. Le marché finit <strong>verrouillé</strong> sur une
+option, sans garantie que ce soit la meilleure, et l’on ne peut pas prévoir laquelle à
+partir des seules préférences initiales.</p>
+<p>David a popularisé l’idée avec l’histoire du clavier QWERTY : une disposition conçue dans
+les contraintes des premières machines à écrire serait restée en place parce que
+dactylos, écoles et fabricants s’étaient coordonnés autour d’elle <cite class="citation">(<a href="#ref-david-1985" title="David — Clio and the economics of QWERTY">David, 1985</a>)</cite>. Cet
+exemple précis est discuté par d’autres historiens de l’économie, qui contestent
+l’infériorité supposée de QWERTY <cite class="citation">(<a href="#ref-liebowitz-margolis-1990" title="Liebowitz et Margolis — The Fable of the Keys">Liebowitz et Margolis, 1990</a>)</cite> ; le mécanisme général, lui, est largement admis.</p>
+<p>Trois ingrédients rendent un système dépendant du chemin :</p>
+<ul>
+<li><strong>Des rendements croissants</strong> ou des <a class="terme" href="../18-glossaire/index.html#g-effets-reseau" data-def="Situation où la valeur d’un produit ou d’un service pour chaque utilisateur augmente avec le nombre d’utilisateurs.">effets de réseau</a> : chaque adoption renforce la suivante.</li>
+<li><strong>Des coûts de changement</strong> : formation, équipements, habitudes, contrats.</li>
+<li><strong>Une forte sensibilité aux débuts</strong> : les premiers choix pèsent davantage que les
+suivants, parce qu’ils orientent tous ceux qui viennent après.</li>
+</ul>
+<p><a class="terme" href="../18-glossaire/index.html#g-dependance-chemin" data-def="L’état présent dépend de la séquence d’événements passés, pas seulement des conditions actuelles ; de petits accidents précoces peuvent verrouiller une trajectoire.">La dépendance au chemin</a> a deux conséquences pour la décision. D’abord,
+<strong>les moments de bascule sont précoces</strong> : c’est au début qu’un petit effort change
+l’issue, plus tard il faut un effort énorme. Ensuite, <strong>on ne peut pas juger une option à
+sa seule domination actuelle</strong> : le succès d’une norme ne prouve pas qu’elle soit
+supérieure, il peut refléter l’ordre d’arrivée. On peut y voir une parenté avec le
+<a class="terme" href="../18-glossaire/index.html#g-biais-survivance" data-def="Erreur qui consiste à tirer des conclusions des seuls cas encore visibles (les survivants) en oubliant ceux qui ont disparu du champ.">biais de survivance</a> : on observe le résultat du chemin, pas les chemins possibles.</p>
+<p>Tout ce qui persiste n’est pas pour autant verrouillé par erreur : une option peut aussi
+dominer parce qu’elle est réellement meilleure. Distinguer les deux demande de regarder
+les mécanismes, pas seulement l’issue.</p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Théo Brun (fictif) a choisi une marque de téléphone un peu au hasard lors de son premier
+achat. Applications achetées, accessoires, habitudes : chaque renouvellement rend le
+changement plus coûteux. Son choix actuel s’explique davantage par ce premier achat que
+par une comparaison des modèles du moment.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Mêmes règles, histoires différentes</h4>
+<p>Deux options fictives, A et B, sont équivalentes au départ. Chaque nouvel adoptant
+choisit en fonction des parts déjà acquises, avec plus ou moins de rendements
+croissants. Huit histoires sont tirées avec les mêmes règles. Observez si elles
+convergent vers le même résultat, puis changez la graine.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Deux logiciels fictifs de gestion sont lancés la même année, avec des qualités proches.
+L’un obtient par hasard un gros client dès le premier mois.</p>
+<ol>
+<li>Dans quelles conditions ce premier client peut-il décider du vainqueur du marché ?</li>
+<li>Citez un indice qui permettrait de distinguer un verrouillage par l’histoire d’une
+vraie supériorité technique.</li>
+</ol>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<ol>
+<li>Si le marché présente des rendements croissants : les clients suivants choisissent
+l’outil le plus répandu (compatibilité, formation, réseau de prestataires), et
+changer d’outil coûte cher. Sans ces mécanismes, l’avance initiale s’éroderait.</li>
+<li>Par exemple : des utilisateurs qui, à coût de changement égal, préfèrent l’autre outil
+(essais comparatifs, nouveaux arrivants sans historique) ; ou une domination qui varie
+fortement d’un marché à l’autre selon l’ordre d’arrivée. Ces indices sont des pistes,
+pas des preuves : ils doivent être confrontés à d’autres explications.</li>
+</ol>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Tout n’est pas verrouillé.</strong> Des options inférieures sont régulièrement remplacées quand l’écart devient assez grand ; le verrouillage n’est ni total ni éternel.</li>
+<li><strong>Les exemples historiques sont discutés.</strong> Le cas QWERTY en est un : le mécanisme est admis, son importance réelle dans chaque cas est une question empirique.</li>
+<li><strong>Le modèle n’explique pas tout a posteriori.</strong> Dire « c’est l’histoire » peut devenir une explication paresseuse qui dispense d’examiner les mérites réels.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a> — rendements croissants</li>
+<li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a> — boucle amplificatrice</li>
+<li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a> — verrouillage progressif</li>
+<li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a> — bascule vers un état</li>
+<li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a> — on ne voit que le chemin réalisé</li>
+<li><a href="../06-modeles-mentaux/complexite.html">Complexité</a> — sensibilité aux débuts</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-arthur-1989" title="Arthur — Competing technologies, increasing returns, and lock-in by historical events">Arthur, 1989</a> ; <a href="#ref-david-1985" title="David — Clio and the economics of QWERTY">David, 1985</a> ; <a href="#ref-liebowitz-margolis-1990" title="Liebowitz et Margolis — The Fable of the Keys">Liebowitz et Margolis, 1990</a>)</cite>.</p>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-biais-survivance">Biais de survivance</a> · <a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction">Boucle de rétroaction</a> · <a class="terme" href="../18-glossaire/index.html#g-dependance-chemin">Dépendance au chemin</a> · <a class="terme" href="../18-glossaire/index.html#g-effets-reseau">Effets de réseau</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-arthur-1989"><span class="ref-auteurs">Arthur, W. Brian</span> (1989). Competing technologies, increasing returns, and lock-in by historical events. <i>The Economic Journal</i>, 99(394), 116–131. <a class="externe" rel="noopener" href="https://doi.org/10.2307/2234208">doi:10.2307/2234208</a></li><li id="ref-david-1985"><span class="ref-auteurs">David, Paul A.</span> (1985). Clio and the economics of QWERTY. <i>American Economic Review</i>, 75(2), 332–337.</li><li id="ref-liebowitz-margolis-1990"><span class="ref-auteurs">Liebowitz, Stan J. et Margolis, Stephen E.</span> (1990). The Fable of the Keys. <i>Journal of Law and Economics</i>, 33(1), 1-25. <a class="externe" rel="noopener" href="https://doi.org/10.1086/467198">doi:10.1086/467198</a> <span class="ref-note">Conteste l’exemple du clavier QWERTY comme verrouillage inefficace.</span></li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/couts-irrecuperables.html"><span>Précédent</span>Coûts irrécupérables</a><a class="suiv" href="../06-modeles-mentaux/effet-levier.html"><span>Suivant</span>Effet de levier</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

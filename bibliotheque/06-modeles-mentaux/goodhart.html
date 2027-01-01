@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loi de Goodhart — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Loi de Goodhart</h1>
+  <p class="chapeau">Quand une mesure devient une cible, elle cesse d’être une bonne mesure.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Un indicateur est utile parce qu’il reflète quelque chose que l’on ne peut pas observer
+directement : la qualité d’un service, la santé d’un patient, l’apprentissage d’un élève.
+Dès que l’on récompense ou sanctionne les gens sur cet indicateur, ils apprennent à faire
+monter <strong>le chiffre</strong>, parfois au détriment de <strong>ce qu’il mesurait</strong>.</p>
+<p><strong>Au travail.</strong> Un centre d’appels fictif fixe un objectif de durée moyenne d’appel inférieure à quatre
+minutes. La durée baisse. Mais les conseillers raccrochent sur les cas difficiles, qui
+rappellent : le nombre d’appels augmente et la satisfaction baisse. Un meilleur dispositif
+combine plusieurs indicateurs (taux de résolution au premier appel, satisfaction), les
+observe sans les transformer tous en objectifs, et garde du jugement humain.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>L’économiste Charles Goodhart a formulé l’idée en 1975 à propos de la politique monétaire :
+une régularité statistique observée tend à s’effondrer dès qu’on s’appuie sur elle pour
+piloter <cite class="citation">(<a href="#ref-goodhart-1984" title="Goodhart — Monetary Theory and Practice: The UK Experience">Goodhart, 1984</a>)</cite>. La formulation populaire, plus générale, vient de l’anthropologue
+Marilyn Strathern <cite class="citation">(<a href="#ref-strathern-1997" title="Strathern — ‘Improving ratings’: audit in the British University system">Strathern, 1997</a>)</cite>. Donald Campbell avait énoncé une loi voisine pour les
+indicateurs sociaux : plus un indicateur quantitatif sert à prendre des décisions sociales,
+plus il est exposé aux pressions de corruption et plus il déforme les processus qu’il devait
+surveiller <cite class="citation">(<a href="#ref-campbell-1979" title="Campbell — Assessing the impact of planned social change">Campbell, 1979</a>)</cite>.</p>
+<p>Pourquoi cela arrive :</p>
+<ul>
+<li><strong>L’indicateur ne capte qu’une partie de l’objectif.</strong> Optimiser la partie visible
+déplace l’effort loin de la partie invisible <cite class="citation">(<a href="#ref-holmstrom-milgrom-1991" title="Holmström et Milgrom — Multitask principal-agent analyses: Incentive contracts, asset ownership, and job design">Holmström et Milgrom, 1991</a>)</cite>.</li>
+<li><strong>Il existe des moyens moins coûteux de faire bouger le chiffre</strong> que d’améliorer la
+réalité : reclasser, sélectionner, reporter, tricher.</li>
+<li><strong>La relation statistique change</strong> quand on l’exploite, comme l’avait aussi souligné la
+critique de Lucas en macroéconomie <cite class="citation">(<a href="#ref-lucas-1976" title="Lucas — Econometric policy evaluation: A critique">Lucas, 1976</a>)</cite>.</li>
+</ul>
+<p>Manheim et Garrabrant distinguent plusieurs variantes, de la simple corrélation qui se
+dégrade aux extrêmes jusqu’à la manipulation adverse <cite class="citation">(<a href="#ref-manheim-garrabrant-2018" title="Manheim et Garrabrant — Categorizing variants of Goodhart&#x27;s Law">Manheim et Garrabrant, 2018</a>)</cite>. Jerry Muller
+documente de nombreux exemples dans la santé, l’éducation, la police et l’entreprise
+<cite class="citation">(<a href="#ref-muller-2018" title="Muller — The Tyranny of Metrics">Muller, 2018</a>)</cite>.</p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Théo (fictif) veut « lire plus » et se fixe 30 livres par an. Il choisit des livres courts,
+abandonne les lectures exigeantes et lit en diagonale pour tenir le rythme. L’indicateur
+(nombre de livres) monte ; l’objectif réel (apprendre, réfléchir) recule.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">L&#x27;indicateur qui se détache</h4>
+<p>Cent agents fictifs partagent leur effort entre améliorer vraiment leur travail et
+« soigner » l’indicateur. Le second est moins coûteux pour certains. Augmentez la prime
+liée à l’indicateur et observez les deux courbes. Testez ensuite les parades : ajouter un
+second indicateur, auditer au hasard.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Une équipe fictive de développement est évaluée sur le « nombre de bogues corrigés par
+semaine ». Décrivez deux façons de faire monter l’indicateur sans améliorer le logiciel,
+puis proposez un dispositif de mesure plus robuste.</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p><em>Façons de jouer l’indicateur</em> : découper un bogue en plusieurs tickets ; corriger
+d’abord les bogues triviaux ; introduire (même sans le vouloir) des bogues faciles à
+corriger ; reclasser des demandes d’évolution en bogues.</p>
+<p><em>Dispositif plus robuste</em> : plusieurs indicateurs complémentaires (bogues signalés par les
+utilisateurs, temps de résolution des bogues graves), observés plutôt que récompensés ;
+revue qualitative d’un échantillon ; discussion régulière de ce que les chiffres ne
+montrent pas. Aucun dispositif n’est immunisé : l’objectif est de rendre la manipulation
+plus coûteuse que l’amélioration réelle.</p>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Elle n’interdit pas de mesurer.</strong> Sans mesure, on pilote à l’aveugle ; la loi invite à mesurer plusieurs choses, à garder du jugement et à surveiller les effets de la mesure.</li>
+<li><strong>L’ampleur varie.</strong> Un indicateur proche de l’objectif réel et difficile à manipuler résiste mieux ; la loi décrit une tendance, pas une fatalité.</li>
+<li><strong>Formulation populaire imprécise</strong> : la phrase connue n’est pas de Goodhart lui-même, et recouvre plusieurs mécanismes distincts qu’il faut identifier au cas par cas.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/incitations.html">Incitations</a> — les gens suivent la récompense</li>
+<li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a> — intérêts divergents</li>
+<li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a> — réaction à la mesure</li>
+<li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a> — optimiser la mauvaise cible</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-goodhart-1984" title="Goodhart — Monetary Theory and Practice: The UK Experience">Goodhart, 1984</a> ; <a href="#ref-strathern-1997" title="Strathern — ‘Improving ratings’: audit in the British University system">Strathern, 1997</a> ; <a href="#ref-campbell-1979" title="Campbell — Assessing the impact of planned social change">Campbell, 1979</a> ; <a href="#ref-holmstrom-milgrom-1991" title="Holmström et Milgrom — Multitask principal-agent analyses: Incentive contracts, asset ownership, and job design">Holmström et Milgrom, 1991</a> ; <a href="#ref-manheim-garrabrant-2018" title="Manheim et Garrabrant — Categorizing variants of Goodhart&#x27;s Law">Manheim et Garrabrant, 2018</a> ; <a href="#ref-muller-2018" title="Muller — The Tyranny of Metrics">Muller, 2018</a>)</cite>.</p>
+</section>
+
+</div>
+
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-campbell-1979"><span class="ref-auteurs">Campbell, Donald T.</span> (1979). Assessing the impact of planned social change. <i>Evaluation and Program Planning</i>, 2(1), 67–90. <a class="externe" rel="noopener" href="https://doi.org/10.1016/0149-7189(79)90048-X">doi:10.1016/0149-7189(79)90048-X</a></li><li id="ref-goodhart-1984"><span class="ref-auteurs">Goodhart, Charles A. E.</span> (1984). <i>Monetary Theory and Practice: The UK Experience</i>. Macmillan. <span class="ref-note">Reprend l’article de 1975 « Problems of Monetary Management: The U.K. Experience », où figure la loi.</span></li><li id="ref-holmstrom-milgrom-1991"><span class="ref-auteurs">Holmström, Bengt et Milgrom, Paul</span> (1991). Multitask principal-agent analyses: Incentive contracts, asset ownership, and job design. <i>Journal of Law, Economics, &amp; Organization</i>, 7, 24–52. <a class="externe" rel="noopener" href="https://doi.org/10.1093/jleo/7.special_issue.24">doi:10.1093/jleo/7.special_issue.24</a></li><li id="ref-lucas-1976"><span class="ref-auteurs">Lucas, Robert E.</span> (1976). Econometric policy evaluation: A critique. <i>Carnegie-Rochester Conference Series on Public Policy</i>, 1, 19–46. <a class="externe" rel="noopener" href="https://doi.org/10.1016/S0167-2231(76)80003-6">doi:10.1016/S0167-2231(76)80003-6</a></li><li id="ref-manheim-garrabrant-2018"><span class="ref-auteurs">Manheim, David et Garrabrant, Scott</span> (2018). Categorizing variants of Goodhart’s Law. <i>arXiv</i>. <a class="externe" rel="noopener" href="https://arxiv.org/abs/1803.04585">https://arxiv.org/abs/1803.04585</a></li><li id="ref-muller-2018"><span class="ref-auteurs">Muller, Jerry Z.</span> (2018). <i>The Tyranny of Metrics</i>. Princeton University Press.</li><li id="ref-strathern-1997"><span class="ref-auteurs">Strathern, Marilyn</span> (1997). ‘Improving ratings’: audit in the British University system. <i>European Review</i>, 5(3). <span class="ref-note">Source de la formulation courante : « quand une mesure devient une cible, elle cesse d’être une bonne mesure ».</span></li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/effets-second-ordre.html"><span>Précédent</span>Effets de second ordre</a><a class="suiv" href="../06-modeles-mentaux/raisonnement-bayesien.html"><span>Suivant</span>Raisonnement bayésien</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

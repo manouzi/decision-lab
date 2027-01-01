@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biais de survivance — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Biais de survivance</h1>
+  <p class="chapeau">On n’entend jamais parler de ceux qui ont disparu.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Le <strong>biais de survivance</strong> consiste à tirer des conclusions à partir des seuls cas encore
+visibles, en oubliant ceux qui ont disparu en route. Les entreprises qui ont réussi, les
+fonds d’investissement encore ouverts, les vieux bâtiments encore debout : ils ont passé un
+filtre. Étudier seulement les survivants fait croire que leurs points communs expliquent
+leur succès.</p>
+<p><strong>Au travail.</strong> Un cabinet fictif publie « les 7 habitudes des entreprises qui réussissent » à partir
+d’entretiens avec vingt dirigeants d’entreprises florissantes. Sans savoir combien
+d’entreprises disparues avaient les mêmes habitudes, l’étude ne permet aucune conclusion :
+ces habitudes sont peut-être aussi fréquentes chez les entreprises qui ont échoué.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>L’histoire la plus citée concerne le statisticien Abraham Wald, pendant la Seconde Guerre
+mondiale : pour renforcer les avions, il fallait regarder où les appareils <strong>revenus</strong> de
+mission n’étaient <em>pas</em> touchés, car les avions touchés à ces endroits-là n’étaient pas
+revenus. Le travail réel de Wald, plus technique, consistait à estimer la vulnérabilité à
+partir des dégâts observés sur les survivants ; il est présenté par Mangel et Samaniego
+<cite class="citation">(<a href="#ref-mangel-samaniego-1984" title="Mangel et Samaniego — Abraham Wald&#x27;s work on aircraft survivability">Mangel et Samaniego, 1984</a>)</cite>. Les versions populaires en simplifient beaucoup le contenu.</p>
+<p>Le biais de survivance est un cas particulier de <a class="terme" href="../18-glossaire/index.html#g-biais-selection" data-def="Déformation des conclusions due à la façon dont les cas observés ont été choisis ou se sont choisis eux-mêmes.">biais de sélection</a>.
+Il est bien documenté en finance : les bases de données de fonds qui ne conservent que les
+fonds encore existants surestiment la performance moyenne, car les fonds fermés étaient
+surtout des fonds peu performants <cite class="citation">(<a href="#ref-brown-1992" title="Brown et al. — Survivorship bias in performance studies">Brown et al., 1992</a> ; <a href="#ref-elton-gruber-blake-1996" title="Elton et al. — Survivorship bias and mutual fund performance">Elton et al., 1996</a>)</cite>. Même quand aucun
+gérant n’a de talent particulier, les survivants d’une longue période semblent en avoir.</p>
+<p>Questions qui protègent :</p>
+<ul>
+<li><em>Qui manque dans les données, et pourquoi ?</em></li>
+<li><em>Combien ont essayé la même chose et échoué ?</em></li>
+<li><em>Le filtre qui a sélectionné les cas visibles est-il lié à ce que je mesure ?</em></li>
+</ul>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>« Les objets d’avant étaient plus solides : la machine à coudre de ma grand-mère marche
+encore. » Inès (fictive) ne voit que les objets anciens qui ont survécu ; ceux qui sont
+tombés en panne ont été jetés il y a longtemps. La comparaison juste porterait sur tous
+les objets fabriqués à l’époque.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Le cimetière des fonds</h4>
+<p>Mille fonds fictifs tirent chaque année un rendement au hasard, sans aucun talent. Un fonds
+dont la valeur chute sous un seuil ferme. Faites avancer le temps, réglez le seuil de
+fermeture, et comparez la moyenne des survivants à celle de tous les fonds. La graine est
+affichée pour rejouer exactement le même tirage.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Un article fictif affirme : « Les musiciens professionnels ont commencé la musique avant
+six ans ; commencez tôt pour réussir. » Quelles données manquent pour évaluer cette
+affirmation ? Proposez une étude qui éviterait le biais de survivance.</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p>Il manque toutes les personnes qui ont commencé avant six ans et ne sont pas devenues
+professionnelles, et la proportion de professionnels parmi ceux qui ont commencé plus tard.
+Une étude plus juste suivrait une cohorte d’enfants dès le début de leur apprentissage,
+en notant l’âge de départ, et comparerait les taux de réussite selon l’âge — en tenant
+compte des facteurs qui expliquent à la fois un départ précoce et la réussite (soutien
+familial, moyens, motivation).</p>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Les données complètes sont souvent introuvables.</strong> Les échecs laissent peu de traces ; reconnaître le biais ne suffit pas toujours à le corriger.</li>
+<li><strong>Les survivants ne sont pas forcément chanceux.</strong> Le biais impose de vérifier, pas de nier tout mérite ; le talent et le hasard se mêlent.</li>
+<li><strong>Le récit de Wald est souvent enjolivé</strong> : l’utiliser comme parabole, pas comme preuve historique détaillée.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a> — effet de sélection</li>
+<li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a> — on retient ce qui confirme</li>
+<li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a> — combien ont essayé ?</li>
+<li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a> — la chance des survivants</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-mangel-samaniego-1984" title="Mangel et Samaniego — Abraham Wald&#x27;s work on aircraft survivability">Mangel et Samaniego, 1984</a> ; <a href="#ref-brown-1992" title="Brown et al. — Survivorship bias in performance studies">Brown et al., 1992</a> ; <a href="#ref-elton-gruber-blake-1996" title="Elton et al. — Survivorship bias and mutual fund performance">Elton et al., 1996</a>)</cite>.</p>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-biais-selection">Biais de sélection</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-brown-1992"><span class="ref-auteurs">Brown, Stephen J., Goetzmann, William, Ibbotson, Roger G. et Ross, Stephen A.</span> (1992). Survivorship bias in performance studies. <i>Review of Financial Studies</i>, 5(4), 553–580. <a class="externe" rel="noopener" href="https://doi.org/10.1093/rfs/5.4.553">doi:10.1093/rfs/5.4.553</a></li><li id="ref-elton-gruber-blake-1996"><span class="ref-auteurs">Elton, Edwin J., Gruber, Martin J. et Blake, Christopher R.</span> (1996). Survivorship bias and mutual fund performance. <i>Review of Financial Studies</i>, 9(4), 1097–1120. <a class="externe" rel="noopener" href="https://doi.org/10.1093/rfs/9.4.1097">doi:10.1093/rfs/9.4.1097</a></li><li id="ref-mangel-samaniego-1984"><span class="ref-auteurs">Mangel, Marc et Samaniego, Francisco J.</span> (1984). Abraham Wald’s work on aircraft survivability. <i>Journal of the American Statistical Association</i>, 79(386), 259–267. <a class="externe" rel="noopener" href="https://doi.org/10.1080/01621459.1984.10478038">doi:10.1080/01621459.1984.10478038</a></li></ol></section>
+<nav class="suite"><a class="prec" href="../05-incertitudes/modelisation-simulateur-futurs.html"><span>Précédent</span>Simuler des futurs : distributions, corrélations, et l’hypothèse qui fait tout basculer</a><a class="suiv" href="../06-modeles-mentaux/boucles-retroaction.html"><span>Suivant</span>Boucles de rétroaction</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

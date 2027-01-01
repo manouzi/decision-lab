@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qu’est-ce qu’une bonne décision ? — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-01" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../01-mieux-reflechir/index.html">01 · Apprendre à mieux réfléchir</a></p>
+  <ol class="rail-pages"><li><a href="../01-mieux-reflechir/l-essentiel.html">L’essentiel en cinq minutes</a></li><li class="courante" aria-current="page"><a href="../01-mieux-reflechir/bonne-decision.html">Qu’est-ce qu’une bonne décision ?</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#deux-axes-quatre-cases">Deux axes, quatre cases</a></li><li class="toc-3"><a href="#ce-qui-fait-un-bon-processus">Ce qui fait un bon processus</a></li><li class="toc-2"><a href="#ce-que-le-resultat-apprend-quand-meme">Ce que le résultat apprend quand même</a></li><li class="toc-3"><a href="#formalisation">Formalisation</a></li><li class="toc-3"><a href="#hypotheses-necessaires">Hypothèses nécessaires</a></li><li class="toc-3"><a href="#limites-et-erreurs-a-eviter">Limites et erreurs à éviter</a></li><li class="toc-3"><a href="#alternatives">Alternatives</a></li><li class="toc-2"><a href="#exercice">Exercice</a></li><li class="toc-2"><a href="#pour-aller-plus-loin">Pour aller plus loin</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../01-mieux-reflechir/index.html">Chapitre 01 · Apprendre à mieux réfléchir</a></p>
+  <h1>Qu’est-ce qu’une bonne décision ?</h1>
+  <p class="chapeau">Une bonne décision peut mal finir, et une mauvaise réussir : apprendre à juger le choix plutôt que le hasard.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<p>Inès Marchal<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup> a refusé une offre d’emploi bien payée pour poursuivre une formation.
+Six mois plus tard, l’entreprise qui lui faisait l’offre est rachetée et l’équipe licenciée.
+Tout le monde la félicite d’avoir « bien décidé ». Pourtant, elle n’en savait rien au moment
+de choisir. Si l’entreprise avait prospéré, aurait-elle <em>mal</em> décidé ?</p>
+<p>Cette page pose la distinction qui traverse tout le laboratoire : la <strong>qualité d’une décision</strong>
+n’est pas la <strong>qualité de son résultat</strong>.</p>
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Une décision se juge sur ce que vous saviez, ce que vous pouviez apprendre à un coût raisonnable,
+les options que vous avez envisagées et la façon dont vous les avez comparées — pas sur ce qui
+est arrivé ensuite. Le résultat dépend aussi du hasard et des choix des autres.</p>
+<p><strong>Pourquoi c’est important.</strong> Si vous jugez vos décisions à leur résultat, vous apprenez du
+bruit : vous renforcez des paris chanceux et abandonnez de bons raisonnements malchanceux.</p>
+<p><strong>Quand l’utiliser.</strong> À chaque bilan : après un échec <em>comme</em> après un succès. La question utile
+n’est pas « est-ce que ça a marché ? », mais « qu’est-ce que je savais, et qu’aurais-je pu savoir ? ».</p>
+</section>
+<h2 id="deux-axes-quatre-cases">Deux axes, quatre cases <a class="header-anchor" href="#deux-axes-quatre-cases">§</a></h2>
+<p>Croisons la qualité du processus et la qualité du résultat.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Résultat favorable</th>
+<th>Résultat défavorable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bon processus</strong></td>
+<td>Mérite, en partie</td>
+<td>Malchance</td>
+</tr>
+<tr>
+<td><strong>Mauvais processus</strong></td>
+<td>Chance</td>
+<td>Conséquence prévisible</td>
+</tr>
+</tbody>
+</table>
+<p>Deux cases sont trompeuses : la <em>chance</em> (un mauvais processus qui réussit) nous apprend à
+recommencer une erreur ; la <em>malchance</em> (un bon processus qui échoue) nous pousse à abandonner
+une méthode saine.</p>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<p>Imaginez un dé à six faces. On vous propose de parier 10 € : vous gagnez 30 € si le dé
+tombe sur 1 ou 2, et perdez votre mise sinon. Votre espérance de gain est de
+30 × 2/6 − 10 = 0 €, un pari neutre. Avec un gain de 40 €, le pari devient favorable
+(40 × 2/6 − 10 ≈ +3,33 €) : l’accepter est un bon choix <strong>même si le dé tombe sur 5</strong>.</p>
+<p>Le lancer unique ne dit presque rien de la qualité du choix. Ce qui la révèle, c’est la
+<em>répétition</em> : sur cent paris identiques, le bon choix gagne en moyenne. Or la plupart des
+décisions de vie ne se répètent pas — d’où la tentation de juger au résultat.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Le même choix, mille fois</h4>
+<p>Rejouez une même décision sur de nombreux tirages et regardez la distribution des résultats :
+la variabilité d’un seul essai devient visible.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<h3 id="ce-qui-fait-un-bon-processus">Ce qui fait un bon processus <a class="header-anchor" href="#ce-qui-fait-un-bon-processus">§</a></h3>
+<p>Les praticiens de l’analyse de décision <cite class="citation">(<a href="#ref-howard-1988" title="Howard — Decision analysis: Practice and promise">Howard, 1988</a> ; <a href="#ref-hammond-keeney-raiffa-1999" title="Hammond et al. — Smart Choices: A Practical Guide to Making Better Decisions">Hammond et al., 1999</a>)</cite> s’accordent
+sur quelques éléments, que Decision Lab reprend :</p>
+<ol>
+<li><strong>Le bon cadrage</strong> : la question posée est-elle la bonne ? Quel est l’horizon ?</li>
+<li><strong>Des options réelles</strong> : plus de deux, dont au moins une que l’on n’avait pas envisagée d’emblée.</li>
+<li><strong>Une information proportionnée</strong> : ce qui pourrait changer la décision, et rien de plus.</li>
+<li><strong>Des valeurs explicites</strong> : ce qui compte pour vous, et combien.</li>
+<li><strong>Un raisonnement sain</strong> : les conséquences de chaque option, avec leur incertitude.</li>
+<li><strong>L’engagement</strong> : une décision non suivie d’action n’est qu’une intention.</li>
+</ol>
+<aside class="statut statut-fait" data-statut="fait"><div class="statut-etiquette" title="Vérifié, appuyé sur une source fiable.">Fait établi</div>
+<p>Juger une décision d’après son issue est un biais documenté : à information identique, des
+participants évaluent plus sévèrement une décision médicale lorsqu’on leur dit qu’elle a mal
+tourné <cite class="citation">(<a href="#ref-baron-hershey-1988" title="Baron et Hershey — Outcome bias in decision evaluation">Baron et Hershey, 1988</a>)</cite>. Connaître l’issue fait aussi paraître celle-ci plus prévisible
+qu’elle ne l’était — le biais rétrospectif <cite class="citation">(<a href="#ref-fischhoff-1975" title="Fischhoff — Hindsight ≠ foresight: The effect of outcome knowledge on judgment under uncertainty">Fischhoff, 1975</a>)</cite>.</p>
+</aside>
+</section>
+<h2 id="ce-que-le-resultat-apprend-quand-meme">Ce que le résultat apprend quand même <a class="header-anchor" href="#ce-que-le-resultat-apprend-quand-meme">§</a></h2>
+<p>Il serait faux d’en conclure que le résultat n’apporte rien. Un résultat est un <strong>indice</strong> sur
+la qualité du processus, pas un verdict. Une série d’échecs dans des situations semblables
+est un signal ; un échec isolé dans une situation incertaine l’est beaucoup moins.</p>
+<aside class="statut statut-interpretation" data-statut="interpretation"><div class="statut-etiquette" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</div>
+<p>Dans Decision Lab, le journal des décisions enregistre <em>avant</em> le résultat ce que vous saviez,
+ce que vous attendiez et avec quelle confiance. C’est la seule façon fiable de séparer plus tard
+le processus de l’issue : la mémoire, elle, réécrit le passé.</p>
+</aside>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h3 id="formalisation">Formalisation <a class="header-anchor" href="#formalisation">§</a></h3>
+<p>Notons <span class="math inline"><span class="math">a</span></span> l’action choisie, <span class="math inline"><span class="math">θ</span></span> l’état du monde inconnu, <span class="math inline"><span class="math">u(a, θ)</span></span> l’utilité du
+résultat. Un bon choix au sens de l’analyse de décision maximise l’utilité espérée sous les
+croyances disponibles au moment <span class="math inline"><span class="math">t</span></span> :</p>
+<div class="math block">
+<div class="formule formule-tex">a<sup>*</sup> = argmax<sub>a</sub>   𝔼[  u(a, θ) ∣ <span class="m-texte">information disponible en </span> t  ]</div>
+
+</div>
+<p>Le résultat observé <span class="math inline"><span class="math">u(a<sup>*</sup>, θ<sub><span class="m-texte">réel</span></sub>)</span></span> est <strong>un seul tirage</strong> de cette distribution.
+Juger <span class="math inline"><span class="math">a<sup>*</sup></span></span> sur ce tirage revient à estimer une moyenne avec un échantillon de taille 1.</p>
+<aside class="statut statut-theorie" data-statut="theorie"><div class="statut-etiquette" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</div>
+<p>Le cadre de l’utilité espérée (von Neumann–Morgenstern, Savage) est normatif : il dit comment
+un agent cohérent <em>devrait</em> choisir, pas comment les gens choisissent. La théorie des
+perspectives <cite class="citation">(<a href="#ref-kahneman-tversky-1979" title="Kahneman et Tversky — Prospect Theory: An Analysis of Decision under Risk">Kahneman et Tversky, 1979</a>)</cite> décrit des écarts systématiques à ce cadre.</p>
+</aside>
+<h3 id="hypotheses-necessaires">Hypothèses nécessaires <a class="header-anchor" href="#hypotheses-necessaires">§</a></h3>
+<ul>
+<li>Les options et les états du monde sont énumérables (souvent faux : voir <a class="terme" href="../18-glossaire/index.html#g-incertitude-radicale" data-def="Situation où l’on ne peut pas attribuer de probabilités fiables, parce que l’on ne connaît même pas la liste des issues possibles (Knight, 1921).">incertitude radicale</a>).</li>
+<li>Les croyances peuvent s’exprimer en probabilités, même grossières.</li>
+<li>Les préférences sont assez stables pendant la durée de la décision.</li>
+</ul>
+<h3 id="limites-et-erreurs-a-eviter">Limites et erreurs à éviter <a class="header-anchor" href="#limites-et-erreurs-a-eviter">§</a></h3>
+<ul>
+<li><strong>Se cacher derrière le processus.</strong> « J’ai bien décidé, c’est la faute du hasard » est
+une excuse commode. Un processus se juge aussi à sa capacité à anticiper les issues possibles :
+l’issue défavorable était-elle envisagée, et avec quelle probabilité ?</li>
+<li><strong>La fausse précision.</strong> Une espérance calculée avec des probabilités inventées n’est pas
+plus solide que ces probabilités. Une conclusion n’est jamais plus solide que son hypothèse
+la plus fragile.</li>
+<li><strong>L’oubli des valeurs.</strong> Maximiser une grandeur mesurable (argent, temps) peut trahir ce qui
+compte vraiment. Les critères qualitatifs ne se convertissent pas en nombre sans décision explicite.</li>
+</ul>
+<h3 id="alternatives">Alternatives <a class="header-anchor" href="#alternatives">§</a></h3>
+<p>Quand les probabilités sont introuvables, d’autres critères existent : robustesse
+(choisir ce qui reste acceptable dans la plupart des scénarios), réversibilité
+(préférer ce qui peut être défait, voir <a class="terme" href="../18-glossaire/index.html#g-reversibilite" data-def="Possibilité de revenir sur une décision à un coût raisonnable. Une décision irréversible mérite plus d’information avant d’être prise (Arrow et Fisher, 1974).">réversibilité</a>), ou <a class="terme" href="../18-glossaire/index.html#g-marge-securite" data-def="Écart volontaire entre ce que l’on prévoit et ce qu’il faut pour que tout se passe bien ; elle protège contre les erreurs d’estimation que l’on ne voit pas.">marges de sécurité</a>.
+La recherche sur les heuristiques montre que des règles simples peuvent rivaliser avec des
+calculs élaborés dans des environnements très incertains <cite class="citation">(<a href="#ref-gigerenzer-gaissmaier-2011" title="Gigerenzer et Gaissmaier — Heuristic decision making">Gigerenzer et Gaissmaier, 2011</a>)</cite>.</p>
+</section>
+<h2 id="exercice">Exercice <a class="header-anchor" href="#exercice">§</a></h2>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice — Décision ou résultat ?</div>
+<p>Pour chaque situation, dites si l’on juge la décision ou le résultat, et ce qu’il faudrait
+savoir de plus pour juger la décision.</p>
+<ol>
+<li>« Théo a eu raison d’investir dans cette action : elle a doublé. »</li>
+<li>« L’Atelier Ferrand a eu tort de refuser ce client : un concurrent l’a pris et a grossi. »</li>
+<li>« J’ai pris le train plutôt que la voiture, il y a eu une grève : mauvaise décision. »</li>
+</ol>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p>Les trois phrases jugent <strong>le résultat</strong>. Pour juger la décision, il faudrait savoir :
+(1) ce que Théo savait de l’action, la part de son épargne engagée et le risque accepté ;
+(2) ce que le client aurait coûté à l’Atelier (capacité, marge, risque de dépendance) et ce
+que l’on pouvait prévoir de sa croissance ; (3) si la grève était annoncée au moment du choix,
+et quelles options de repli existaient. Remarquez que dans le cas 3, même une grève connue
+pouvait laisser le train préférable.</p>
+</details>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin <a class="header-anchor" href="#pour-aller-plus-loin">§</a></h2>
+<p>Pour l’apprentissage par la pratique, l’idée de traiter chaque décision comme un pari est
+développée par Annie Duke <cite class="citation">(<a href="#ref-duke-2018" title="Duke — Thinking in Bets: Making Smarter Decisions When You Don&#x27;t Have All the Facts">Duke, 2018</a>)</cite>. Sur la mesure de la qualité des prévisions et la
+<a class="terme" href="../18-glossaire/index.html#g-calibration" data-def="Accord entre la confiance affichée et la fréquence réelle de succès : parmi les affirmations dites « sûres à 70 % », environ 70 % devraient se vérifier.">calibration</a>, voir les travaux de Tetlock <cite class="citation">(<a href="#ref-tetlock-2005" title="Tetlock — Expert Political Judgment: How Good Is It? How Can We Know?">Tetlock, 2005</a> ; <a href="#ref-tetlock-gardner-2015" title="Tetlock et Gardner — Superforecasting: The Art and Science of Prediction">Tetlock et Gardner, 2015</a>)</cite>.
+Dans ce laboratoire, continuez avec le <a class="terme" href="../18-glossaire/index.html#g-biais-resultat" data-def="Juger une décision sur son issue plutôt que sur sa qualité au moment où elle a été prise (Baron et Hershey, 1988).">biais de résultat</a> et le
+<a href="../18-glossaire/index.html">glossaire</a>.</p>
+<hr class="footnotes-sep" />
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Inès Marchal est un personnage fictif, utilisé dans tous les exemples de Decision Lab. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-biais-resultat">Biais de résultat</a> · <a class="terme" href="../18-glossaire/index.html#g-calibration">Calibration</a> · <a class="terme" href="../18-glossaire/index.html#g-incertitude-radicale">Incertitude radicale</a> · <a class="terme" href="../18-glossaire/index.html#g-marge-securite">Marge de sécurité</a> · <a class="terme" href="../18-glossaire/index.html#g-reversibilite">Réversibilité</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-baron-hershey-1988"><span class="ref-auteurs">Baron, Jonathan et Hershey, John C.</span> (1988). Outcome bias in decision evaluation. <i>Journal of Personality and Social Psychology</i>, 54(4), 569–579. <a class="externe" rel="noopener" href="https://doi.org/10.1037/0022-3514.54.4.569">doi:10.1037/0022-3514.54.4.569</a></li><li id="ref-duke-2018"><span class="ref-auteurs">Duke, Annie</span> (2018). <i>Thinking in Bets: Making Smarter Decisions When You Don’t Have All the Facts</i>. Portfolio.</li><li id="ref-fischhoff-1975"><span class="ref-auteurs">Fischhoff, Baruch</span> (1975). Hindsight ≠ foresight: The effect of outcome knowledge on judgment under uncertainty. <i>Journal of Experimental Psychology: Human Perception and Performance</i>, 1(3), 288–299. <a class="externe" rel="noopener" href="https://doi.org/10.1037/0096-1523.1.3.288">doi:10.1037/0096-1523.1.3.288</a></li><li id="ref-gigerenzer-gaissmaier-2011"><span class="ref-auteurs">Gigerenzer, Gerd et Gaissmaier, Wolfgang</span> (2011). Heuristic decision making. <i>Annual Review of Psychology</i>, 62, 451–482. <a class="externe" rel="noopener" href="https://doi.org/10.1146/annurev-psych-120709-145346">doi:10.1146/annurev-psych-120709-145346</a></li><li id="ref-hammond-keeney-raiffa-1999"><span class="ref-auteurs">Hammond, John S., Keeney, Ralph L. et Raiffa, Howard</span> (1999). <i>Smart Choices: A Practical Guide to Making Better Decisions</i>. Harvard Business School Press.</li><li id="ref-howard-1988"><span class="ref-auteurs">Howard, Ronald A.</span> (1988). Decision analysis: Practice and promise. <i>Management Science</i>, 34(6), 679–695. <a class="externe" rel="noopener" href="https://doi.org/10.1287/mnsc.34.6.679">doi:10.1287/mnsc.34.6.679</a></li><li id="ref-kahneman-tversky-1979"><span class="ref-auteurs">Kahneman, Daniel et Tversky, Amos</span> (1979). Prospect Theory: An Analysis of Decision under Risk. <i>Econometrica</i>, 47(2), 263–291. <a class="externe" rel="noopener" href="https://doi.org/10.2307/1914185">doi:10.2307/1914185</a></li><li id="ref-tetlock-2005"><span class="ref-auteurs">Tetlock, Philip E.</span> (2005). <i>Expert Political Judgment: How Good Is It? How Can We Know?</i>. Princeton University Press.</li><li id="ref-tetlock-gardner-2015"><span class="ref-auteurs">Tetlock, Philip E. et Gardner, Dan</span> (2015). <i>Superforecasting: The Art and Science of Prediction</i>. Crown.</li></ol></section>
+<nav class="suite"><a class="prec" href="../01-mieux-reflechir/l-essentiel.html"><span>Précédent</span>L’essentiel en cinq minutes</a><a class="suiv" href="../02-systemes-complexes/modelisation-analyse-carte.html"><span>Suivant</span>Ce que l’analyse d’une carte causale peut (et ne peut pas) révéler</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

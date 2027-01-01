@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Décider sans connaître l’avenir, et savoir combien vaut une information — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-04" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../04-probabilites/index.html">04 · Comprendre les probabilités</a></p>
+  <ol class="rail-pages"><li class="courante" aria-current="page"><a href="../04-probabilites/decision-incertitude-information.html">Décider sans connaître l’avenir, et savoir combien vaut une information</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#cinq-regles-cinq-options">Cinq règles, cinq options</a></li><li class="toc-2"><a href="#combien-vaut-une-information">Combien vaut une information ?</a></li><li class="toc-2"><a href="#arbres-de-decision-et-decisions-irreversibles">Arbres de décision et décisions irréversibles</a></li><li class="toc-2"><a href="#limites">Limites</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../04-probabilites/index.html">Chapitre 04 · Comprendre les probabilités</a></p>
+  <h1>Décider sans connaître l’avenir, et savoir combien vaut une information</h1>
+  <p class="chapeau">Pire cas, regret, valeur espérée, arbres de décision et valeur de l’information : des attitudes différentes face à l’incertitude, et un plafond à ce qu’il faut payer pour en savoir plus.</p>
+  <p class="meta-page">Lecture 15 min · Décision <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<p>Inès<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup> ne sait pas si les mois qui viennent seront calmes, chargés, ou bouleversés par un
+projet qui dérape. Pour chacun de ces trois futurs, elle estime sa satisfaction à douze mois selon
+la stratégie choisie. Quelle stratégie retenir ?</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Ouvrir le tableau d&#x27;Inès (onglet « Sous incertitude »)</h4>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p><strong>Ce que c’est.</strong> Plusieurs règles pour choisir quand on ne sait pas quel futur se réalisera :
+juger sur le pire cas, sur le meilleur, sur la moyenne, ou chercher à minimiser son plus gros
+regret. Et un calcul qui dit combien vaut, au plus, le fait d’en savoir plus avant de décider.</p>
+<p><strong>Pourquoi c’est important.</strong> Ces règles désignent souvent des options différentes. Ce n’est pas
+une erreur : elles traduisent des attitudes différentes face au risque. Les voir côte à côte évite
+de croire qu’il existe « la » bonne réponse.</p>
+<p><strong>Quand l’utiliser.</strong> Avant une décision dont le résultat dépend fortement d’événements que vous
+ne contrôlez pas, et surtout avant de payer pour une étude, un test ou un délai.</p>
+</section>
+<h2 id="cinq-regles-cinq-options">Cinq règles, cinq options <a class="header-anchor" href="#cinq-regles-cinq-options">§</a></h2>
+<p>Sur le tableau d’Inès, chaque règle retient une stratégie différente :</p>
+<table>
+<thead>
+<tr>
+<th>Règle</th>
+<th>Idée</th>
+<th>Retenue dans l’exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pire cas (maximin)</td>
+<td>prudence maximale</td>
+<td>conservation de marges</td>
+</tr>
+<tr>
+<td>Meilleur cas (maximax)</td>
+<td>optimisme maximal</td>
+<td>priorisation dynamique</td>
+</tr>
+<tr>
+<td>Moyenne simple (Laplace)</td>
+<td>futurs également probables</td>
+<td>conservation de marges</td>
+</tr>
+<tr>
+<td>Valeur espérée</td>
+<td>moyenne pondérée par les probabilités</td>
+<td>priorisation dynamique</td>
+</tr>
+<tr>
+<td>Regret maximal minimal (Savage)</td>
+<td>éviter le plus gros « si j’avais su »</td>
+<td>alternance par périodes</td>
+</tr>
+</tbody>
+</table>
+<p>Le <strong>regret</strong> d’une option dans un futur est l’écart avec ce qu’aurait donné la meilleure option
+dans ce même futur. La règle du regret minimax retient l’option dont le pire regret est le plus
+petit.</p>
+<aside class="bloc bloc-attention"><div class="bloc-etiquette">Attention</div>
+<p>La valeur espérée suppose des probabilités. Celles d’Inès sont marquées « intuition » : le calcul
+est exact, mais il n’est jamais plus solide que ces probabilités. C’est la règle du maillon faible
+affichée partout dans le laboratoire.</p>
+</aside>
+<h2 id="combien-vaut-une-information">Combien vaut une information ? <a class="header-anchor" href="#combien-vaut-une-information">§</a></h2>
+<p>Si Inès savait à l’avance quel futur se réalisera, elle choisirait la meilleure stratégie pour ce
+futur. La différence entre cette situation idéale et son meilleur choix actuel est la <strong>valeur
+espérée de l’information parfaite</strong> <cite class="citation">(<a href="#ref-howard-1966" title="Howard — Decision Analysis: Applied Decision Theory">Howard, 1966</a>)</cite>. Dans l’exemple : 64,7 contre 59,5, soit
+5,2 points. C’est un plafond : aucune étude, aucun test, aucun délai ne vaut plus.</p>
+<p>Une information réelle est imparfaite. Tenir un journal d’énergie pendant un mois donne un
+signal qui se trompe parfois. Sa valeur se calcule en mettant à jour les probabilités par la
+règle de Bayes <cite class="citation">(<a href="#ref-bayes-1763" title="Bayes — An essay towards solving a problem in the doctrine of chances">Bayes, 1763</a>)</cite>, puis en regardant si le signal change le choix : ici, environ
+1,6 point, soit 30 % de l’information parfaite.</p>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<p><strong>Calcul à la main, sur un cas minimal.</strong> Deux options, deux futurs également probables. L’option
+A rapporte 100 ou −20 ; l’option B rapporte 40 dans les deux cas. Sans information, les deux
+valent 40 en moyenne. Avec une information parfaite, on choisirait A dans le premier futur (100)
+et B dans le second (40) : moyenne 70. L’information parfaite vaut donc 30.</p>
+<p>Avec un signal fiable à 80 % : si le signal annonce le premier futur, la probabilité de ce futur
+devient 0,8, et A vaut 0,8 × 100 + 0,2 × (−20) = 76 ; sinon elle devient 0,2 et B (40) l’emporte.
+Moyenne : 0,5 × 76 + 0,5 × 40 = 58. Le signal vaut 58 − 40 = 18, soit 60 % de l’information
+parfaite. Ces valeurs sont vérifiées par les tests automatiques du laboratoire.</p>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice — Une information intéressante mais sans valeur</div>
+<p>Si une option est la meilleure dans tous les futurs, combien vaut l’information parfaite ?</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p>Zéro. Une information qui ne peut changer aucun choix ne vaut rien pour cette décision, même si
+elle est intéressante.</p>
+</details>
+</section>
+<h2 id="arbres-de-decision-et-decisions-irreversibles">Arbres de décision et décisions irréversibles <a class="header-anchor" href="#arbres-de-decision-et-decisions-irreversibles">§</a></h2>
+<p>Un arbre alterne les <strong>décisions</strong> (carrés) et le <strong>hasard</strong> (cercles). On le calcule à rebours :
+à chaque cercle, moyenne pondérée ; à chaque carré, la meilleure branche <cite class="citation">(<a href="#ref-howard-1988" title="Howard — Decision analysis: Practice and promise">Howard, 1988</a>)</cite>. Dans
+l’exemple, Inès hésite à s’inscrire tout de suite à une formation non remboursable, ou à attendre
+deux mois en observant son énergie. Les deux branches valent 56 et 55,06 : l’écart est bien plus
+petit que l’imprécision des nombres. Le Studio le signale : la conclusion peut s’inverser avec un
+coût d’attente à peine différent.</p>
+<aside class="statut statut-theorie" data-statut="theorie"><div class="statut-etiquette" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</div>
+<p>Quand une décision est irréversible et que l’incertitude se lèvera avec le temps, attendre a une
+valeur propre, appelée valeur d’option <cite class="citation">(<a href="#ref-arrow-fisher-1974" title="Arrow et Fisher — Environmental preservation, uncertainty, and irreversibility">Arrow et Fisher, 1974</a> ; <a href="#ref-dixit-pindyck-1994" title="Dixit et Pindyck — Investment under Uncertainty">Dixit et Pindyck, 1994</a>)</cite>. Le Studio en
+donne une version à une période : attendre vaut la peine tant que son coût reste inférieur à la
+valeur de l’information qu’on obtiendra en attendant.</p>
+</aside>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<ul>
+<li>Regret : <span class="math inline"><span class="math">R<sub>ij</sub> = max<sub>k</sub> G<sub>kj</sub> - G<sub>ij</sub></span></span> ; Hurwicz : <span class="math inline"><span class="math">α max<sub>j</sub> G<sub>ij</sub> + (1-α)min<sub>j</sub> G<sub>ij</sub></span></span>,
+avec les valeurs de <span class="math inline"><span class="math">α</span></span> où le choix bascule.</li>
+<li><span class="math inline"><span class="math"><span class="m-texte">EVPI</span> = ∑<sub>j</sub> p<sub>j</sub> max<sub>i</sub> G<sub>ij</sub> - max<sub>i</sub> ∑<sub>j</sub> p<sub>j</sub> G<sub>ij</sub></span></span>.</li>
+<li><span class="math inline"><span class="math"><span class="m-texte">EVSI</span> = ∑<sub>k</sub> P(k)  max<sub>i</sub> ∑<sub>j</sub> P(j ∣ k)  G<sub>ij</sub> - max<sub>i</sub> ∑<sub>j</sub> p<sub>j</sub> G<sub>ij</sub></span></span>, avec
+<span class="math inline"><span class="math">P(j ∣ k) ∝ P(k ∣ j)  p<sub>j</sub></span></span> ; toujours <span class="math inline"><span class="math">0 ≤ <span class="m-texte">EVSI</span> ≤ <span class="m-texte">EVPI</span></span></span>.</li>
+<li>Attente à une période : <span class="math inline"><span class="math">V<sub>attendre</sub> = q (<span class="m-texte">EVPI</span> + V<sub>0</sub>) + (1-q) V<sub>0</sub> - c</span></span>, d’où un coût
+seuil <span class="math inline"><span class="math">q · <span class="m-texte">EVPI</span></span></span>.</li>
+<li>Tous ces calculs supposent la neutralité face au risque ; une personne prudente pondère
+davantage les pertes.</li>
+</ul>
+</section>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li>Les futurs listés ne sont pas tous les futurs possibles.</li>
+<li>Les probabilités et la fiabilité du signal sont elles-mêmes incertaines ; faites-les varier.</li>
+<li>Une valeur espérée se réalise en moyenne sur de nombreuses décisions ; pour une décision unique
+et lourde, le pire cas mérite souvent plus d’attention.</li>
+</ul>
+<hr class="footnotes-sep" />
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Personnage et chiffres fictifs. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+
+</div>
+
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-arrow-fisher-1974"><span class="ref-auteurs">Arrow, Kenneth J. et Fisher, Anthony C.</span> (1974). Environmental preservation, uncertainty, and irreversibility. <i>Quarterly Journal of Economics</i>, 88(2), 312–319. <a class="externe" rel="noopener" href="https://doi.org/10.2307/1883074">doi:10.2307/1883074</a></li><li id="ref-bayes-1763"><span class="ref-auteurs">Bayes, Thomas</span> (1763). An essay towards solving a problem in the doctrine of chances. <i>Philosophical Transactions of the Royal Society of London</i>, 53, 370–418. <a class="externe" rel="noopener" href="https://doi.org/10.1098/rstl.1763.0053">doi:10.1098/rstl.1763.0053</a> <span class="ref-note">Publication posthume, présentée par Richard Price.</span></li><li id="ref-dixit-pindyck-1994"><span class="ref-auteurs">Dixit, Avinash K. et Pindyck, Robert S.</span> (1994). <i>Investment under Uncertainty</i>. Princeton University Press.</li><li id="ref-howard-1966"><span class="ref-auteurs">Howard, Ronald A.</span> (1966). Decision Analysis: Applied Decision Theory. Wiley (Proceedings of the Fourth International Conference on Operational Research). <span class="ref-note">Texte fondateur de l’analyse de la décision ; distingue décision et résultat.</span></li><li id="ref-howard-1988"><span class="ref-auteurs">Howard, Ronald A.</span> (1988). Decision analysis: Practice and promise. <i>Management Science</i>, 34(6), 679–695. <a class="externe" rel="noopener" href="https://doi.org/10.1287/mnsc.34.6.679">doi:10.1287/mnsc.34.6.679</a></li></ol></section>
+<nav class="suite"><a class="prec" href="../03-structurer-decision/decision-studio.html"><span>Précédent</span>Structurer une décision sans tout transformer en score</a><a class="suiv" href="../05-incertitudes/modelisation-simulateur-futurs.html"><span>Suivant</span>Simuler des futurs : distributions, corrélations, et l’hypothèse qui fait tout basculer</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

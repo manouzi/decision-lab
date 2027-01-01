@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coûts irrécupérables — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Coûts irrécupérables</h1>
+  <p class="chapeau">Ce qui est dépensé est dépensé : seul l’avenir doit décider.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Un <strong>coût irrécupérable</strong> est une dépense passée qu’aucune décision future ne peut faire
+revenir : l’argent, le temps ou l’effort déjà investis. En bonne logique, il ne devrait pas
+peser sur le choix de continuer ou d’arrêter, qui ne dépend que de ce qui reste à gagner et
+à dépenser. Pourtant, « on a déjà tant investi » est l’un des arguments les plus puissants
+pour poursuivre un projet qui ne le mérite plus.</p>
+<p><strong>Au travail.</strong> L’Atelier Ferrand (fictif) développe depuis deux ans un logiciel interne de planification.
+Un outil du marché ferait désormais la même chose pour bien moins cher. En réunion, un
+argument revient : « On ne va pas jeter deux ans de travail. » La comparaison juste porte
+sur l’avenir : coût restant du développement et de la maintenance, contre coût de l’outil
+et de la migration. Ce qui a été appris (les besoins réels, les cas particuliers) reste
+utile dans les deux options.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>Le raisonnement correct compare les options <strong>à partir d’aujourd’hui</strong> : ce que chaque
+option rapportera encore, moins ce qu’elle coûtera encore. Les dépenses passées sont les
+mêmes quelle que soit l’option choisie ; elles s’annulent dans la comparaison.</p>
+<p>L’<strong>effet des coûts irrécupérables</strong> est la tendance à poursuivre un engagement parce que
+l’on y a déjà investi. Richard Thaler l’a intégré à une théorie descriptive du choix du
+consommateur, parmi les écarts systématiques au modèle économique standard <cite class="citation">(<a href="#ref-thaler-1980" title="Thaler — Toward a positive theory of consumer choice">Thaler, 1980</a>)</cite>.
+Arkes et Blumer l’ont étudié par une série d’expériences. La plus connue se déroule dans
+un théâtre universitaire : des acheteurs d’abonnements ont reçu, au hasard, une réduction
+ou non. Pendant la première partie de la saison, ceux qui avaient payé le prix plein sont
+venus plus souvent aux représentations <cite class="citation">(<a href="#ref-arkes-blumer-1985" title="Arkes et Blumer — The psychology of sunk cost">Arkes et Blumer, 1985</a>)</cite>. Les auteurs l’interprètent
+comme un désir de <strong>ne pas paraître gaspiller</strong>.</p>
+<p>Barry Staw a décrit un phénomène voisin, l’<strong>[[escalade-engagement|escalade de
+l’engagement]]</strong> : des participants qui se sentaient personnellement responsables d’une
+décision initiale ayant mal tourné y consacraient ensuite davantage de ressources que
+ceux qui ne l’étaient pas <cite class="citation">(<a href="#ref-staw-1976" title="Staw — Knee-deep in the big muddy: A study of escalating commitment to a chosen course of action">Staw, 1976</a>)</cite>. Se justifier à ses propres yeux, et aux yeux des
+autres, pousse à « redoubler la mise ».</p>
+<p>Plusieurs mécanismes se combinent (interprétations, discutées dans la littérature) :</p>
+<ul>
+<li>l’<strong>aversion aux pertes</strong> : arrêter transforme une dépense en perte certaine et visible ;</li>
+<li>la <strong>cohérence</strong> et la réputation : abandonner revient à admettre une erreur ;</li>
+<li>l’<strong>espoir</strong> : le prochain investissement sera peut-être celui qui fait tout basculer.</li>
+</ul>
+<p>Nuance importante : le passé reste <strong>informatif</strong>. Si l’on a déjà beaucoup dépensé sans
+avancer, c’est souvent un indice que le reste coûtera plus que prévu. Il faut utiliser ce
+que le passé <strong>apprend</strong>, pas ce qu’il a <strong>coûté</strong>. Une question aide : « Si je n’avais rien
+investi jusqu’ici, lancerais-je ce projet aujourd’hui, dans son état actuel ? »</p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Inès (fictive) a payé une place de concert. Le jour venu, elle est fatiguée et il pleut à
+verse. « Je l’ai payée, j’y vais. » Mais l’argent est dépensé qu’elle y aille ou non ; la
+seule question est de savoir si elle préfère ce soir le concert sous la pluie ou la soirée
+chez elle.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Continuer ou arrêter ?</h4>
+<p>Un projet fictif a déjà coûté une certaine somme. Réglez les dépenses passées, le coût
+restant, le gain espéré et sa probabilité. Le graphique compare les deux options, d’abord
+à partir d’aujourd’hui, puis en bilan total. Faites varier uniquement les dépenses passées
+et regardez si la meilleure décision change.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Une collectivité fictive a dépensé 2 millions d’euros pour préparer un projet de
+piscine. Une étude révèle que la fréquentation sera bien plus faible que prévu : le coût
+restant (6 millions) dépasse désormais l’utilité attendue. Un élu déclare : « Abandonner,
+ce serait gaspiller 2 millions. » Analysez l’argument, puis dites ce que les 2 millions
+déjà dépensés peuvent légitimement apprendre.</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p><em>L’argument est un effet de coût irrécupérable</em> : les 2 millions sont dépensés dans les
+deux cas. Poursuivre n’en récupère rien ; cela ajoute 6 millions pour une utilité
+inférieure. Le vrai gaspillage serait de dépenser ces 6 millions.</p>
+<p><em>Ce que le passé apprend légitimement</em> : les études déjà payées ont produit de
+l’information (fréquentation, coûts réels) qui sert à décider ; certains actifs
+(terrain, plans) peuvent être réutilisés ou revendus, et leur valeur <strong>actuelle</strong> entre
+dans la comparaison. L’écart entre le prévu et le réel invite aussi à revoir la méthode
+de prévision des prochains projets.</p>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Le passé est aussi de l’information.</strong> Ignorer le coût n’autorise pas à ignorer ce qu’il a révélé (dérive des coûts, difficulté réelle).</li>
+<li><strong>Tout n’est pas irrécupérable</strong> : une partie des investissements peut avoir une valeur de revente ou de réemploi, qui compte dans la décision.</li>
+<li><strong>La réputation peut être un coût réel.</strong> Abandonner a parfois des conséquences futures (crédibilité, engagements pris) : elles doivent être comptées comme des coûts à venir, pas comme le passé.</li>
+<li><strong>La persévérance a parfois raison</strong> : beaucoup de réussites sont passées par des phases décourageantes ; le modèle exige une estimation honnête de l’avenir, pas l’abandon au premier obstacle.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a> — comparer les options à venir</li>
+<li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a> — défendre son choix</li>
+<li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a> — le reste coûtera plus</li>
+<li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a> — savoir arrêter</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-thaler-1980" title="Thaler — Toward a positive theory of consumer choice">Thaler, 1980</a> ; <a href="#ref-arkes-blumer-1985" title="Arkes et Blumer — The psychology of sunk cost">Arkes et Blumer, 1985</a> ; <a href="#ref-staw-1976" title="Staw — Knee-deep in the big muddy: A study of escalating commitment to a chosen course of action">Staw, 1976</a>)</cite>.</p>
+</section>
+
+</div>
+
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-arkes-blumer-1985"><span class="ref-auteurs">Arkes, Hal R. et Blumer, Catherine</span> (1985). The psychology of sunk cost. <i>Organizational Behavior and Human Decision Processes</i>, 35(1), 124–140. <a class="externe" rel="noopener" href="https://doi.org/10.1016/0749-5978(85)90049-4">doi:10.1016/0749-5978(85)90049-4</a></li><li id="ref-staw-1976"><span class="ref-auteurs">Staw, Barry M.</span> (1976). Knee-deep in the big muddy: A study of escalating commitment to a chosen course of action. <i>Organizational Behavior and Human Performance</i>, 16(1), 27–44. <a class="externe" rel="noopener" href="https://doi.org/10.1016/0030-5073(76)90005-2">doi:10.1016/0030-5073(76)90005-2</a></li><li id="ref-thaler-1980"><span class="ref-auteurs">Thaler, Richard H.</span> (1980). Toward a positive theory of consumer choice. <i>Journal of Economic Behavior &amp; Organization</i>, 1(1), 39–60. <a class="externe" rel="noopener" href="https://doi.org/10.1016/0167-2681(80)90051-7">doi:10.1016/0167-2681(80)90051-7</a></li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/complexite.html"><span>Précédent</span>Complexité</a><a class="suiv" href="../06-modeles-mentaux/dependance-chemin.html"><span>Suivant</span>Dépendance au chemin</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

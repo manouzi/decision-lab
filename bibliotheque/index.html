@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="_statique/jetons.css">
+<link rel="stylesheet" href="_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-accueil" data-prefixe="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../#application">Présentation</a>
+</header>
+<div class="cadre">
+
+<main id="contenu">
+<article class="accueil">
+<header class="ouverture">
+  <p class="surtitre">Decision Lab</p>
+  <h1>La bibliothèque</h1>
+  <p class="chapeau">Apprendre à penser plus clairement, comprendre les systèmes, représenter l’incertitude
+  honnêtement. Chaque page se lit à trois profondeurs, et dit toujours ce qui est établi,
+  ce qui est théorique, ce qui est supposé et ce qui est interprété.</p>
+</header>
+<section class="mode-emploi">
+  <div><h2>Trois niveaux de lecture</h2><ul class="liste-niveaux"><li><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button> À quoi cela sert, pourquoi c’est important, quand l’utiliser.</li><li><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button> Comment cela fonctionne, l’intuition, un exemple, une expérience.</li><li><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button> Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</li></ul>
+  <p class="discret">Votre choix est mémorisé sur cet appareil. « Tous » affiche chaque niveau, étiqueté.</p></div>
+  <div><h2>Le statut de chaque propos</h2><ul class="liste-statuts"><li><span class="pastille pastille-fait">Fait établi</span> Vérifié, appuyé sur une source fiable.</li><li><span class="pastille pastille-theorie">Théorie</span> Cadre explicatif reconnu, qui peut être discuté ou dépassé.</li><li><span class="pastille pastille-hypothese">Hypothèse</span> Supposé, plausible, à tester.</li><li><span class="pastille pastille-interpretation">Interprétation</span> Lecture de l’auteur : un point de vue, pas un résultat.</li></ul></div>
+</section>
+<h2 class="section-titre">Parcours de lecture</h2>
+<div class="grille-parcours"><section class="parcours">
+  <div class="parcours-duree">Cinq minutes</div>
+  <p>L’essentiel : cinq idées qui traversent le laboratoire, et où les éprouver.</p>
+  <ol><li><a href="01-mieux-reflechir/l-essentiel.html">L’essentiel en cinq minutes</a><span class="meta">5 min</span></li></ol>
+</section><section class="parcours">
+  <div class="parcours-duree">Quinze minutes</div>
+  <p>Juger une décision sur son processus, puis voir un modèle mental en action.</p>
+  <ol><li><a href="01-mieux-reflechir/bonne-decision.html">Qu’est-ce qu’une bonne décision ?</a><span class="meta">15 min</span></li><li><a href="06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a><span class="meta">15 min</span></li></ol>
+</section><section class="parcours">
+  <div class="parcours-duree">Une heure</div>
+  <p>Décider, modéliser, douter : un parcours complet, avec les expériences à la main.</p>
+  <ol><li><a href="01-mieux-reflechir/bonne-decision.html">Qu’est-ce qu’une bonne décision ?</a><span class="meta">15 min</span></li><li><a href="06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a><span class="meta">15 min</span></li><li><a href="06-modeles-mentaux/goodhart.html">Loi de Goodhart</a><span class="meta">15 min</span></li><li><a href="07-biais-cognitifs/ce-qui-tient.html">Biais cognitifs : ce qui tient, ce qui vacille</a><span class="meta">15 min</span></li><li><a href="11-interactions-humaines/decider-a-plusieurs.html">Décider à plusieurs : quand le groupe aide, quand il nuit</a><span class="meta">15 min</span></li><li><a href="12-limites-des-modeles/tous-les-modeles-sont-faux.html">Tous les modèles sont faux : comment s’en servir quand même</a><span class="meta">15 min</span></li></ol>
+</section></div>
+<h2 class="section-titre">Sommaire</h2>
+<ol class="sommaire"><li class=""><a href="01-mieux-reflechir/index.html">
+  <span class="ch-num">01</span><span class="ch-titre">Apprendre à mieux réfléchir</span>
+  <span class="ch-desc">Qualité d’une décision et qualité d’un résultat, calibration, questions qui éclairent.</span><span class="ch-etat">2 pages</span></a></li><li class=""><a href="02-systemes-complexes/index.html">
+  <span class="ch-num">02</span><span class="ch-titre">Comprendre les systèmes complexes</span>
+  <span class="ch-desc">Stocks, flux, boucles, délais : voir la structure qui produit les comportements.</span><span class="ch-etat">1 page</span></a></li><li class=""><a href="03-structurer-decision/index.html">
+  <span class="ch-num">03</span><span class="ch-titre">Structurer une décision</span>
+  <span class="ch-desc">Options, critères, contraintes et préférences : poser le problème avant de le résoudre.</span><span class="ch-etat">1 page</span></a></li><li class=""><a href="04-probabilites/index.html">
+  <span class="ch-num">04</span><span class="ch-titre">Comprendre les probabilités</span>
+  <span class="ch-desc">L’intuition des fréquences, des distributions et du conditionnement.</span><span class="ch-etat">1 page</span></a></li><li class=""><a href="05-incertitudes/index.html">
+  <span class="ch-num">05</span><span class="ch-titre">Comprendre les incertitudes</span>
+  <span class="ch-desc">Ce que l’on ne sait pas, ce que l’on ne peut pas savoir, et comment le représenter honnêtement.</span><span class="ch-etat">1 page</span></a></li><li class=""><a href="06-modeles-mentaux/index.html">
+  <span class="ch-num">06</span><span class="ch-titre">Explorer les modèles mentaux</span>
+  <span class="ch-desc">Des outils de pensée éprouvés, avec leurs forces, leurs pièges et leurs conditions d’usage.</span><span class="ch-etat">30 pages</span></a></li><li class=""><a href="07-biais-cognitifs/index.html">
+  <span class="ch-num">07</span><span class="ch-titre">Comprendre les biais cognitifs</span>
+  <span class="ch-desc">Ce qui est établi, ce qui est discuté, et ce que l’on peut réellement y faire.</span><span class="ch-etat">1 page</span></a></li><li class=""><a href="08-simulations/index.html">
+  <span class="ch-num">08</span><span class="ch-titre">Comprendre les simulations</span>
+  <span class="ch-desc">Monte-Carlo, sensibilité, scénarios : ce qu’une simulation montre et ce qu’elle cache.</span><span class="ch-etat">1 page</span></a></li><li class=""><a href="09-long-terme/index.html">
+  <span class="ch-num">09</span><span class="ch-titre">Penser à long terme</span>
+  <span class="ch-desc">Horizons, réversibilité, effets composés et options : décider pour un futur incertain.</span><span class="ch-etat">1 page</span></a></li><li class=""><a href="10-strategie/index.html">
+  <span class="ch-num">10</span><span class="ch-titre">Construire une stratégie</span>
+  <span class="ch-desc">Diagnostic, politique directrice, actions cohérentes : de l’analyse à l’engagement.</span><span class="ch-etat">2 pages</span></a></li><li class=""><a href="11-interactions-humaines/index.html">
+  <span class="ch-num">11</span><span class="ch-titre">Comprendre les interactions humaines</span>
+  <span class="ch-desc">Incitations, jeux, coopération et conflits : décider quand les autres décident aussi.</span><span class="ch-etat">1 page</span></a></li><li class=""><a href="12-limites-des-modeles/index.html">
+  <span class="ch-num">12</span><span class="ch-titre">Comprendre les limites des modèles</span>
+  <span class="ch-desc">Tout modèle est faux ; certains sont utiles. Comment savoir lequel, et jusqu’où.</span><span class="ch-etat">2 pages</span></a></li><li class=""><a href="13-architecture/index.html">
+  <span class="ch-num">13</span><span class="ch-titre">Architecture de Decision Lab</span>
+  <span class="ch-desc">Comment le laboratoire est construit, et pourquoi de cette façon.</span><span class="ch-etat">6 pages</span></a></li><li class=""><a href="14-journal-technique/index.html">
+  <span class="ch-num">14</span><span class="ch-titre">Journal des décisions techniques</span>
+  <span class="ch-desc">Les décisions d’architecture (ADR), leur contexte, leurs alternatives et leurs conséquences.</span><span class="ch-etat">16 pages</span></a></li><li class=""><a href="15-musee-des-erreurs/index.html">
+  <span class="ch-num">15</span><span class="ch-titre">Musée des erreurs</span>
+  <span class="ch-desc">Les erreurs commises pendant la construction, devenues leçons.</span><span class="ch-etat">6 pages</span></a></li><li class=""><a href="16-experiences/index.html">
+  <span class="ch-num">16</span><span class="ch-titre">Expériences interactives</span>
+  <span class="ch-desc">Toutes les expériences manipulables du laboratoire, au même endroit.</span><span class="ch-etat">43 expériences</span></a></li><li class=""><a href="18-glossaire/index.html">
+  <span class="ch-num">18</span><span class="ch-titre">Glossaire des concepts</span>
+  <span class="ch-desc">Les définitions courtes, reliées entre elles et aux pages qui les approfondissent.</span><span class="ch-etat">60 termes</span></a></li></ol>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="references.html">Toutes les sources</a> · <a href="18-glossaire/index.html">Glossaire</a> · <a href="16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="_statique/biblio.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Croissance exponentielle — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Croissance exponentielle</h1>
+  <p class="chapeau">Tout paraît calme jusqu’aux derniers doublements.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Une quantité croît de façon <strong>exponentielle</strong> quand elle augmente d’un même <em>pourcentage</em>
+à chaque période, et non d’une même quantité. Elle double alors à intervalle régulier.
+Au début, rien ne semble se passer ; à la fin, tout arrive d’un coup.</p>
+<p><strong>Au travail.</strong> Une start-up fictive annonce « +15 % d’utilisateurs par mois ». En un an, cela fait
+×5,35 ; en deux ans, ×28,6. Les serveurs dimensionnés « avec une marge confortable » sont
+saturés au bout de quelques mois. À l’inverse, la même règle rappelle qu’un taux de 15 % par
+mois ne peut pas durer : au bout de cinq ans, il faudrait plus de 4 000 fois plus d’utilisateurs.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>Si une grandeur croît de <span class="math inline"><span class="math">r</span></span> % par période, elle est multipliée par <span class="math inline"><span class="math">(1 + r/100)</span></span> à chaque
+pas. Après <span class="math inline"><span class="math">n</span></span> périodes : <span class="math inline"><span class="math">x<sub>n</sub> = x<sub>0</sub> (1 + r/100)<sup>n</sup></span></span>. Le <strong>temps de doublement</strong> vaut
+environ <span class="math inline"><span class="math">70 / r</span></span> périodes : c’est la « règle de 70 » (à 7 % par an, doublement en dix ans
+environ). Elle découle de <span class="math inline"><span class="math">ln 2 ≈ 0,693</span></span>.</p>
+<p>Le physicien Albert Bartlett a consacré des décennies à expliquer une propriété déroutante :
+à chaque doublement, la quantité ajoutée dépasse le total de tout ce qui existait avant
+<cite class="citation">(<a href="#ref-bartlett-1978" title="Bartlett — Forgotten fundamentals of the energy crisis">Bartlett, 1978</a>)</cite>. Un nénuphar qui double chaque jour et couvre l’étang le 30ᵉ jour n’en
+couvre que la moitié le 29ᵉ, et moins de 1 % le 23ᵉ.</p>
+<p>Notre intuition extrapole en ligne droite. Des expériences montrent que l’on sous-estime
+fortement les valeurs atteintes par une croissance exponentielle <cite class="citation">(<a href="#ref-wagenaar-sagaria-1975" title="Wagenaar et Sagaria — Misperception of exponential growth">Wagenaar et Sagaria, 1975</a>)</cite>,
+et ce biais se retrouve dans les décisions financières des ménages, qui sous-estiment les
+intérêts composés d’une épargne ou d’un crédit <cite class="citation">(<a href="#ref-stango-zinman-2009" title="Stango et Zinman — Exponential growth bias and household finance">Stango et Zinman, 2009</a>)</cite>.</p>
+<p>Une croissance exponentielle est produite par une <a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction" data-def="Chaîne causale qui revient à son point de départ. Une boucle amplificatrice ® renforce le changement ; une boucle stabilisatrice (B) le freine vers un but.">boucle amplificatrice</a>
+seule. Dans le monde réel, elle rencontre toujours une limite : une ressource, un marché,
+une boucle stabilisatrice. La vraie question est donc souvent : <em>quand et comment la
+croissance va-t-elle s’infléchir ?</em></p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Inès (fictive) a un découvert de 500 € sur une carte à 20 % par an, et ne rembourse rien.
+La dette double en un peu moins de quatre ans (70 / 20 = 3,5 ans environ, un peu plus
+précisément 3,8). Sur un crédit, la même mécanique qui fait la force de l’épargne joue contre elle.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">L&#x27;étang aux nénuphars</h4>
+<p>Les nénuphars doublent chaque jour et recouvrent tout l’étang le 30ᵉ jour. Prédisez
+d’abord le jour où l’étang était à moitié couvert, puis à un quart. Ensuite, changez le
+taux de croissance et comparez au doublement estimé par la règle de 70. Basculez l’échelle
+logarithmique : une exponentielle y devient une droite.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Une population fictive de bactéries double toutes les 20 minutes. À midi, la boîte est
+pleine. (1) À quelle heure était-elle à moitié pleine ? (2) Un biologiste trouve trois
+nouvelles boîtes à 11 h 40 : combien de temps gagne-t-il ? (3) Combien d’argent faut-il
+à 3 % par an pour doubler ? Vérifiez avec la règle de 70.</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<ol>
+<li>À 11 h 40, vingt minutes avant — un seul doublement.</li>
+<li>Quatre boîtes au total, c’est deux doublements de plus : 40 minutes. Quadrupler
+l’espace ne donne que deux périodes de répit.</li>
+<li>70 / 3 ≈ 23,3 ans ; le calcul exact donne <span class="math inline"><span class="math">ln 2 / ln 1,03 ≈ 23,4</span></span> ans.</li>
+</ol>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Aucune croissance exponentielle ne dure.</strong> Extrapoler un taux observé au-delà de la période où il a été mesuré est une erreur fréquente ; la forme en S est plus réaliste.</li>
+<li><strong>Sur peu de points, exponentielle et autres courbes se ressemblent.</strong> Distinguer une exponentielle d’une logistique au début de la croissance est statistiquement difficile.</li>
+<li><strong>La règle de 70 est une approximation</strong> valable pour des taux modérés (environ 1 à 15 %).</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a> — produite par une boucle R</li>
+<li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a> — l’infléchissement</li>
+<li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a> — croissance auto-entretenue</li>
+<li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a> — intuition linéaire</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-bartlett-1978" title="Bartlett — Forgotten fundamentals of the energy crisis">Bartlett, 1978</a> ; <a href="#ref-wagenaar-sagaria-1975" title="Wagenaar et Sagaria — Misperception of exponential growth">Wagenaar et Sagaria, 1975</a> ; <a href="#ref-stango-zinman-2009" title="Stango et Zinman — Exponential growth bias and household finance">Stango et Zinman, 2009</a> ; <a href="#ref-meadows-2008" title="Meadows — Thinking in Systems: A Primer">Meadows, 2008</a>)</cite>.</p>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction">Boucle de rétroaction</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-bartlett-1978"><span class="ref-auteurs">Bartlett, Albert A.</span> (1978). Forgotten fundamentals of the energy crisis. <i>American Journal of Physics</i>, 46(9), 876–888. <a class="externe" rel="noopener" href="https://doi.org/10.1119/1.11509">doi:10.1119/1.11509</a></li><li id="ref-meadows-2008"><span class="ref-auteurs">Meadows, Donella H.</span> (2008). <i>Thinking in Systems: A Primer</i>. Chelsea Green Publishing.</li><li id="ref-stango-zinman-2009"><span class="ref-auteurs">Stango, Victor et Zinman, Jonathan</span> (2009). Exponential growth bias and household finance. <i>Journal of Finance</i>, 64(6), 2807–2849. <a class="externe" rel="noopener" href="https://doi.org/10.1111/j.1540-6261.2009.01518.x">doi:10.1111/j.1540-6261.2009.01518.x</a></li><li id="ref-wagenaar-sagaria-1975"><span class="ref-auteurs">Wagenaar, Willem A. et Sagaria, Sabato D.</span> (1975). Misperception of exponential growth. <i>Perception &amp; Psychophysics</i>, 17(4), 416–422. <a class="externe" rel="noopener" href="https://doi.org/10.3758/BF03204114">doi:10.3758/BF03204114</a></li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/cout-opportunite.html"><span>Précédent</span>Coût d’opportunité</a><a class="suiv" href="../06-modeles-mentaux/effets-second-ordre.html"><span>Suivant</span>Effets de second ordre</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

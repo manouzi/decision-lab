@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simuler des futurs : distributions, corrélations, et l’hypothèse qui fait tout basculer — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-05" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../05-incertitudes/index.html">05 · Comprendre les incertitudes</a></p>
+  <ol class="rail-pages"><li class="courante" aria-current="page"><a href="../05-incertitudes/modelisation-simulateur-futurs.html">Simuler des futurs : distributions, corrélations, et l’hypothèse qui fait tout basculer</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#ce-que-fait-l-outil">Ce que fait l’outil</a></li><li class="toc-2"><a href="#lire-les-resultats-sans-se-tromper">Lire les résultats sans se tromper</a></li><li class="toc-2"><a href="#la-lecon-centrale-une-hypothese-fragile-reste-fragile">La leçon centrale : une hypothèse fragile reste fragile</a></li><li class="toc-2"><a href="#ce-que-l-outil-ne-fait-pas">Ce que l’outil ne fait pas</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../05-incertitudes/index.html">Chapitre 05 · Comprendre les incertitudes</a></p>
+  <h1>Simuler des futurs : distributions, corrélations, et l’hypothèse qui fait tout basculer</h1>
+  <p class="chapeau">Comment le Future Simulator tire des milliers de futurs, ce que ses chiffres veulent dire, et pourquoi une probabilité de succès vaut ce que vaut sa plus fragile hypothèse.</p>
+  <p class="meta-page">Lecture 15 min · Modélisation <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Ouvrir le Future Simulator</h4>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p><strong>Ce que c’est.</strong> On décrit chaque grandeur incertaine par une plage plausible (une
+distribution), on relie les grandeurs par des calculs, puis l’outil tire 10 000 futurs et compte.
+<strong>Pourquoi ça compte.</strong> « 71 % de chances de réussir » rassure. Mais si la demande avait été
+surestimée, ce chiffre tombe à 22 % dans l’exemple de l’Atelier Ferrand (fictif).
+<strong>Ce qu’on en retient.</strong> Regardez toujours le panneau « si cette hypothèse était fausse » avant
+le chiffre principal : il dit sur quoi repose la décision.</p>
+</section>
+<h2 id="ce-que-fait-l-outil">Ce que fait l’outil <a class="header-anchor" href="#ce-que-fait-l-outil">§</a></h2>
+<ol>
+<li><strong>Tirer.</strong> Chaque variable suit une loi : normale, lognormale, triangulaire, PERT, uniforme,
+bêta, Bernoulli ou discrète. Les tirages se font par inversion de la fonction de répartition.</li>
+<li><strong>Corréler.</strong> Deux variables peuvent évoluer ensemble (une bonne année porte à la fois les
+commandes et les prix). La corrélation se règle en rangs (Spearman), appliquée par une copule
+gaussienne ; une matrice incohérente est corrigée, avec un avertissement.</li>
+<li><strong>Calculer.</strong> Les relations s’écrivent comme des formules (<code>chiffre - couts</code>, <code>si(stock &lt; 0, …)</code>).
+Elles passent par un analyseur restreint : seules les opérations arithmétiques et une liste
+fermée de fonctions sont acceptées.</li>
+<li><strong>Dérouler dans le temps</strong> (facultatif). Des états évoluent pas à pas (trésorerie mois par
+mois), avec des variables retirées à chaque pas.</li>
+<li><strong>Compter.</strong> Distribution du résultat, probabilité de succès avec son intervalle, scénarios
+pessimiste, intermédiaire et optimiste, probabilités conditionnelles.</li>
+</ol>
+<h2 id="lire-les-resultats-sans-se-tromper">Lire les résultats sans se tromper <a class="header-anchor" href="#lire-les-resultats-sans-se-tromper">§</a></h2>
+<aside class="bloc bloc-attention"><div class="bloc-etiquette">Attention</div>
+<p>Une probabilité de 71 % avec un intervalle de 70 à 72 % est précise <strong>sur le modèle</strong>. Cette
+précision ne dit rien de la justesse des hypothèses. L’intervalle mesure le bruit des tirages,
+pas l’erreur du modèle.</p>
+</aside>
+<ul>
+<li><strong>Scénarios.</strong> Le scénario « pessimiste » est le futur au 10e centile, pas le pire possible :
+un futur sur dix est plus mauvais.</li>
+<li><strong>Événements rares.</strong> Si l’événement n’apparaît jamais en <span class="math inline"><span class="math">n</span></span> tirages, sa probabilité n’est
+pas nulle : elle est inférieure à environ <span class="math inline"><span class="math">3/n</span></span> avec 95 % de confiance (règle de trois).
+L’outil indique combien de tirages il faudrait pour une erreur relative de 10 %.</li>
+<li><strong>Sensibilité.</strong> La corrélation de rangs entre chaque entrée et le résultat dit quelles
+incertitudes comptent. Les indices de Sobol <cite class="citation">(<a href="#ref-saltelli-2008" title="Saltelli et al. — Global Sensitivity Analysis: The Primer">Saltelli et al., 2008</a>)</cite> décomposent la variance du
+résultat entre les entrées. Ils supposent des entrées indépendantes : l’outil le signale
+quand il y a des corrélations.</li>
+</ul>
+<h2 id="la-lecon-centrale-une-hypothese-fragile-reste-fragile">La leçon centrale : une hypothèse fragile reste fragile <a class="header-anchor" href="#la-lecon-centrale-une-hypothese-fragile-reste-fragile">§</a></h2>
+<p>Pour chaque entrée, l’outil refait la simulation avec <strong>les mêmes tirages</strong> en remplaçant
+seulement la loi de cette entrée :</p>
+<ul>
+<li>par la loi de rechange que vous avez indiquée ;</li>
+<li>à défaut, par la même loi décalée d’un écart-type dans le sens défavorable.</li>
+</ul>
+<p>La probabilité de succès qui en résulte, comparée à l’originale, désigne le <strong>maillon faible</strong> :
+l’hypothèse dont la fausseté ferait le plus de dégâts.</p>
+<aside class="statut statut-fait" data-statut="fait"><div class="statut-etiquette" title="Vérifié, appuyé sur une source fiable.">Fait établi <span class="statut-precision">[sortie du modèle, graine 2027]</span></div>
+<p>Atelier Ferrand : 71 % de succès ; 22 % si les commandes suivent la loi de rechange (PERT 5/35/80).
+Théo Brun (trésorerie sur 12 mois) : 83 % ; 22 % si les délais de paiement sont plus longs que prévu.</p>
+</aside>
+<aside class="statut statut-interpretation" data-statut="interpretation"><div class="statut-etiquette" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</div>
+<p>Dans les deux cas, une seule hypothèse décide presque tout. Vérifier cette hypothèse vaut plus
+que raffiner toutes les autres.</p>
+</aside>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<div class="formule">
+<p>Corrélation de Spearman <span class="math inline"><span class="math">ρ<sub>s</sub></span></span> convertie en corrélation de la copule gaussienne :
+<span class="math inline"><span class="math">ρ = 2sin(πρ<sub>s</sub>/6)</span></span>. Intervalle de Wilson pour une proportion <span class="math inline"><span class="math">p̂</span></span> sur <span class="math inline"><span class="math">n</span></span> tirages.
+Indices de Sobol du premier ordre et totaux : estimateurs de Saltelli et de Jansen, avec
+<span class="math inline"><span class="math">N(k+2)</span></span> évaluations.</p>
+</div>
+<aside class="statut statut-theorie" data-statut="theorie"><div class="statut-etiquette" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</div>
+<p>Vérifications indépendantes (<code>tests/test_modelisation_futurs.py</code>) : moments des huit lois ;
+modèle linéaire <span class="math inline"><span class="math">Y = X<sub>1</sub> + 2X<sub>2</sub> + 3X<sub>3</sub></span></span> dont l’écart-type vaut <span class="math inline"><span class="math">√<span class="m-racine">13</span></span></span> ; indices de Sobol
+connus (9/13 et 4/13) ; croissance déterministe <span class="math inline"><span class="math">100 × 1,1<sup>12</sup></span></span> ; reproductibilité à
+graine égale.</p>
+</aside>
+</section>
+<h2 id="ce-que-l-outil-ne-fait-pas">Ce que l’outil ne fait pas <a class="header-anchor" href="#ce-que-l-outil-ne-fait-pas">§</a></h2>
+<ul>
+<li>Il ne choisit pas les lois à votre place : une plage mal estimée donne un résultat faux, même
+avec un million de tirages.</li>
+<li>Il ne représente pas l’incertitude radicale, celle des événements qu’on n’imagine pas <cite class="citation">(<a href="#ref-knight-1921" title="Knight — Risk, Uncertainty and Profit">Knight, 1921</a>)</cite>.</li>
+<li>L’analyse de robustesse change une hypothèse à la fois. Deux hypothèses fausses ensemble peuvent
+faire pire que chacune seule.</li>
+</ul>
+
+</div>
+
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-knight-1921"><span class="ref-auteurs">Knight, Frank H.</span> (1921). <i>Risk, Uncertainty and Profit</i>. Houghton Mifflin.</li><li id="ref-saltelli-2008"><span class="ref-auteurs">Saltelli, Andrea, Ratto, Marco, Andres, Terry, Campolongo, Francesca, Cariboni, Jessica, Gatelli, Debora, Saisana, Michaela et Tarantola, Stefano</span> (2008). <i>Global Sensitivity Analysis: The Primer</i>. Wiley.</li></ol></section>
+<nav class="suite"><a class="prec" href="../04-probabilites/decision-incertitude-information.html"><span>Précédent</span>Décider sans connaître l’avenir, et savoir combien vaut une information</a><a class="suiv" href="../06-modeles-mentaux/biais-survivance.html"><span>Suivant</span>Biais de survivance</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

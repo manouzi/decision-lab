@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Répartir un temps limité : le modèle du temps d’Inès — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-08" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../08-simulations/index.html">08 · Comprendre les simulations</a></p>
+  <ol class="rail-pages"><li class="courante" aria-current="page"><a href="../08-simulations/allocation-du-temps.html">Répartir un temps limité : le modèle du temps d’Inès</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#les-cinq-strategies">Les cinq stratégies</a></li><li class="toc-2"><a href="#ce-que-montre-la-simulation-graine-2027-4-000-futurs">Ce que montre la simulation (graine 2027, 4 000 futurs)</a></li><li class="toc-2"><a href="#le-classement-depend-de-la-situation-et-de-ce-qu-on-compte">Le classement dépend de la situation et de ce qu’on compte</a></li><li class="toc-2"><a href="#pourquoi-aucune-strategie-n-est-favorisee-par-construction">Pourquoi aucune stratégie n’est favorisée par construction</a></li><li class="toc-2"><a href="#la-moyenne-des-futurs-n-est-pas-le-futur-moyen">La moyenne des futurs n’est pas le futur moyen</a></li><li class="toc-2"><a href="#ce-que-le-modele-ne-dit-pas">Ce que le modèle ne dit pas</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../08-simulations/index.html">Chapitre 08 · Comprendre les simulations</a></p>
+  <h1>Répartir un temps limité : le modèle du temps d’Inès</h1>
+  <p class="chapeau">Cinq façons de partager 52 semaines entre apprentissages et projets, simulées sur des milliers de futurs : ce que le modèle montre, ce qu’il suppose, et où le classement bascule.</p>
+  <p class="meta-page">Lecture 15 min · Modélisation <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Ouvrir le parcours « Le temps d&#x27;Inès »</h4>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p><strong>Ce que c’est.</strong> Inès Marchal (personnage fictif) dispose de 10 heures par semaine pendant un
+an. Elle veut progresser en statistiques, en Python, en apprentissage automatique et en anglais,
+et mener trois projets : une certification, une application, un portfolio. Le modèle compare cinq
+façons de répartir ce temps, sur 4 000 futurs possibles.
+<strong>Pourquoi ça compte.</strong> La même question se pose à une équipe qui partage ses semaines entre
+chantiers, ou à un dirigeant qui partage son attention.
+<strong>Ce qu’on en retient.</strong> Avec les hypothèses par défaut, se concentrer sur une activité à la fois
+l’emporte, de peu sur la réaffectation dynamique. Mais ce classement <strong>dépend d’hypothèses
+fragiles</strong> (valeur d’une livraison partielle, coût des changements d’activité) : la carte de
+balayage montre où il bascule, et chaque stratégie gagne dans au moins une situation plausible.</p>
+</section>
+<h2 id="les-cinq-strategies">Les cinq stratégies <a class="header-anchor" href="#les-cinq-strategies">§</a></h2>
+<table>
+<thead>
+<tr>
+<th>Stratégie</th>
+<th>Règle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concentration</td>
+<td>Une seule activité à la fois : projets par échéance, puis compétences.</td>
+</tr>
+<tr>
+<td>Répartition uniforme</td>
+<td>Temps partagé également entre les activités ouvertes.</td>
+</tr>
+<tr>
+<td>Réaffectation dynamique</td>
+<td>Chaque semaine, tout le temps va à l’activité qui rapporte le plus par heure ; on ne change que si une autre la dépasse nettement (seuil de 25 %), et chaque changement coûte une demi-heure.</td>
+</tr>
+<tr>
+<td>Alternance</td>
+<td>Blocs de 4 semaines, à tour de rôle.</td>
+</tr>
+<tr>
+<td>Marges</td>
+<td>La règle de la concentration, avec 20 % du temps laissé libre.</td>
+</tr>
+</tbody>
+</table>
+<p>La stratégie « marges » reprend l’ordre de la concentration : l’écart entre les deux mesure donc
+l’effet de la réserve seule, sans mélanger deux changements.</p>
+<h2 id="ce-que-montre-la-simulation-graine-2027-4-000-futurs">Ce que montre la simulation (graine 2027, 4 000 futurs) <a class="header-anchor" href="#ce-que-montre-la-simulation-graine-2027-4-000-futurs">§</a></h2>
+<aside class="statut statut-fait" data-statut="fait"><div class="statut-etiquette" title="Vérifié, appuyé sur une source fiable.">Fait établi <span class="statut-precision">[sortie du modèle, hypothèses par défaut]</span></div>
+<table>
+<thead>
+<tr>
+<th>Stratégie</th>
+<th>Valeur médiane</th>
+<th>10 % des pires futurs</th>
+<th>Meilleure dans</th>
+<th>Énergie médiane</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concentration</td>
+<td>132</td>
+<td>87</td>
+<td>71 % des futurs</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Réaffectation dynamique</td>
+<td>124</td>
+<td>77</td>
+<td>28 %</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Marges</td>
+<td>102</td>
+<td>71</td>
+<td>0 %</td>
+<td>68</td>
+</tr>
+<tr>
+<td>Alternance</td>
+<td>71</td>
+<td>62</td>
+<td>2 %</td>
+<td>68</td>
+</tr>
+<tr>
+<td>Uniforme</td>
+<td>59</td>
+<td>49</td>
+<td>0 %</td>
+<td>62</td>
+</tr>
+</tbody>
+</table>
+</aside>
+<aside class="statut statut-interpretation" data-statut="interpretation"><div class="statut-etiquette" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</div>
+<p>La répartition uniforme perd ici parce que les projets d’Inès ne valent presque rien tant qu’ils
+ne sont pas finis (25 % de valeur pour une livraison partielle). Sous cette hypothèse, tout
+retard coûte cher, et diviser son temps retarde tout. Si une moitié de projet valait la moitié
+du projet, le classement changerait : la carte de balayage le montre.</p>
+</aside>
+<p>Les stratégies « marges » et « alternance » créent moins de valeur mais gardent plus d’énergie.
+Le modèle ne tranche pas cet arbitrage : c’est une question de préférence, portée dans la matrice
+de décision.</p>
+<h2 id="le-classement-depend-de-la-situation-et-de-ce-qu-on-compte">Le classement dépend de la situation et de ce qu’on compte <a class="header-anchor" href="#le-classement-depend-de-la-situation-et-de-ce-qu-on-compte">§</a></h2>
+<p>Le parcours propose cinq situations d’Inès au même rang, sans qu’aucune soit « la » réalité. Elles
+ont été écrites comme des années plausibles, puis simulées, sans être ajustées pour faire gagner
+une stratégie.</p>
+<aside class="statut statut-fait" data-statut="fait"><div class="statut-etiquette" title="Vérifié, appuyé sur une source fiable.">Fait établi <span class="statut-precision">[sortie du modèle, graine 2027, 600 futurs par situation]</span></div>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Meilleure moyenne dans ces conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hypothèses de départ</td>
+<td>Concentration</td>
+</tr>
+<tr>
+<td>Échéances strictes, efforts sous-estimés</td>
+<td>Concentration</td>
+</tr>
+<tr>
+<td>Année d’apprentissage (compétences × 3, projets × 0,5)</td>
+<td>Indistinct : alternance ≈ réaffectation dynamique</td>
+</tr>
+<tr>
+<td>Période chargée et imprévisible</td>
+<td>Marges</td>
+</tr>
+<tr>
+<td>Projets longs à rendement différé</td>
+<td>Indistinct : alternance ≈ concentration</td>
+</tr>
+</tbody>
+</table>
+</aside>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<p><strong>Pourquoi une stratégie gagne ici et perd là.</strong> La concentration profite de projets qui ne valent
+presque rien inachevés : finir vite compte plus que tout avancer. Dès que les compétences pèsent
+davantage, il devient rentable d’entretenir plusieurs apprentissages : l’alternance rattrape la
+concentration. Quand les imprévus s’accumulent, une semaine pleine déborde et épuise ; la réserve
+des marges absorbe le choc. Une même règle d’organisation est donc bonne ou mauvaise selon ce qui
+a de la valeur et selon le rythme des imprévus.</p>
+</section>
+<p>La « valeur créée » additionne trois termes dont les poids sont des préférences, réglables au
+premier plan du parcours :</p>
+<div class="math block">
+<div class="formule formule-tex">V = f<sub>p</sub> ∑<sub><span class="m-texte">projets</span></sub> v<sub>j</sub> · s<sub>j</sub> · r<sub>j</sub> + f<sub>c</sub> ∑<sub><span class="m-texte">compétences</span></sub> c<sub>i</sub> (n<sub>i</sub><sup>fin</sup> - n<sub>i</sub><sup>0</sup>) + f<sub>e</sub> · Ē</div>
+
+</div>
+<p>où <span class="math inline"><span class="math">s<sub>j</sub></span></span> tient compte du niveau de compétence au moment de la livraison, <span class="math inline"><span class="math">r<sub>j</sub></span></span> de la pénalité de
+retard (ou de la part inachevée), <span class="math inline"><span class="math">Ē</span></span> est l’énergie moyenne sur l’année (0 à 100). Par
+défaut, <span class="math inline"><span class="math">f<sub>p</sub> = f<sub>c</sub> = 1</span></span> et <span class="math inline"><span class="math">f<sub>e</sub> = 0</span></span>. Dans la matrice de décision, la valeur totale n’est pas un
+critère à côté de ses composantes : ce serait les compter deux fois.</p>
+<p>Sous le tableau des résultats, une ligne indique de quelle hypothèse le classement dépend
+surtout. Chaque hypothèse (les préférences de valeur exceptées) varie seule de ± 50 %, avec les
+mêmes futurs tirés. On retient celle qui réduit le plus l’avance de la stratégie en tête. Avec les
+hypothèses de départ, c’est le rapport entre effort réel et effort estimé : si les projets
+prenaient moitié moins de temps que prévu, la réaffectation dynamique passerait devant la
+concentration.</p>
+<h2 id="pourquoi-aucune-strategie-n-est-favorisee-par-construction">Pourquoi aucune stratégie n’est favorisée par construction <a class="header-anchor" href="#pourquoi-aucune-strategie-n-est-favorisee-par-construction">§</a></h2>
+<p>Un modèle peut favoriser une stratégie sans que personne ne l’ait voulu : en choisissant des
+paramètres qui lui conviennent. Trois garde-fous :</p>
+<ol>
+<li><strong>Cas limites construits.</strong> Pour chaque stratégie, une situation où elle gagne strictement
+(vérifiée par <code>tests/test_modelisation_allocation.py</code>) : la concentration quand les projets
+sont gros et ne valent rien inachevés ; l’uniforme quand tout a de la valeur partielle et que
+changer ne coûte rien ; la dynamique quand les valeurs par heure sont très inégales ; l’alternance
+quand la lassitude est forte ; les marges quand les imprévus et la fatigue le sont.</li>
+<li><strong>Balayage.</strong> Deux paramètres varient sur une grille ; chaque case indique la stratégie
+gagnante, hachurée si l’écart est inférieur à deux erreurs types (« indiscernable »).</li>
+<li><strong>Mêmes futurs pour toutes.</strong> Chaque stratégie affronte exactement les mêmes imprévus et les
+mêmes aléas d’apprentissage (nombres aléatoires communs) : les écarts viennent des stratégies,
+pas du hasard des tirages.</li>
+</ol>
+<h2 id="la-moyenne-des-futurs-n-est-pas-le-futur-moyen">La moyenne des futurs n’est pas le futur moyen <a class="header-anchor" href="#la-moyenne-des-futurs-n-est-pas-le-futur-moyen">§</a></h2>
+<p>Dans le futur « moyen » (chaque aléa remplacé par sa moyenne), la stratégie « marges » crée 127
+points. En moyenne sur les futurs, elle n’en crée que 102 environ. L’écart vient de ce que la
+valeur d’un projet tombe brutalement après l’échéance : un retard coûte plus qu’une avance ne
+rapporte. C’est le « défaut des moyennes » décrit par Savage <cite class="citation">(<a href="#ref-savage-2009" title="Savage — The Flaw of Averages: Why We Underestimate Risk in the Face of Uncertainty">Savage, 2009</a>)</cite>.</p>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<aside class="statut statut-theorie" data-statut="theorie"><div class="statut-etiquette" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</div>
+<p><strong>Apprentissage.</strong> Courbe en S sur l’échelle logit : le logit du niveau croît de <span class="math inline"><span class="math">4v</span></span> par heure
+productive, où <span class="math inline"><span class="math">v</span></span> est la pente au milieu de la courbe. Autre choix : rendements décroissants,
+<span class="math inline"><span class="math">n ← n + v(1-n)h</span></span>. Les prérequis multiplient la vitesse par <span class="math inline"><span class="math">min(1, n<sub>pre</sub>/seuil)</span></span>,
+les synergies l’augmentent.</p>
+<p><strong>Oubli.</strong> Sans pratique suffisante, décroissance exponentielle vers un plancher avec la
+demi-vie de la compétence : <span class="math inline"><span class="math">n ← p + (n-p) 2<sup>-1/T<sub>1/2</sub></sup></span></span>.</p>
+<p><strong>Projets.</strong> L’effort réel est lognormal autour de l’estimation (biais réglable, par défaut
+nul, voir l’erreur de planification <cite class="citation">(<a href="#ref-buehler-griffin-ross-1994" title="Buehler et al. — Exploring the “planning fallacy”: Why people underestimate their task completion times">Buehler et al., 1994</a>)</cite>). La productivité dépend des
+compétences requises, avec un plancher de 30 %. Une livraison après l’échéance perd une part de
+sa valeur.</p>
+<p><strong>Énergie.</strong> Elle baisse avec les heures travaillées, le stress des échéances proches et la
+lassitude d’une même activité, et remonte avec le repos. Sous 30 %, la semaine compte comme
+épuisement.</p>
+</aside>
+<aside class="statut statut-hypothese" data-statut="hypothese"><div class="statut-etiquette" title="Supposé, plausible, à tester.">Hypothèse</div>
+<p>Les valeurs attribuées aux projets et aux compétences, la valeur d’une livraison partielle et le
+coût d’un changement d’activité sont des intuitions. Elles sont marquées comme telles dans le
+fichier de situation (<code>exemples/parcours-temps/situation.json</code>), et le parcours demande de les
+faire varier.</p>
+</aside>
+</section>
+<h2 id="ce-que-le-modele-ne-dit-pas">Ce que le modèle ne dit pas <a class="header-anchor" href="#ce-que-le-modele-ne-dit-pas">§</a></h2>
+<ul>
+<li>Il ne mesure ni le plaisir, ni le sens, ni l’apprentissage qu’apporte un projet raté.</li>
+<li>Les lois d’apprentissage et d’oubli sont des formes plausibles, non calibrées sur Inès.</li>
+<li>Il ne connaît pas les dépendances à d’autres personnes : un projet qui attend une relecture se
+prête mieux au travail en parallèle que le modèle ne le laisse croire (voir l’expérience 2).</li>
+<li>« Tous les modèles sont faux, certains sont utiles » <cite class="citation">(<a href="#ref-box-1976" title="Box — Science and statistics">Box, 1976</a>)</cite> : celui-ci sert à voir <em>de quoi</em>
+dépend la réponse, pas à la donner.</li>
+</ul>
+
+</div>
+
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-box-1976"><span class="ref-auteurs">Box, George E. P.</span> (1976). Science and statistics. <i>Journal of the American Statistical Association</i>, 71(356), 791–799. <a class="externe" rel="noopener" href="https://doi.org/10.1080/01621459.1976.10480949">doi:10.1080/01621459.1976.10480949</a></li><li id="ref-buehler-griffin-ross-1994"><span class="ref-auteurs">Buehler, Roger, Griffin, Dale et Ross, Michael</span> (1994). Exploring the “planning fallacy”: Why people underestimate their task completion times. <i>Journal of Personality and Social Psychology</i>, 67(3), 366–381. <a class="externe" rel="noopener" href="https://doi.org/10.1037/0022-3514.67.3.366">doi:10.1037/0022-3514.67.3.366</a></li><li id="ref-savage-2009"><span class="ref-auteurs">Savage, Sam L.</span> (2009). <i>The Flaw of Averages: Why We Underestimate Risk in the Face of Uncertainty</i>. Wiley.</li></ol></section>
+<nav class="suite"><a class="prec" href="../07-biais-cognitifs/ce-qui-tient.html"><span>Précédent</span>Biais cognitifs : ce qui tient, ce qui vacille</a><a class="suiv" href="../09-long-terme/decider-pour-le-long-terme.html"><span>Suivant</span>Décider pour le long terme</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

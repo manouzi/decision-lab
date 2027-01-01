@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effet de levier — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Effet de levier</h1>
+  <p class="chapeau">Le même effort produit des effets très différents selon l’endroit du système où on l’applique.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Un levier permet de soulever une charge lourde avec une force modeste, à condition de
+l’appliquer au bon endroit. Dans un système, c’est pareil : certaines interventions
+changent peu de choses malgré beaucoup d’énergie, d’autres transforment le comportement
+avec un effort limité. Chercher l’<strong>effet de levier</strong>, c’est chercher ces points.</p>
+<p><strong>Au travail.</strong> Un éditeur fictif de logiciel perd des clients. La direction augmente le budget
+publicitaire (un paramètre) : les arrivées montent, les départs aussi. Inès Marchal
+propose plutôt de transmettre chaque semaine aux développeurs les motifs de résiliation
+(un flux d’information qui n’existait pas). Les corrections portent enfin sur ce qui fait
+partir les clients ; le stock de clients se met à croître sans dépense publicitaire
+supplémentaire.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>Donella Meadows a proposé une liste célèbre des « points de levier », les endroits où
+intervenir dans un système, classés du moins au plus puissant <cite class="citation">(<a href="#ref-meadows-1999" title="Meadows — Leverage Points: Places to Intervene in a System">Meadows, 1999</a>)</cite>. En bas de
+l’échelle se trouvent <strong>les paramètres</strong> (les nombres : un taux, une subvention, un
+objectif chiffré) ; c’est là que se concentre l’essentiel de l’attention, pour des
+effets souvent modestes. Plus haut viennent <strong>les délais</strong>, <strong>les boucles de rétroaction</strong>
+et <strong>les flux d’information</strong> (qui voit quoi, et quand). Plus haut encore, <strong>les règles</strong>,
+<strong>les objectifs</strong> du système, et enfin <strong>les paradigmes</strong>, les croyances partagées d’où
+naissent les objectifs. Meadows présente elle-même cette liste comme provisoire et
+remarque que les points de levier sont souvent contre-intuitifs : on les identifie, puis
+on les pousse dans la mauvaise direction.</p>
+<p>Plusieurs raisons expliquent qu’un même effort ait des effets si différents :</p>
+<ul>
+<li><strong>Les stocks et les <a class="terme" href="../18-glossaire/index.html#g-stock-flux" data-def="Un stock est une quantité accumulée (trésorerie, compétences, confiance) ; un flux la fait varier (entrées, sorties). Les stocks donnent aux systèmes leur inertie.">flux</a></strong> : agir sur une fuite (les départs de clients)
+peut valoir plus qu’augmenter une arrivée, parce que l’effet s’accumule dans le stock.</li>
+<li><strong>Les <a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction" data-def="Chaîne causale qui revient à son point de départ. Une boucle amplificatrice ® renforce le changement ; une boucle stabilisatrice (B) le freine vers un but.">boucles</a></strong> : une petite action qui renforce une boucle
+amplificatrice se multiplie avec le temps ; une action contrée par une boucle
+stabilisatrice s’évapore.</li>
+<li><strong>La <a class="terme" href="../18-glossaire/index.html#g-loi-contraintes" data-def="Le débit d’un système est limité par son maillon le plus étroit ; améliorer ailleurs ne change presque rien.">contrainte</a></strong> : améliorer ce qui limite le système a un effet
+direct ; améliorer le reste, aucun.</li>
+</ul>
+<p>Le mot désigne aussi, en finance, l’usage de l’endettement : emprunter pour investir
+amplifie le rendement des fonds propres, <strong>dans les deux sens</strong>. Le principe commun est
+l’amplification ; la leçon commune est qu’un levier amplifie aussi les erreurs.</p>
+<p>En pratique, on peut interpréter la recherche de levier comme une discipline : avant
+d’agir, se demander où l’effet s’accumule, quelles boucles vont renforcer ou annuler
+l’action, et si l’on s’attaque à un paramètre alors qu’une règle ou un objectif est en
+cause. Cette lecture est une grille d’analyse, pas une mesure : le classement de Meadows
+ne dit pas de combien une intervention est plus forte qu’une autre.</p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Théo Brun (fictif) veut moins grignoter. Il essaie la volonté (un effort répété chaque
+soir). Il change ensuite une règle : ne plus acheter de biscuits. L’effort se fait une
+fois par semaine au magasin, au lieu de chaque soir devant le placard.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Le même effort, quatre endroits</h4>
+<p>Une base de clients fictive évolue mois après mois : acquisition, bouche-à-oreille,
+départs, plafond du marché. Vous disposez d’un effort d’amélioration de même taille,
+à appliquer à un seul endroit. Comparez le gain obtenu selon le point d’application,
+puis changez l’horizon : le classement des leviers change-t-il ?</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Une ville fictive veut réduire les embouteillages. Trois propositions :
+(a) baisser le prix du stationnement en périphérie de 10 % ;
+(b) afficher en temps réel les temps de trajet comparés voiture / transports ;
+© changer la règle d’urbanisme qui impose des places de parking à chaque construction.</p>
+<p>Classez ces interventions selon la grille de Meadows et discutez l’effet que chacune
+peut avoir.</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p>(a) est un <strong>paramètre</strong> : facile à mettre en œuvre, effet probablement limité.
+(b) agit sur un <strong>flux d’information</strong> : elle change ce que voient les automobilistes au
+moment de décider ; son effet dépend de l’existence d’alternatives crédibles.
+© change une <strong>règle</strong> : elle modifie à long terme la structure de la ville et les
+choix de transport, avec un effet potentiellement fort mais lent, et des
+<a class="terme" href="../18-glossaire/index.html#g-effets-second-ordre" data-def="Les conséquences des conséquences : ce qui se passe une fois que le système, et les gens qui le composent, ont réagi au premier effet.">effets de second ordre</a> à examiner (report du stationnement dans la rue, par exemple).</p>
+<p>Le classement est une grille d’analyse : il ne garantit pas que © l’emporte dans ce cas
+précis. Il invite surtout à ne pas s’arrêter aux paramètres.</p>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Le classement est qualitatif.</strong> Meadows le présente comme une réflexion ouverte ; il ne permet pas de chiffrer l’effet d’une intervention.</li>
+<li><strong>Les leviers puissants sont difficiles à actionner.</strong> Changer un objectif ou un paradigme se heurte à des résistances fortes ; l’effet théorique n’est pas l’effet obtenu.</li>
+<li><strong>Un levier amplifie dans les deux sens.</strong> Une intervention puissante mal orientée fait beaucoup de dégâts, comme l’endettement amplifie les pertes.</li>
+<li><strong>Le bon point dépend de l’état du système et de l’horizon</strong> : un levier faible à court terme peut dominer à long terme, et inversement.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a> — agir sur ce qui limite</li>
+<li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a> — actions amplifiées ou annulées</li>
+<li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a> — l’effet au-delà du premier ordre</li>
+<li><a href="../06-modeles-mentaux/incitations.html">Incitations</a> — changer les règles du jeu</li>
+<li><a href="../06-modeles-mentaux/complexite.html">Complexité</a> — points d’intervention contre-intuitifs</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-meadows-1999" title="Meadows — Leverage Points: Places to Intervene in a System">Meadows, 1999</a> ; <a href="#ref-meadows-2008" title="Meadows — Thinking in Systems: A Primer">Meadows, 2008</a>)</cite>.</p>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction">Boucle de rétroaction</a> · <a class="terme" href="../18-glossaire/index.html#g-effets-second-ordre">Effets de second ordre</a> · <a class="terme" href="../18-glossaire/index.html#g-loi-contraintes">Loi des contraintes</a> · <a class="terme" href="../18-glossaire/index.html#g-stock-flux">Stock et flux</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-meadows-1999"><span class="ref-auteurs">Meadows, Donella H.</span> (1999). <i>Leverage Points: Places to Intervene in a System</i>. The Sustainability Institute.</li><li id="ref-meadows-2008"><span class="ref-auteurs">Meadows, Donella H.</span> (2008). <i>Thinking in Systems: A Primer</i>. Chelsea Green Publishing.</li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/dependance-chemin.html"><span>Précédent</span>Dépendance au chemin</a><a class="suiv" href="../06-modeles-mentaux/effets-reseau.html"><span>Suivant</span>Effets de réseau</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

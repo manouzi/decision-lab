@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effets de second ordre — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Effets de second ordre</h1>
+  <p class="chapeau">Et ensuite ? Les conséquences des conséquences.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Une action a des effets immédiats, faciles à voir : ce sont les <strong>effets de premier ordre</strong>.
+Puis le monde réagit. Les gens s’adaptent, les prix bougent, les habitudes changent :
+ce sont les <strong>effets de second ordre</strong>. Ils arrivent plus tard, ailleurs, et contredisent
+parfois le premier effet.</p>
+<p><strong>Au travail.</strong> Une entreprise fictive décide de mesurer ses développeurs au nombre de tickets fermés.
+Premier ordre : les tickets se ferment plus vite. Second ordre : les tickets sont découpés
+en petits morceaux, les problèmes difficiles sont évités, et la qualité baisse. Troisième
+ordre : les meilleurs développeurs, lassés, partent. La mesure a transformé le travail
+qu’elle devait observer (voir <a class="terme" href="../18-glossaire/index.html#g-goodhart" data-def="Quand un indicateur devient un objectif, il cesse d’être un bon indicateur : les gens optimisent le chiffre plutôt que ce qu’il mesurait (Strathern, 1997).">loi de Goodhart</a>).</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>Robert Merton a analysé dès 1936 les « conséquences inattendues de l’action délibérée » :
+ignorance, erreur d’analyse, intérêt immédiat qui masque le long terme, ou prophétie qui
+modifie les conditions mêmes qu’elle décrit <cite class="citation">(<a href="#ref-merton-1936" title="Merton — The unanticipated consequences of purposive social action">Merton, 1936</a>)</cite>.</p>
+<p>Les effets de second ordre naissent surtout de trois mécanismes :</p>
+<ul>
+<li><strong>L’adaptation des acteurs.</strong> Les personnes concernées modifient leur comportement en
+réponse à l’action. Une règle change les incitations, et donc les conduites (voir
+<a class="terme" href="../18-glossaire/index.html#g-incitations" data-def="Ce qui rend une conduite plus ou moins avantageuse pour celui qui la choisit : argent, statut, temps, règles. Les gens répondent aux incitations réelles, pas à celles que l’on espérait (Kerr, 1975).">incitations</a>).</li>
+<li><strong>Les boucles de rétroaction.</strong> L’effet revient sur sa cause : si élargir une route réduit
+le temps de trajet, la route devient plus attractive, attire plus de voitures, et la
+congestion revient en partie (voir <a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction" data-def="Chaîne causale qui revient à son point de départ. Une boucle amplificatrice ® renforce le changement ; une boucle stabilisatrice (B) le freine vers un but.">boucle de rétroaction</a>).</li>
+<li><strong>Les délais.</strong> L’effet de second ordre apparaît après un temps, quand on a déjà conclu
+au succès ou à l’échec.</li>
+</ul>
+<p>Le second ordre n’est pas toujours négatif, et il n’est pas toujours plus fort que le
+premier. Le réflexe utile est simplement de poser la question : <em>et ensuite, que feront les
+gens, et le système ?</em></p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Inès (fictive) installe un bloqueur de réseaux sociaux sur son ordinateur. Premier ordre :
+elle y passe moins de temps. Second ordre : elle consulte davantage son téléphone, où rien
+n’est bloqué. Le bon indicateur n’était pas « temps sur l’ordinateur », mais « temps de
+concentration ».</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">La route qui se remplit</h4>
+<p>Un modèle volontairement simple : après l’élargissement, le temps de trajet baisse, puis
+la demande s’ajuste progressivement au temps de trajet. Réglez la capacité ajoutée et la
+sensibilité de la demande, puis observez la trajectoire sur trois ans. Tous les paramètres
+sont des <strong>hypothèses</strong> : le modèle montre un mécanisme, il ne prédit pas une ville réelle.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Une mairie fictive rend les transports en commun gratuits pour réduire la pollution.
+Listez deux effets de premier ordre, puis au moins trois effets de second ordre possibles
+(dont au moins un favorable et un défavorable à l’objectif).</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p><em>Premier ordre</em> : plus de voyageurs dans les transports ; moins de recettes de billetterie.</p>
+<p><em>Second ordre possibles</em> (hypothèses à vérifier, pas certitudes) :</p>
+<ul>
+<li>une partie des nouveaux voyageurs venaient de la marche ou du vélo, pas de la voiture :
+l’effet sur la pollution est plus faible que prévu ;</li>
+<li>la saturation des lignes aux heures de pointe dégrade le service et fait revenir
+certains usagers à la voiture ;</li>
+<li>la perte de recettes réduit les investissements, donc la qualité à long terme ;</li>
+<li>des automobilistes abandonnent leur voiture, le trafic baisse, les bus circulent plus
+vite : boucle favorable.</li>
+</ul>
+<p>L’important n’est pas la liste exacte, mais le réflexe : chaque réponse d’un acteur est
+une nouvelle cause.</p>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>La chaîne diverge vite.</strong> Au-delà du deuxième ou troisième ordre, les effets deviennent très incertains ; les présenter comme des prévisions serait de la fausse précision.</li>
+<li><strong>Risque d’immobilisme.</strong> On peut toujours imaginer un effet pervers. L’argument « cela aura des effets inattendus » ne suffit pas à rejeter une action : il faut en estimer la plausibilité et l’ampleur.</li>
+<li><strong>Ce n’est pas une méthode de calcul</strong>, mais une discipline de questionnement ; la quantification demande un modèle explicite (voir la carte de système du laboratoire).</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a> — le mécanisme du retour</li>
+<li><a href="../06-modeles-mentaux/incitations.html">Incitations</a> — les acteurs s’adaptent</li>
+<li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a> — cas typique</li>
+<li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a> — ce qu’on ne voit pas</li>
+<li><a href="../06-modeles-mentaux/externalites.html">Externalités</a> — effets sur des tiers</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-merton-1936" title="Merton — The unanticipated consequences of purposive social action">Merton, 1936</a> ; <a href="#ref-bastiat-1850" title="Bastiat — Ce qu&#x27;on voit et ce qu&#x27;on ne voit pas">Bastiat, 1850</a> ; <a href="#ref-sterman-2000" title="Sterman — Business Dynamics: Systems Thinking and Modeling for a Complex World">Sterman, 2000</a>)</cite>.</p>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction">Boucle de rétroaction</a> · <a class="terme" href="../18-glossaire/index.html#g-goodhart">Loi de Goodhart</a> · <a class="terme" href="../18-glossaire/index.html#g-incitations">Incitations</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-bastiat-1850"><span class="ref-auteurs">Bastiat, Frédéric</span> (1850). <i>Ce qu’on voit et ce qu’on ne voit pas</i>. Guillaumin.</li><li id="ref-merton-1936"><span class="ref-auteurs">Merton, Robert K.</span> (1936). The unanticipated consequences of purposive social action. <i>American Sociological Review</i>, 1(6), 894–904. <a class="externe" rel="noopener" href="https://doi.org/10.2307/2084615">doi:10.2307/2084615</a></li><li id="ref-sterman-2000"><span class="ref-auteurs">Sterman, John D.</span> (2000). <i>Business Dynamics: Systems Thinking and Modeling for a Complex World</i>. Irwin/McGraw-Hill.</li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/croissance-exponentielle.html"><span>Précédent</span>Croissance exponentielle</a><a class="suiv" href="../06-modeles-mentaux/goodhart.html"><span>Suivant</span>Loi de Goodhart</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>
