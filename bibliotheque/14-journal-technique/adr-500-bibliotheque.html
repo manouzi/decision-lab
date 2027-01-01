@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR 500 — Une bibliothèque statique, générée, lisible hors ligne — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-14" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../14-journal-technique/index.html">14 · Journal des décisions techniques</a></p>
+  <ol class="rail-pages"><li><a href="../14-journal-technique/adr-001-socle-technique.html">ADR 001 — Socle technique : Python pour le calcul, interface sans build</a></li><li><a href="../14-journal-technique/adr-100-science-decision.html">ADR 100 — Science de la décision : méthodes, garde-fous et choix de calcul</a></li><li><a href="../14-journal-technique/adr-200-modele-allocation.html">ADR 200 — Modèle d’allocation du temps : mécanismes explicites, aucune stratégie favorisée</a></li><li><a href="../14-journal-technique/adr-201-nombres-aleatoires-communs.html">ADR 201 — Nombres aléatoires communs et écarts appariés</a></li><li><a href="../14-journal-technique/adr-202-futurs-copule-robustesse.html">ADR 202 — Future Simulator : copule gaussienne, analyseur d’expressions restreint, robustesse par loi de rechange</a></li><li><a href="../14-journal-technique/adr-203-format-experiences.html">ADR 203 — Format commun des expériences du Simulation Playground</a></li><li><a href="../14-journal-technique/adr-300-persistance-sauvegardes.html">ADR 300 — Persistance, sauvegardes, restauration, export</a></li><li><a href="../14-journal-technique/adr-301-protection-locale.html">ADR 301 — Protection du serveur local</a></li><li><a href="../14-journal-technique/adr-302-journal-calibration.html">ADR 302 — Journal des décisions : prévisions explicites, calibration, diagnostic à règles</a></li><li><a href="../14-journal-technique/adr-303-assistance-ia-desactivee.html">ADR 303 — Assistance par IA : interface seulement, désactivée par défaut</a></li><li><a href="../14-journal-technique/adr-304-calculs-bornes.html">ADR 304 — Calculs lourds bornés et mesurés</a></li><li><a href="../14-journal-technique/adr-305-exercices-calibration.html">ADR 305 — Exercices de calibration séparés des décisions réelles</a></li><li><a href="../14-journal-technique/adr-400-direction-artistique.html">ADR 400 — Direction artistique « Carnet-atlas »</a></li><li><a href="../14-journal-technique/adr-401-system-mapper-interface.html">ADR 401 — Interface du System Mapper : symbologie, zoom sémantique, interactions</a></li><li class="courante" aria-current="page"><a href="../14-journal-technique/adr-500-bibliotheque.html">ADR 500 — Une bibliothèque statique, générée, lisible hors ligne</a></li><li><a href="../14-journal-technique/adr-501-modeles-et-critique.html">ADR 501 : fiches de modèles en YAML, source unique de l’atelier et de la bibliothèque</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#contexte">Contexte</a></li><li class="toc-2"><a href="#decision">Décision</a></li><li class="toc-2"><a href="#alternatives-ecartees">Alternatives écartées</a></li><li class="toc-2"><a href="#consequences">Conséquences</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="directeur">
+<header class="ouverture">
+  <p class="surtitre"><a href="../14-journal-technique/index.html">Chapitre 14 · Journal des décisions techniques</a></p>
+  <h1>ADR 500 — Une bibliothèque statique, générée, lisible hors ligne</h1>
+  <p class="chapeau">Pourquoi la documentation est produite par un petit générateur maison à partir de Markdown, sans moteur de site ni étape de construction JavaScript.</p>
+  <p class="meta-page">Lecture 5 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>La bibliothèque est un produit à part entière du laboratoire. Elle doit s’ouvrir sans
+serveur (double-clic sur <code>docs/site/index.html</code>), durer des années sans maintenance et
+refuser les erreurs silencieuses : une référence inconnue ou un lien cassé fait échouer la
+vérification (<code>./dl check</code>).</p>
+</section>
+<h2 id="contexte">Contexte <a class="header-anchor" href="#contexte">§</a></h2>
+<p>Le mandat (§14) demande une bibliothèque HTML locale, magnifique, à trois niveaux de lecture,
+avec des sources vérifiables et la distinction des statuts épistémiques. Cinq rôles y écrivent
+en parallèle. Aucune dépendance réseau n’est admise à l’exécution.</p>
+<h2 id="decision">Décision <a class="header-anchor" href="#decision">§</a></h2>
+<p>Un générateur compact (<code>src/decision_lab/bibliotheque/</code>) fondé sur <strong>markdown-it-py</strong> et
+<strong>mdit-py-plugins</strong>, déjà dépendances du projet :</p>
+<ul>
+<li>blocs <code>:::</code> (extension <em>container</em>) pour les niveaux, les statuts et les blocs pédagogiques ;</li>
+<li>règles en ligne propres pour les citations <code>[@cle]</code> et les renvois au glossaire <code>[[terme]]</code> ;</li>
+<li>pages statiques à <strong>liens relatifs</strong> uniquement, scripts classiques (les modules ES sont
+bloqués en <code>file://</code>), index de recherche livré comme fichier JavaScript plutôt que JSON
+chargé par <code>fetch</code> (refusé en <code>file://</code>) ;</li>
+<li>niveau de lecture appliqué par un attribut sur <code>&lt;html&gt;</code> posé avant le premier rendu et
+mémorisé dans <code>localStorage</code> : pas de clignotement, pas de serveur ;</li>
+<li>formules : petit convertisseur d’un sous-ensemble de LaTeX vers Unicode et HTML, faute de
+moteur TeX vendorisé.</li>
+</ul>
+<h2 id="alternatives-ecartees">Alternatives écartées <a class="header-anchor" href="#alternatives-ecartees">§</a></h2>
+<aside class="statut statut-interpretation" data-statut="interpretation"><div class="statut-etiquette" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</div>
+<ul>
+<li><strong>MkDocs, Sphinx, Hugo</strong> : excellents, mais une dépendance de plus, un thème à contraindre
+pour les trois niveaux et les statuts, et des sorties qui supposent souvent un serveur.</li>
+<li><strong>Rendu dans l’application (Preact)</strong> : la documentation dépendrait de l’application ;
+elle deviendrait illisible si celle-ci ne démarre pas.</li>
+<li><strong>KaTeX ou MathJax vendorisés</strong> : rendu supérieur, mais plusieurs centaines de kilo-octets
+et des polices ; à reconsidérer si les chapitres experts en ont réellement besoin.</li>
+</ul>
+</aside>
+<h2 id="consequences">Conséquences <a class="header-anchor" href="#consequences">§</a></h2>
+<ul>
+<li>Les auteurs écrivent du Markdown presque ordinaire (guide : <code>docs/bibliotheque/GUIDE-AUTEURS.md</code>).</li>
+<li><code>--verifier</code> échoue sur : lien interne ou ancre introuvable, lien absolu, référence ou terme
+inconnu, bloc inconnu ou <code>:::</code> resté dans le texte, YAML illisible, référence sans moyen de
+vérification.</li>
+<li>Les blocs <code>exercice</code>, <code>correction</code>, <code>marge</code>, <code>formule</code> et <code>figure</code> complètent la liste du
+contrat §8 ; ils sont facultatifs.</li>
+<li>La construction vide <code>docs/site/</code> ; elle refuse de vider un dossier qui ne porte pas sa
+marque, pour ne jamais détruire un répertoire passé par erreur en <code>--sortie</code>.</li>
+</ul>
+
+</div>
+
+
+<nav class="suite"><a class="prec" href="../14-journal-technique/adr-401-system-mapper-interface.html"><span>Précédent</span>ADR 401 — Interface du System Mapper : symbologie, zoom sémantique, interactions</a><a class="suiv" href="../14-journal-technique/adr-501-modeles-et-critique.html"><span>Suivant</span>ADR 501 : fiches de modèles en YAML, source unique de l’atelier et de la bibliothèque</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musée des erreurs : les blocs qui se ferment trop tôt — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-15" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../15-musee-des-erreurs/index.html">15 · Musée des erreurs</a></p>
+  <ol class="rail-pages"><li><a href="../15-musee-des-erreurs/modelisation-erreurs.html">Musée des erreurs — modélisation</a></li><li><a href="../15-musee-des-erreurs/directeur-lentilles-orphelines.html">Les lentilles orphelines : six modules excellents, un produit discontinu</a></li><li><a href="../15-musee-des-erreurs/architecture-css-orphelines.html">Musée des erreurs : la règle CSS coupée en deux</a></li><li class="courante" aria-current="page"><a href="../15-musee-des-erreurs/pedagogie-blocs-imbriques.html">Musée des erreurs : les blocs qui se ferment trop tôt</a></li><li><a href="../15-musee-des-erreurs/pedagogie-precision-et-references.html">Musée des erreurs : le chiffre arrondi de travers et la référence de mémoire</a></li><li><a href="../15-musee-des-erreurs/pedagogie-doi-de-memoire.html">Musée des erreurs : le DOI connu de mémoire</a></li></ol>
+  
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="">
+<header class="ouverture">
+  <p class="surtitre"><a href="../15-musee-des-erreurs/index.html">Chapitre 15 · Musée des erreurs</a></p>
+  <h1>Musée des erreurs : les blocs qui se ferment trop tôt</h1>
+  <p class="chapeau">Un bloc « ::: » imbriqué dans un autre du même nombre de deux-points ferme le bloc parent : le texte sort de son niveau sans aucun message.</p>
+  <p class="meta-page">Lecture 5 min · Pédagogie</p>
+</header>
+
+<div class="prose">
+<p><strong>Ce qui s’est passé.</strong> Dans les pages de la bibliothèque, un niveau de lecture
+(<code>::: apprenant</code>) contient souvent un exercice (<code>::: exercice</code>). Écrits tous deux avec trois
+deux-points, le premier <code>:::</code> fermant (celui de l’exercice) fermait en réalité… le niveau.
+La suite de la page sortait du niveau « Apprenant », et un <code>:::</code> orphelin restait affiché
+dans le texte. L’erreur s’est reproduite trois fois, sur trois pages différentes, écrites par
+la même personne qui avait rédigé le guide des auteurs.</p>
+<p><strong>Comment on l’a vu.</strong> La première fois, sur une capture d’écran. Les fois suivantes, grâce
+au vérificateur : après le rendu, il cherche tout <code>:::</code> resté dans le texte (hors code) et
+refuse la construction.</p>
+<p><strong>Ce qu’on a changé.</strong> La règle « bloc parent : au moins un deux-points de plus que ses
+enfants » est dans le guide, et le contrôle est automatique (<code>decision-lab-docs --verifier</code>,
+lancé par <code>check.sh</code>).</p>
+<aside class="statut statut-interpretation" data-statut="interpretation"><div class="statut-etiquette" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</div>
+<p>La leçon générale : une règle que l’on connaît ne protège pas d’une erreur mécanique répétée.
+Un contrôle automatique, si. C’est exactement ce que dit le chapitre sur les biais :
+préférer les dispositifs aux exhortations.</p>
+</aside>
+
+</div>
+
+
+<nav class="suite"><a class="prec" href="../15-musee-des-erreurs/architecture-css-orphelines.html"><span>Précédent</span>Musée des erreurs : la règle CSS coupée en deux</a><a class="suiv" href="../15-musee-des-erreurs/pedagogie-precision-et-references.html"><span>Suivant</span>Musée des erreurs : le chiffre arrondi de travers et la référence de mémoire</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

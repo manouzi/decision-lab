@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passer un module au design system : la recette — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-13" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../13-architecture/index.html">13 · Architecture de Decision Lab</a></p>
+  <ol class="rail-pages"><li><a href="../13-architecture/architecture-exploitation-5-minutes.html">Exploitation en 5 minutes : démarrer, arrêter, sauvegarder, restaurer, exporter</a></li><li><a href="../13-architecture/architecture-vue-ensemble.html">Architecture de Decision Lab : vue d’ensemble</a></li><li><a href="../13-architecture/architecture-journal.html">Le journal des décisions et la calibration</a></li><li class="courante" aria-current="page"><a href="../13-architecture/da-recette-migration.html">Passer un module au design system : la recette</a></li><li><a href="../13-architecture/da-grammaire-futurs.html">Grammaire visuelle des futurs simulés</a></li><li><a href="../13-architecture/da-design-system.html">Le design system « Carnet-atlas »</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#1-trois-gestes-d-abord-dix-minutes">1. Trois gestes d’abord (dix minutes)</a></li><li class="toc-2"><a href="#2-table-de-correspondance">2. Table de correspondance</a></li><li class="toc-2"><a href="#3-dates-et-nombres-en-francais">3. Dates et nombres en français</a></li><li class="toc-2"><a href="#4-exemple-avant-apres-liste-du-studio">4. Exemple avant / après (liste du Studio)</a></li><li class="toc-2"><a href="#5-controle-avant-de-signaler">5. Contrôle avant de signaler</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../13-architecture/index.html">Chapitre 13 · Architecture de Decision Lab</a></p>
+  <h1>Passer un module au design system : la recette</h1>
+  <p class="chapeau">Table de correspondance, exemple avant/après et pièges, pour aligner un module existant sur Carnet-atlas en une séance.</p>
+  <p class="meta-page">Lecture 5 min · Direction artistique <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Un module qui n’utilise pas le design system se voit tout de suite : autre police, autres
+boutons, dates brutes, et un thème sombre qui casse. Cette recette permet de migrer un module
+en une séance, sans toucher à sa logique : on remplace des éléments de présentation par des
+composants de <code>@ui/composants.js</code> et des classes de <code>composants.css</code>.</p>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="1-trois-gestes-d-abord-dix-minutes">1. Trois gestes d’abord (dix minutes) <a class="header-anchor" href="#1-trois-gestes-d-abord-dix-minutes">§</a></h2>
+<ol>
+<li><strong>Supprimer les redéfinitions de jetons</strong> dans la feuille du module : pas de <code>--serie-*</code>,
+pas de variables de repli (<code>var(--encre, #1d1c1a)</code> devient <code>var(--encre)</code>). Les jetons existent,
+et la palette des séries a été validée pour le daltonisme dans les deux thèmes : la redéfinir
+annule cette vérification.</li>
+<li><strong>Police</strong> : l’interface (boutons, champs, tableaux, onglets) est en <code>var(--police-ui)</code>.
+Le serif (<code>--police-texte</code>, <code>--police-titre</code>) est réservé aux titres et à la prose.
+Retirer <code>font-family: var(--police-texte)</code> du conteneur racine du module.</li>
+<li><strong>Six séries, pas huit</strong> : <code>couleurSerie(k)</code> de <code>@ui/graphiques.js</code> renvoie <code>var(--serie-1…6)</code>.
+Au-delà de six options, regrouper ou passer en petits multiples.</li>
+</ol>
+<h2 id="2-table-de-correspondance">2. Table de correspondance <a class="header-anchor" href="#2-table-de-correspondance">§</a></h2>
+<table>
+<thead>
+<tr>
+<th>Élément actuel</th>
+<th>Remplacer par</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;div class=&quot;module&quot;&gt;</code> + <code>&lt;h1&gt;</code> + <code>&lt;p class=&quot;sous-titre&quot;&gt;</code></td>
+<td><code>&lt;${Page} largeur=&quot;large&quot;&gt;</code> + <code>&lt;${EnTete} surtitre=&quot;Atelier · Nom&quot; titre=&quot;…&quot; chapeau=&quot;…&quot; actions=${…} /&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;button class=&quot;s-bouton principal&quot;&gt;</code></td>
+<td><code>&lt;${Bouton} surClic=${…}&gt;</code> (principal par défaut)</td>
+</tr>
+<tr>
+<td><code>&lt;button class=&quot;s-bouton&quot;&gt;</code></td>
+<td><code>&lt;${Bouton} variante=&quot;secondaire&quot;&gt;</code> ; dans un tableau : <code>petit</code></td>
+</tr>
+<tr>
+<td>bouton « retirer », « × », « + ajouter »</td>
+<td><code>&lt;${Bouton} variante=&quot;discret&quot; petit&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;div class=&quot;s-panneau&quot;&gt;&lt;h2&gt;Titre&lt;/h2&gt;…</code></td>
+<td><code>&lt;${Panneau} titre=&quot;Titre&quot; meta=&quot;…&quot;&gt;…&lt;/${Panneau}&gt;</code></td>
+</tr>
+<tr>
+<td>grille de panneaux <code>.s-grille</code></td>
+<td><code>&lt;div class=&quot;dl-grille&quot;&gt;</code> (colonnes ≥ 320 px, hauteurs indépendantes)</td>
+</tr>
+<tr>
+<td>onglets maison <code>[[id, lib]]</code></td>
+<td><code>&lt;${Onglets} onglets=${L.map(([id, libelle]) =&gt; ({ id, libelle }))} actif=${a} surChangement=${choisir} /&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;label class=&quot;s-champ&quot;&gt;&lt;span&gt;Lib&lt;/span&gt;&lt;input&gt;</code></td>
+<td><code>&lt;${ChampTexte} libelle=&quot;Lib&quot; valeur=${v} surChangement=${f} aide=&quot;…&quot; /&gt;</code> (<code>multiligne</code> pour un textarea)</td>
+</tr>
+<tr>
+<td><code>&lt;select&gt;</code> dans un formulaire</td>
+<td><code>&lt;${Selecteur} libelle=&quot;…&quot; valeur=${v} options=${[{ valeur, libelle }]} surChangement=${f} /&gt;</code></td>
+</tr>
+<tr>
+<td>input ou select dans une cellule de tableau</td>
+<td>garder l’élément natif, ajouter <code>class=&quot;dl-saisie&quot;</code></td>
+</tr>
+<tr>
+<td><code>&lt;details class=&quot;s-hyp&quot;&gt;</code> (hypothèses, limites, graine)</td>
+<td><code>&lt;${BlocHypotheses} reponse=${r} /&gt;</code> : enveloppe CONTRATS §2 complète, maillon faible inclus</td>
+</tr>
+<tr>
+<td><code>&lt;div class=&quot;s-avert&quot;&gt;</code></td>
+<td><code>&lt;${Note} type=&quot;attention&quot;&gt;…&lt;/${Note}&gt;</code></td>
+</tr>
+<tr>
+<td>texte d’aide <code>.s-petit</code></td>
+<td><code>class=&quot;meta&quot;</code></td>
+</tr>
+<tr>
+<td>pastille <code>.s-pastille</code>, « mois 12 »</td>
+<td><code>class=&quot;meta&quot;</code> en ligne, ou <code>&lt;span class=&quot;chiffre&quot;&gt;</code> pour un nombre</td>
+</tr>
+<tr>
+<td>statut épistémique coloré maison</td>
+<td><code>&lt;${BadgeStatut} statut=&quot;hypothese&quot; confiance=&quot;moyenne&quot; compact /&gt;</code></td>
+</tr>
+<tr>
+<td>nombre avec intervalle</td>
+<td><code>&lt;${Chiffre} libelle=&quot;…&quot; valeur=${m} bas=${p10} haut=${p90} unite=&quot;h&quot; /&gt;</code></td>
+</tr>
+<tr>
+<td>tableau <code>.s-table</code></td>
+<td><code>&lt;table&gt;</code> nu (base.css le met en forme) ; <code>class=&quot;n&quot;</code> devient <code>class=&quot;chiffre&quot;</code> sur les cellules numériques</td>
+</tr>
+<tr>
+<td>graphe D3 maison</td>
+<td><code>histogramme</code>, <code>courbes</code>, <code>bandes</code>, <code>tornade</code>, <code>nuage</code>, <code>repartition</code> de <code>@ui/graphiques.js</code> (signature <code>(el, donnees, options) → { maj, detruire }</code>)</td>
+</tr>
+<tr>
+<td>prédiction avant résultat</td>
+<td><code>&lt;${Prediction} question=&quot;…&quot; min max unite surPrediction valeurReelle /&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-dates-et-nombres-en-francais">3. Dates et nombres en français <a class="header-anchor" href="#3-dates-et-nombres-en-francais">§</a></h2>
+<pre><code class="language-js">const date = (iso) =&gt; new Date(iso).toLocaleDateString(&quot;fr-FR&quot;, { day: &quot;numeric&quot;, month: &quot;short&quot;, year: &quot;numeric&quot; });
+// « 1 janv. 2027 » ; jamais l'ISO brut « 2027-01-01T00:30:54+00:00 » (sauf colonne triée d'un tableau, en .chiffre)
+import { formatNombre } from &quot;@ui/graphiques.js&quot;; // précision adaptative, espace fine des milliers
+</code></pre>
+<h2 id="4-exemple-avant-apres-liste-du-studio">4. Exemple avant / après (liste du Studio) <a class="header-anchor" href="#4-exemple-avant-apres-liste-du-studio">§</a></h2>
+<p>Avant :</p>
+<pre><code class="language-js">html`&lt;div class=&quot;studio&quot;&gt;
+  &lt;h1&gt;Decision Studio&lt;/h1&gt;
+  &lt;p class=&quot;s-sous-titre&quot;&gt;Structurer une décision…&lt;/p&gt;
+  &lt;div class=&quot;s-barre&quot;&gt;&lt;button class=&quot;s-bouton principal&quot; onClick=${nouvelle}&gt;Nouvelle décision&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;s-grille&quot;&gt;
+    &lt;div class=&quot;s-panneau&quot;&gt;&lt;h2 style=&quot;margin-top:0&quot;&gt;Décisions enregistrées&lt;/h2&gt;
+      &lt;ul&gt;${docs.map((x) =&gt; html`&lt;li&gt;&lt;a href=${&quot;#/studio/&quot; + x.id}&gt;${x.contenu.titre}&lt;/a&gt;
+        &lt;span class=&quot;s-petit&quot;&gt; · révision ${x.revision} · ${x.modifie}&lt;/span&gt;&lt;/li&gt;`)}&lt;/ul&gt;&lt;/div&gt;
+  &lt;/div&gt;&lt;/div&gt;`
+</code></pre>
+<p>Après :</p>
+<pre><code class="language-js">import { html, Page, EnTete, Panneau, Bouton } from &quot;@ui/composants.js&quot;;
+html`&lt;${Page} largeur=&quot;large&quot;&gt;
+  &lt;${EnTete} surtitre=&quot;Atelier · Decision Studio&quot; titre=&quot;Structurer une décision&quot;
+    chapeau=&quot;Regarder une décision avec plusieurs méthodes, et voir ce qui devrait changer pour que vous choisissiez autrement.&quot;
+    actions=${html`&lt;${Bouton} surClic=${nouvelle}&gt;Nouvelle décision&lt;/${Bouton}&gt;`} /&gt;
+  &lt;div class=&quot;studio-colonnes&quot;&gt;
+    &lt;${Panneau} titre=&quot;Décisions enregistrées&quot; meta=${docs.length + &quot; au total&quot;}&gt;
+      &lt;ul class=&quot;studio-liste&quot;&gt;${docs.map((x) =&gt; html`&lt;li&gt;
+        &lt;a href=${&quot;#/studio/&quot; + x.id}&gt;${x.contenu.titre}&lt;/a&gt;
+        &lt;span class=&quot;meta&quot;&gt;${date(x.modifie)} · révision ${x.revision}&lt;/span&gt;&lt;/li&gt;`)}&lt;/ul&gt;
+    &lt;/${Panneau}&gt;
+  &lt;/div&gt;
+&lt;/${Page}&gt;`
+// CSS du module : .studio-liste { list-style: none; padding: 0; } .studio-liste li { padding: var(--e-3) 0; border-bottom: 1px solid var(--trait); display: grid; gap: 2px; }
+// .studio-liste a { font-family: var(--police-titre); font-size: var(--taille-3); color: var(--encre); text-decoration: none; }
+</code></pre>
+<h2 id="5-controle-avant-de-signaler">5. Contrôle avant de signaler <a class="header-anchor" href="#5-controle-avant-de-signaler">§</a></h2>
+<ul>
+<li><code>grep -n &quot;#[0-9a-fA-F]\{3,6\}\|font-family: [A-Z\&quot;']&quot; web/modules/&lt;module&gt;/*.css</code> ne renvoie rien.</li>
+<li>Capture à 1440 et à 1024, en clair <strong>et</strong> en sombre (<code>localStorage.setItem(&quot;dl-theme&quot;, &quot;sombre&quot;)</code>) :
+aucun texte illisible, aucun fond blanc résiduel.</li>
+<li>Les classes propres au module sont préfixées par son identifiant (<code>studio-</code>, <code>strategie-</code>) ;
+<code>dl-*</code> est réservé au design system.</li>
+</ul>
+</section>
+
+</div>
+
+
+<nav class="suite"><a class="prec" href="../13-architecture/architecture-journal.html"><span>Précédent</span>Le journal des décisions et la calibration</a><a class="suiv" href="../13-architecture/da-grammaire-futurs.html"><span>Suivant</span>Grammaire visuelle des futurs simulés</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

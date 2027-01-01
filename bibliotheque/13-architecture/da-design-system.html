@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le design system « Carnet-atlas » — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-13" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../13-architecture/index.html">13 · Architecture de Decision Lab</a></p>
+  <ol class="rail-pages"><li><a href="../13-architecture/architecture-exploitation-5-minutes.html">Exploitation en 5 minutes : démarrer, arrêter, sauvegarder, restaurer, exporter</a></li><li><a href="../13-architecture/architecture-vue-ensemble.html">Architecture de Decision Lab : vue d’ensemble</a></li><li><a href="../13-architecture/architecture-journal.html">Le journal des décisions et la calibration</a></li><li><a href="../13-architecture/da-recette-migration.html">Passer un module au design system : la recette</a></li><li><a href="../13-architecture/da-grammaire-futurs.html">Grammaire visuelle des futurs simulés</a></li><li class="courante" aria-current="page"><a href="../13-architecture/da-design-system.html">Le design system « Carnet-atlas »</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#pourquoi-un-design-system">Pourquoi un design system ?</a></li><li class="toc-2"><a href="#les-trois-voix-typographiques">Les trois voix typographiques</a></li><li class="toc-2"><a href="#lire-un-statut">Lire un statut</a></li><li class="toc-2"><a href="#mode-d-emploi-pour-les-modules">Mode d’emploi pour les modules</a></li><li class="toc-2"><a href="#accessibilite-verifiee">Accessibilité vérifiée</a></li><li class="toc-2"><a href="#coquille-accueil-et-system-mapper">Coquille, accueil et System Mapper</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../13-architecture/index.html">Chapitre 13 · Architecture de Decision Lab</a></p>
+  <h1>Le design system « Carnet-atlas »</h1>
+  <p class="chapeau">Jetons, composants et graphiques partagés : comment donner à chaque écran la même clarté calme.</p>
+  <p class="meta-page">Lecture 15 min · Direction artistique <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p><strong>En une minute.</strong> Toute l’interface partage une même grammaire visuelle : papier chaud,
+encre sombre, serif pour la réflexion, sans pour les commandes, mono pour les chiffres.
+L’incertitude a toujours une <em>forme</em> (glyphe, trait plein ou pointillé), pas seulement une
+couleur. Aucune couleur ne désigne une « bonne » option. La vitrine vivante est à
+l’adresse <code>#/design</code> de l’application ; le choix de la direction est justifié dans
+l’ADR 400.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="pourquoi-un-design-system">Pourquoi un design system ? <a class="header-anchor" href="#pourquoi-un-design-system">§</a></h2>
+<p>Un design system est un vocabulaire commun : des <strong>jetons</strong> (couleurs, tailles, espaces,
+durées nommés), des <strong>composants</strong> (boutons, champs, badges) et des <strong>règles d’usage</strong>.
+Il évite que chaque écran réinvente ses couleurs et rend l’application prévisible : un
+pointillé veut dire « incertain » partout, un surtitre brique annonce toujours une section.</p>
+<h2 id="les-trois-voix-typographiques">Les trois voix typographiques <a class="header-anchor" href="#les-trois-voix-typographiques">§</a></h2>
+<table>
+<thead>
+<tr>
+<th>Voix</th>
+<th>Police</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Penser</td>
+<td>Newsreader (serif)</td>
+<td>titres, descriptions, hypothèses, journal (classe <code>.prose</code>)</td>
+</tr>
+<tr>
+<td>Agir</td>
+<td>IBM Plex Sans</td>
+<td>libellés, boutons, menus, champs</td>
+</tr>
+<tr>
+<td>Compter</td>
+<td>IBM Plex Mono</td>
+<td>nombres, graines, quantiles (classe <code>.chiffre</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lire-un-statut">Lire un statut <a class="header-anchor" href="#lire-un-statut">§</a></h2>
+<table>
+<thead>
+<tr>
+<th>Statut</th>
+<th>Glyphe</th>
+<th>Trait (liens, bordures)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fait établi</td>
+<td>■ carré plein</td>
+<td>plein</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td>● rond plein</td>
+<td>plein, fin</td>
+</tr>
+<tr>
+<td>Hypothèse</td>
+<td>◇ losange</td>
+<td>tireté</td>
+</tr>
+<tr>
+<td>Intuition</td>
+<td>○ rond pointillé</td>
+<td>pointillé</td>
+</tr>
+<tr>
+<td>Relation démontrée</td>
+<td>—</td>
+<td>plein épais</td>
+</tr>
+<tr>
+<td>Relation incertaine</td>
+<td>—</td>
+<td>tireté fin</td>
+</tr>
+</tbody>
+</table>
+</section>
+<aside class="bloc bloc-attention"><div class="bloc-etiquette">Attention</div>
+<p>Un lien dessiné sur une carte n’est jamais une preuve de causalité. Le trait exprime le
+degré d’étaiement déclaré par l’utilisateur, pas une vérité.</p>
+</aside>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="mode-d-emploi-pour-les-modules">Mode d’emploi pour les modules <a class="header-anchor" href="#mode-d-emploi-pour-les-modules">§</a></h2>
+<p>Fichiers (propriété : direction artistique) :</p>
+<ul>
+<li><code>web/design/jetons.css</code> — variables CSS ; noms réservés par CONTRATS §7, plus
+<code>--police-ui</code>, <code>--taille-0…6</code>, <code>--mesure</code>, <code>--serie-1…6</code>, <code>--sequentiel</code>, <code>--trait-*</code>
+(motifs de tirets par statut), <code>--accent-doux</code>, <code>--trait-fort</code>, <code>--courbe</code>.</li>
+<li><code>web/design/base.css</code> — typographie, <code>.prose</code>, <code>.chapeau</code>, <code>.surtitre</code>, <code>.meta</code>,
+<code>.chiffre</code>, tableaux, focus.</li>
+<li><code>web/design/composants.css</code> — styles <code>dl-*</code> des composants et de la coquille.</li>
+<li><code>web/ui/composants.js</code> — <code>html</code>, <code>Page</code>, <code>EnTete</code>, <code>Panneau</code>, <code>Curseur</code>, <code>ChampTexte</code>,
+<code>Selecteur</code>, <code>Onglets</code>, <code>BadgeStatut</code>, <code>GlypheStatut</code>, <code>LegendeStatuts</code>,
+<code>BlocHypotheses</code>, <code>Prediction</code>, <code>Bouton</code>, <code>Note</code>, <code>RappelCausalite</code>, <code>Chiffre</code>,
+<code>STATUTS</code>, <code>couleurStatut</code>, <code>appliquerTheme</code>.</li>
+<li><code>web/ui/graphiques.js</code> — <code>histogramme</code>, <code>courbes</code>, <code>bandes</code>, <code>tornade</code>, <code>nuage</code>,
+<code>repartition</code>, toutes <code>(el, donnees, options) → {maj, detruire}</code> ; <code>couleurSerie(i)</code>,
+<code>formatNombre(v)</code>.</li>
+</ul>
+<pre><code class="language-js">import { html, Page, EnTete, Panneau, Curseur, BlocHypotheses } from &quot;@ui/composants.js&quot;;
+import { histogramme } from &quot;@ui/graphiques.js&quot;;
+</code></pre>
+<p>Conventions :</p>
+<ul>
+<li><code>BlocHypotheses</code> accepte directement l’enveloppe de réponse de CONTRATS §2
+(<code>reponse=${r}</code>) et affiche maillon faible, graine et tirages.</li>
+<li>Les graphiques lisent les couleurs par variables CSS : le thème sombre s’applique sans
+recalcul. Chacun offre une bulle au survol et un tableau des données (accessibilité).</li>
+<li>Précision adaptative des nombres (<code>formatNombre</code>) : 212 et non 212,41 — pas de fausse
+précision.</li>
+<li>Les séries gardent leur couleur selon leur <strong>position de saisie</strong>, jamais selon leur rang.</li>
+<li><code>Prediction</code> masque son contenu (<code>children</code>) tant que l’utilisateur ne s’est pas engagé.</li>
+<li>Styles propres à un module : classes préfixées par l’identifiant du module ; le préfixe
+<code>dl-</code> est réservé.</li>
+</ul>
+<h2 id="accessibilite-verifiee">Accessibilité vérifiée <a class="header-anchor" href="#accessibilite-verifiee">§</a></h2>
+<p>Contrastes WCAG ≥ 4,5:1 pour tous les textes, dans les deux thèmes. Palette des séries
+contrôlée par simulation de daltonisme (voir ADR 400). <code>prefers-reduced-motion</code> ramène
+les durées à zéro. Focus visible en encre bleue sur tous les éléments interactifs.</p>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="coquille-accueil-et-system-mapper">Coquille, accueil et System Mapper <a class="header-anchor" href="#coquille-accueil-et-system-mapper">§</a></h2>
+<ul>
+<li><strong>Coquille</strong> (<code>web/app.js</code>) : barre de navigation construite à partir des manifestes
+(<code>famille</code> : atelier, experience, bibliotheque ; <code>coquille</code> pour les modules hors menu),
+bascule de thème mémorisée localement, transition d’entrée de 240 ms, annulation des
+navigations concurrentes.</li>
+<li><strong>Accueil</strong> (<code>#/accueil</code>) : poser une question (crée un dossier), reprendre un dossier,
+prochaine réévaluation (champ <code>prochaine_reevaluation</code> de <code>GET /api/dossiers</code>), une
+expérience de cinq minutes (rotation quotidienne déterministe), table des matières.</li>
+<li><strong>System Mapper</strong> (<code>#/carte</code>) : voir l’ADR 401. Composant réutilisable :
+<code>monterCarte(el, carte, {lectureSeule, surSelection, surChangement})</code> dans
+<code>@modules/carte/vue-carte.js</code>, qui renvoie <code>{maj, analyse, selectionner, ajuster, focaliser, detruire…}</code>.</li>
+</ul>
+</section>
+
+</div>
+
+
+<nav class="suite"><a class="prec" href="../13-architecture/da-grammaire-futurs.html"><span>Précédent</span>Grammaire visuelle des futurs simulés</a><a class="suiv" href="../14-journal-technique/adr-001-socle-technique.html"><span>Suivant</span>ADR 001 — Socle technique : Python pour le calcul, interface sans build</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* Decision Lab — jetons du design system v1 « Carnet-atlas ».
+   Propriété : direction artistique. Noms réservés : CONTRATS §7 (ne pas renommer).
+   Thème clair par défaut ; thème sombre par <html data-theme="sombre">.
+   Contrastes vérifiés (WCAG) : textes ≥ 4,5:1 sur --fond et --surface, dans les deux thèmes.
+   Séries de graphiques : palette validée (daltonisme : deutéranopie, protanopie,
+   tritanopie) ; toujours doublée d'une étiquette directe ou d'un motif. */
+@import url("./polices.css");
+
+:root {
+  color-scheme: light;
+
+  /* Papier et encre */
+  --fond: #f4f0e6;          /* papier du carnet */
+  --surface: #fbf8f1;       /* feuille posée dessus */
+  --surface-2: #ece6d8;     /* zone en retrait, champs, rails */
+  --encre: #22201c;         /* texte principal (14:1) */
+  --encre-2: #575148;       /* texte secondaire (6,9:1) */
+  --encre-3: #716a5e;       /* légendes, métadonnées (4,7:1) */
+  --trait: #d9d1c0;         /* filets, bordures */
+  --trait-fort: #22201c;    /* filet de structure (cartouche, axes) */
+
+  /* Accents : l'encre bleue marque l'interaction ; la brique annote. */
+  --accent: #2d4f73;        /* encre bleue : liens, focus, actions */
+  --accent-2: #93452f;      /* brique : annotations, polarité, repères */
+  --accent-doux: #e3e8ee;   /* fond de sélection */
+  --positif: #2f6b4f;       /* effet « même sens », gain — jamais « meilleure option » */
+  --negatif: #93452f;       /* effet « sens opposé », perte */
+  --alerte: #8a5a00;        /* avertissement */
+
+  /* Statuts épistémiques : teinte + glyphe + trait (jamais la couleur seule).
+     fait ■ plein · observation ● · hypothese ◇ tireté · intuition ○ pointillé
+     liens : demontre trait plein épais · incertain tireté fin */
+  --st-fait: #1f3a56;
+  --st-observation: #2f6f84;
+  --st-hypothese: #8a5a00;
+  --st-intuition: #8b3f6b;
+  --st-demontre: #22201c;
+  --st-incertain: #6b6459;
+  --trait-fait: none;
+  --trait-observation: none;
+  --trait-hypothese: 6 4;
+  --trait-intuition: 1.5 4;
+  --trait-demontre: none;
+  --trait-incertain: 6 5;
+  --epaisseur-demontre: 2.6px;
+  --epaisseur-incertain: 1.4px;
+
+  /* Séries de graphiques (ordre fixe, jamais selon le rang) */
+  --serie-1: #2e6fb5;
+  --serie-2: #d0742a;
+  --serie-3: #8a5cc0;
+  --serie-4: #0f8058;
+  --serie-5: #a07c10;
+  --serie-6: #c0436e;
+  --sequentiel: #2d4f73;    /* une teinte, du clair au foncé via opacité */
+  --neutre-graphe: #a39b8c; /* « autres », médiane de divergence */
+
+  /* Polices */
+  --police-texte: "Newsreader", "Iowan Old Style", Georgia, serif;   /* lecture */
+  --police-titre: "Newsreader", "Iowan Old Style", Georgia, serif;   /* titres */
+  --police-ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;   /* interface */
+  --police-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace; /* chiffres */
+
+  /* Échelle typographique (rapport ≈ 1,2) */
+  --taille-0: 12px;   /* métadonnées */
+  --taille-1: 13.5px; /* légendes */
+  --taille-2: 15px;   /* interface */
+  --taille-3: 18px;   /* lecture */
+  --taille-4: 22px;   /* chapeau, h3 */
+  --taille-5: 30px;   /* h2 */
+  --taille-6: 42px;   /* h1 */
+  --interligne: 1.55;
+  --mesure: 66ch;     /* largeur de lecture confortable */
+
+  /* Espaces (base 4 px) */
+  --e-1: 4px;  --e-2: 8px;  --e-3: 12px; --e-4: 16px;
+  --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 72px;
+
+  /* Rayons : presque droits, le carnet n'est pas une application mobile */
+  --r-1: 3px;
+  --r-2: 6px;
+
+  /* Profondeur : ombres courtes et chaudes, pas de flou spectaculaire */
+  --ombre-1: 0 1px 0 rgba(34, 32, 28, .06), 0 1px 3px rgba(34, 32, 28, .06);
+  --ombre-2: 0 2px 4px rgba(34, 32, 28, .06), 0 12px 32px -8px rgba(34, 32, 28, .18);
+
+  /* Durées : les transitions aident à suivre, jamais à décorer */
+  --t-court: 120ms;
+  --t-moyen: 240ms;
+  --courbe: cubic-bezier(.2, .7, .2, 1);
+
+  --hauteur-barre: 52px;
+}
+
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+  --fond: #16181b;
+  --surface: #1e2125;
+  --surface-2: #272b30;
+  --encre: #ece7dc;
+  --encre-2: #bdb6a8;
+  --encre-3: #9a9385;
+  --trait: #363b42;
+  --trait-fort: #ece7dc;
+  --accent: #8fb3d9;
+  --accent-2: #e0a088;
+  --accent-doux: #243241;
+  --positif: #8cc4a4;
+  --negatif: #e0a088;
+  --alerte: #e0b860;
+  --st-fait: #a9c4e0;
+  --st-observation: #8cc7d6;
+  --st-hypothese: #e0b860;
+  --st-intuition: #e0a3c6;
+  --st-demontre: #ece7dc;
+  --st-incertain: #a8a193;
+  --serie-1: #5b93d6;
+  --serie-2: #d9853f;
+  --serie-3: #a07ed6;
+  --serie-4: #2fa070;
+  --serie-5: #b8922a;
+  --serie-6: #d6638c;
+  --sequentiel: #8fb3d9;
+  --neutre-graphe: #6f6a60;
+  --ombre-1: 0 1px 0 rgba(0, 0, 0, .3);
+  --ombre-2: 0 12px 32px -8px rgba(0, 0, 0, .6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-court: 0ms; --t-moyen: 0ms; }
+}

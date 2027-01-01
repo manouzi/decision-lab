@@ -1,0 +1,41 @@
+/* Polices locales sous licence SIL OFL 1.1 (voir polices/LICENSE-*.txt).
+   Source : paquets @fontsource sur registry.npmjs.org, sous-ensemble « latin »
+   (couvre le français, y compris œ, « », ’, —). Aucun chargement réseau. */
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("./polices/newsreader-latin-standard-normal.woff2") format("woff2-variations"),
+       url("./polices/newsreader-latin-standard-normal.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("./polices/newsreader-latin-standard-italic.woff2") format("woff2-variations"),
+       url("./polices/newsreader-latin-standard-italic.woff2") format("woff2");
+  font-weight: 200 800; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("./polices/fraunces-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("./polices/ibm-plex-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("./polices/ibm-plex-sans-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./polices/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./polices/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}

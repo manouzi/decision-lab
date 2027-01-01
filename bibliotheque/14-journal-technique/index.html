@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal des décisions techniques — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-chapitre ch-14" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../14-journal-technique/index.html">14 · Journal des décisions techniques</a></p>
+  <ol class="rail-pages"><li><a href="../14-journal-technique/adr-001-socle-technique.html">ADR 001 — Socle technique : Python pour le calcul, interface sans build</a></li><li><a href="../14-journal-technique/adr-100-science-decision.html">ADR 100 — Science de la décision : méthodes, garde-fous et choix de calcul</a></li><li><a href="../14-journal-technique/adr-200-modele-allocation.html">ADR 200 — Modèle d’allocation du temps : mécanismes explicites, aucune stratégie favorisée</a></li><li><a href="../14-journal-technique/adr-201-nombres-aleatoires-communs.html">ADR 201 — Nombres aléatoires communs et écarts appariés</a></li><li><a href="../14-journal-technique/adr-202-futurs-copule-robustesse.html">ADR 202 — Future Simulator : copule gaussienne, analyseur d’expressions restreint, robustesse par loi de rechange</a></li><li><a href="../14-journal-technique/adr-203-format-experiences.html">ADR 203 — Format commun des expériences du Simulation Playground</a></li><li><a href="../14-journal-technique/adr-300-persistance-sauvegardes.html">ADR 300 — Persistance, sauvegardes, restauration, export</a></li><li><a href="../14-journal-technique/adr-301-protection-locale.html">ADR 301 — Protection du serveur local</a></li><li><a href="../14-journal-technique/adr-302-journal-calibration.html">ADR 302 — Journal des décisions : prévisions explicites, calibration, diagnostic à règles</a></li><li><a href="../14-journal-technique/adr-303-assistance-ia-desactivee.html">ADR 303 — Assistance par IA : interface seulement, désactivée par défaut</a></li><li><a href="../14-journal-technique/adr-304-calculs-bornes.html">ADR 304 — Calculs lourds bornés et mesurés</a></li><li><a href="../14-journal-technique/adr-305-exercices-calibration.html">ADR 305 — Exercices de calibration séparés des décisions réelles</a></li><li><a href="../14-journal-technique/adr-400-direction-artistique.html">ADR 400 — Direction artistique « Carnet-atlas »</a></li><li><a href="../14-journal-technique/adr-401-system-mapper-interface.html">ADR 401 — Interface du System Mapper : symbologie, zoom sémantique, interactions</a></li><li><a href="../14-journal-technique/adr-500-bibliotheque.html">ADR 500 — Une bibliothèque statique, générée, lisible hors ligne</a></li><li><a href="../14-journal-technique/adr-501-modeles-et-critique.html">ADR 501 : fiches de modèles en YAML, source unique de l’atelier et de la bibliothèque</a></li></ol>
+  
+</aside>
+<main id="contenu">
+<article class="chapitre">
+<header class="ouverture">
+  <p class="surtitre">Chapitre 14</p>
+  <h1>Journal des décisions techniques</h1>
+  <p class="chapeau">Les décisions d’architecture (ADR), leur contexte, leurs alternatives et leurs conséquences.</p>
+</header>
+
+<ol class="liste-pages"><li><a href="adr-001-socle-technique.html"><span class="pg-titre">ADR 001 — Socle technique : Python pour le calcul, interface sans build</span>
+  <span class="pg-resume">Pourquoi FastAPI + NumPy + SQLite et une interface Preact/D3 en modules natifs.</span>
+  <span class="meta">5 min · Directeur</span></a></li><li><a href="adr-100-science-decision.html"><span class="pg-titre">ADR 100 — Science de la décision : méthodes, garde-fous et choix de calcul</span>
+  <span class="pg-resume">Pourquoi le Decision Studio juxtapose plusieurs méthodes, comment il protège les critères qualitatifs, et quelles erreurs ont été corrigées en route.</span>
+  <span class="meta">5 min · Décision</span></a></li><li><a href="adr-200-modele-allocation.html"><span class="pg-titre">ADR 200 — Modèle d’allocation du temps : mécanismes explicites, aucune stratégie favorisée</span>
+  <span class="pg-resume">Cinq stratégies simulées semaine par semaine sur des futurs communs ; cas limites et balayage pour montrer où chacune gagne.</span>
+  <span class="meta">5 min · Modélisation</span></a></li><li><a href="adr-201-nombres-aleatoires-communs.html"><span class="pg-titre">ADR 201 — Nombres aléatoires communs et écarts appariés</span>
+  <span class="pg-resume">Toutes les stratégies affrontent les mêmes futurs ; on compare des différences appariées avec leur erreur type.</span>
+  <span class="meta">5 min · Modélisation</span></a></li><li><a href="adr-202-futurs-copule-robustesse.html"><span class="pg-titre">ADR 202 — Future Simulator : copule gaussienne, analyseur d’expressions restreint, robustesse par loi de rechange</span>
+  <span class="pg-resume">Corrélations en rangs, formules sans exécution de code arbitraire, et une mesure de ce que devient la probabilité si une hypothèse est fausse.</span>
+  <span class="meta">5 min · Modélisation</span></a></li><li><a href="adr-203-format-experiences.html"><span class="pg-titre">ADR 203 — Format commun des expériences du Simulation Playground</span>
+  <span class="pg-resume">Une fiche déclarative et une fonction simuler(p, graine) ; l’interface générique fait le reste.</span>
+  <span class="meta">5 min · Modélisation</span></a></li><li><a href="adr-300-persistance-sauvegardes.html"><span class="pg-titre">ADR 300 — Persistance, sauvegardes, restauration, export</span>
+  <span class="pg-resume">Documents JSON versionnés dans SQLite ; aucune suppression sans copie préalable ; export lisible.</span>
+  <span class="meta">5 min · Architecture</span></a></li><li><a href="adr-301-protection-locale.html"><span class="pg-titre">ADR 301 — Protection du serveur local</span>
+  <span class="pg-resume">127.0.0.1 ne suffit pas : contrôle de l’hôte, de l’origine, de la taille, CSP stricte et droits privés.</span>
+  <span class="meta">5 min · Architecture</span></a></li><li><a href="adr-302-journal-calibration.html"><span class="pg-titre">ADR 302 — Journal des décisions : prévisions explicites, calibration, diagnostic à règles</span>
+  <span class="pg-resume">Prévisions binaires datées, Brier et Murphy exacts, Wilson, seuil d’affichage, règles visibles.</span>
+  <span class="meta">5 min · Architecture</span></a></li><li><a href="adr-303-assistance-ia-desactivee.html"><span class="pg-titre">ADR 303 — Assistance par IA : interface seulement, désactivée par défaut</span>
+  <span class="pg-resume">Fonctionnement complet sans IA ; aucune donnée transmise sans action et consentement explicites.</span>
+  <span class="meta">5 min · Architecture</span></a></li><li><a href="adr-304-calculs-bornes.html"><span class="pg-titre">ADR 304 — Calculs lourds bornés et mesurés</span>
+  <span class="pg-resume">Hors de la boucle d’événements, au plus MAX_FILS_CALCUL à la fois, tirages plafonnés.</span>
+  <span class="meta">5 min · Architecture</span></a></li><li><a href="adr-305-exercices-calibration.html"><span class="pg-titre">ADR 305 — Exercices de calibration séparés des décisions réelles</span>
+  <span class="pg-resume">Questions à réponse vérifiable, corrigées par le serveur, stockées sous un genre distinct.</span>
+  <span class="meta">5 min · Architecture</span></a></li><li><a href="adr-400-direction-artistique.html"><span class="pg-titre">ADR 400 — Direction artistique « Carnet-atlas »</span>
+  <span class="pg-resume">Pourquoi Decision Lab ressemble à un carnet de réflexion doublé d’un atlas, et non à un tableau de bord.</span>
+  <span class="meta">5 min · Direction artistique</span></a></li><li><a href="adr-401-system-mapper-interface.html"><span class="pg-titre">ADR 401 — Interface du System Mapper : symbologie, zoom sémantique, interactions</span>
+  <span class="pg-resume">Comment la carte de système distingue types, statuts, polarités et délais, et pourquoi elle zoome par niveaux de sens.</span>
+  <span class="meta">5 min · Direction artistique</span></a></li><li><a href="adr-500-bibliotheque.html"><span class="pg-titre">ADR 500 — Une bibliothèque statique, générée, lisible hors ligne</span>
+  <span class="pg-resume">Pourquoi la documentation est produite par un petit générateur maison à partir de Markdown, sans moteur de site ni étape de construction JavaScript.</span>
+  <span class="meta">5 min · Pédagogie</span></a></li><li><a href="adr-501-modeles-et-critique.html"><span class="pg-titre">ADR 501 : fiches de modèles en YAML, source unique de l’atelier et de la bibliothèque</span>
+  <span class="pg-resume">Les modèles mentaux et les méthodes critiques sont des données validées, rendues par l’application et par le générateur de la bibliothèque.</span>
+  <span class="meta">5 min · Pédagogie</span></a></li></ol>
+
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

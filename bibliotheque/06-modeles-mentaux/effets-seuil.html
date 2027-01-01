@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effets de seuil — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Effets de seuil</h1>
+  <p class="chapeau">Longtemps rien ne bouge, puis tout bascule d’un coup, et revenir en arrière coûte bien plus cher.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>On imagine volontiers que les effets sont proportionnels aux causes : un peu plus de
+pression, un peu plus de résultat. Beaucoup de systèmes se comportent autrement. Ils
+encaissent longtemps sans réagir, puis changent brutalement d’état quand une variable
+franchit un <strong>seuil</strong>. L’eau reste liquide jusqu’à 0 °C ; un lac reste clair jusqu’à un
+certain niveau de pollution.</p>
+<p><strong>Au travail.</strong> Un service fictif d’assistance absorbe une hausse régulière des demandes : les délais
+s’allongent à peine. Puis, au-delà d’une certaine charge, les clients sans réponse
+rappellent, ce qui ajoute des appels, qui allongent les délais : l’attente explose en
+quelques jours. Revenir au niveau de charge d’avant ne suffit pas à vider la file
+accumulée ; il faut temporairement beaucoup plus de capacité qu’avant la bascule.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>Un <a class="terme" href="../18-glossaire/index.html#g-effet-seuil" data-def="Changement brusque du comportement d’un système quand une variable franchit une valeur critique ; le retour en arrière peut exiger bien plus que le simple recul de la variable.">effet de seuil</a> apparaît quand le comportement d’un système change de nature au-delà
+d’une certaine valeur. Deux familles de travaux l’ont rendu célèbre.</p>
+<p>En écologie, Scheffer et ses coauteurs décrivent des écosystèmes qui possèdent <strong>plusieurs
+états stables</strong> (un lac clair ou trouble, par exemple) et qui peuvent basculer de l’un à
+l’autre de façon soudaine <cite class="citation">(<a href="#ref-scheffer-2001" title="Scheffer et al. — Catastrophic shifts in ecosystems">Scheffer et al., 2001</a>)</cite>. Deux idées en découlent :</p>
+<ul>
+<li><strong>La stabilité apparente trompe.</strong> Le système peut sembler inchangé alors qu’il se
+rapproche du seuil ; sa capacité à encaisser un choc diminue en silence.</li>
+<li><strong>L’hystérésis</strong> : une fois la bascule faite, revenir aux conditions d’avant ne suffit
+pas toujours à revenir à l’état d’avant. Il faut souvent aller bien plus loin en sens
+inverse.</li>
+</ul>
+<p>En sociologie, Granovetter propose un modèle de seuil pour les comportements collectifs :
+chaque personne rejoint un mouvement si suffisamment d’autres l’ont déjà fait, et ce
+nombre (son seuil) varie d’une personne à l’autre <cite class="citation">(<a href="#ref-granovetter-1978" title="Granovetter — Threshold models of collective behavior">Granovetter, 1978</a>)</cite>. Son exemple
+célèbre : dans une foule de cent personnes dont les seuils vont de 0 à 99, chacun
+entraîne le suivant et tout le monde finit par participer ; si une seule personne a un
+seuil légèrement différent, la chaîne peut se rompre dès le début. Deux foules presque
+identiques produisent des issues opposées. On ne peut donc pas déduire les préférences
+moyennes d’une foule de ce qu’elle a fait.</p>
+<p>Les effets de seuil sont souvent liés à des <a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction" data-def="Chaîne causale qui revient à son point de départ. Une boucle amplificatrice ® renforce le changement ; une boucle stabilisatrice (B) le freine vers un but.">boucles de rétroaction</a> :
+au-delà du seuil, une boucle amplificatrice prend le dessus et emporte le système vers
+un autre état. En pratique, cela invite à surveiller la <strong>distance au seuil</strong> plutôt que
+l’état actuel, et à traiter avec prudence les extrapolations linéaires. Les seuils
+réels sont rarement connus avec précision ; leur existence est parfois une hypothèse
+plausible plutôt qu’un fait mesuré.</p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Inès Marchal (fictive) accepte une sollicitation de plus chaque semaine sans que son
+emploi du temps semble en souffrir. Un jour, une urgence de trop fait tomber toutes ses
+marges : retards en chaîne, rattrapage le soir, fatigue. Alléger d’une seule sollicitation
+ne suffit pas à retrouver l’équilibre antérieur.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">La cascade de Granovetter</h4>
+<p>Cent personnes fictives ont chacune un seuil : elles rejoignent un mouvement si au moins
+ce nombre de personnes y participe déjà. Réglez le seuil moyen et la dispersion des
+seuils, puis observez la participation finale. Cherchez un réglage où une toute petite
+modification fait passer de presque personne à presque tout le monde.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Une équipe fictive de dix personnes envisage d’adopter un nouvel outil. Les seuils
+d’adoption (nombre de collègues qui doivent l’utiliser avant qu’une personne s’y mette)
+sont : 0, 1, 2, 2, 3, 5, 6, 6, 8, 9.</p>
+<ol>
+<li>Combien de personnes finissent par adopter l’outil ?</li>
+<li>Que se passe-t-il si la personne de seuil 0 part en congé ?</li>
+<li>Quelle action minimale débloquerait la situation dans le cas 2 ?</li>
+</ol>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<ol>
+<li>Toute l’équipe. La personne de seuil 0 commence (1 adoptant), ce qui entraîne le
+seuil 1 (2 adoptants), puis les deux seuils 2 (4), puis le seuil 3 (5), puis le
+seuil 5 (6), puis les deux seuils 6 (8), puis le seuil 8 (9), enfin le seuil 9 (10).</li>
+<li>Sans personne de seuil 0, personne ne commence : adoption nulle, alors que l’équipe
+est presque identique.</li>
+<li>Dans le cas 2, il suffit qu’une personne commence (par exemple en étant formée ou
+chargée d’un premier usage) pour relancer toute la chaîne. Le levier n’est pas de
+convaincre tout le monde, mais de combler le « trou » dans la distribution des seuils.</li>
+</ol>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Les seuils sont rarement observables.</strong> On les reconstruit après coup ; annoncer un seuil précis à l’avance relève le plus souvent de l’hypothèse.</li>
+<li><strong>Tout n’est pas à seuil.</strong> Beaucoup de relations sont à peu près proportionnelles ; voir des bascules partout conduit à dramatiser ou à attendre un déclic qui ne viendra pas.</li>
+<li><strong>Le modèle de Granovetter est très simplifié</strong> : il suppose que chacun voit tout le monde et réagit au seul nombre de participants, sans réseau ni influence différenciée.</li>
+<li><strong>L’hystérésis n’est pas universelle.</strong> Certains systèmes reviennent facilement à leur état antérieur ; il faut l’établir au cas par cas.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a> — changement de boucle dominante</li>
+<li><a href="../06-modeles-mentaux/resilience.html">Résilience</a> — distance au seuil</li>
+<li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a> — l’histoire décide de l’état</li>
+<li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a> — revenir coûte plus cher</li>
+<li><a href="../06-modeles-mentaux/emergence.html">Émergence</a> — bascule collective</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-scheffer-2001" title="Scheffer et al. — Catastrophic shifts in ecosystems">Scheffer et al., 2001</a> ; <a href="#ref-granovetter-1978" title="Granovetter — Threshold models of collective behavior">Granovetter, 1978</a>)</cite>.</p>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction">Boucle de rétroaction</a> · <a class="terme" href="../18-glossaire/index.html#g-effet-seuil">Effet de seuil</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-granovetter-1978"><span class="ref-auteurs">Granovetter, Mark</span> (1978). Threshold models of collective behavior. <i>American Journal of Sociology</i>, 83(6), 1420–1443. <a class="externe" rel="noopener" href="https://doi.org/10.1086/226707">doi:10.1086/226707</a></li><li id="ref-scheffer-2001"><span class="ref-auteurs">Scheffer, Marten, Carpenter, Steve, Foley, Jonathan A., Folke, Carl et Walker, Brian</span> (2001). Catastrophic shifts in ecosystems. <i>Nature</i>, 413, 591–596. <a class="externe" rel="noopener" href="https://doi.org/10.1038/35098000">doi:10.1038/35098000</a></li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/effets-reseau.html"><span>Précédent</span>Effets de réseau</a><a class="suiv" href="../06-modeles-mentaux/emergence.html"><span>Suivant</span>Émergence</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

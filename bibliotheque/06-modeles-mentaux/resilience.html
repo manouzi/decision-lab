@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résilience — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Résilience</h1>
+  <p class="chapeau">Un système résilient n’évite pas les chocs : il les encaisse sans perdre ce qui le fait fonctionner.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>On confond souvent <strong>stabilité</strong> et <strong>résilience</strong>. Un système stable revient vite à son
+équilibre après une petite perturbation. Un système résilient peut subir des chocs
+importants, se transformer en partie, et continuer à remplir ses fonctions essentielles.
+Un système peut être très stable au quotidien et pourtant fragile face à un grand choc.</p>
+<p><strong>Au travail.</strong> Une entreprise fictive de distribution travaille en flux tendu avec un fournisseur unique :
+ses coûts sont parmi les plus bas du secteur. Une panne chez ce fournisseur arrête toute
+l’activité pendant trois semaines. Inès Marchal, chargée du retour d’expérience, propose un
+second fournisseur pour les références critiques et quelques jours de stock de sécurité.
+Les coûts augmentent légèrement ; une panne du même type ne serait plus qu’un ralentissement.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>L’écologue Holling a introduit cette distinction en 1973 : la stabilité mesure la vitesse
+du retour à l’équilibre, la <a class="terme" href="../18-glossaire/index.html#g-resilience" data-def="Capacité d’un système à absorber des chocs et à se réorganiser en gardant ses fonctions essentielles (Holling, 1973).">résilience</a> mesure la capacité d’un système à absorber des
+changements tout en persistant <cite class="citation">(<a href="#ref-holling-1973" title="Holling — Resilience and stability of ecological systems">Holling, 1973</a>)</cite>. Un système peut fluctuer beaucoup et être
+très résilient ; un autre, très régulier, peut basculer d’un coup vers un autre état
+lorsqu’un <a class="terme" href="../18-glossaire/index.html#g-effet-seuil" data-def="Changement brusque du comportement d’un système quand une variable franchit une valeur critique ; le retour en arrière peut exiger bien plus que le simple recul de la variable.">effet de seuil</a> est franchi.</p>
+<p>Walker et Salt ont popularisé cette « pensée résiliente » pour les systèmes socio-écologiques
+<cite class="citation">(<a href="#ref-walker-salt-2006" title="Walker et Salt — Resilience Thinking: Sustaining Ecosystems and People in a Changing World">Walker et Salt, 2006</a>)</cite>. Une de leurs idées centrales : <strong>optimiser un système pour
+l’efficacité réduit souvent sa résilience</strong>. Supprimer les réserves, les redondances et
+la diversité améliore la performance en temps normal et fragilise face à l’imprévu.</p>
+<p>Plusieurs propriétés sont couramment associées à la résilience :</p>
+<ul>
+<li><strong>Des réserves et des tampons</strong> : stocks, trésorerie, temps libre dans un planning.</li>
+<li><strong>La redondance</strong> : plusieurs fournisseurs, plusieurs personnes capables d’une tâche.</li>
+<li><strong>La diversité</strong> : des éléments qui ne réagissent pas tous de la même façon au même choc.</li>
+<li><strong>La modularité</strong> : un problème local reste local au lieu de se propager.</li>
+<li><strong>Des <a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction" data-def="Chaîne causale qui revient à son point de départ. Une boucle amplificatrice ® renforce le changement ; une boucle stabilisatrice (B) le freine vers un but.">boucles de rétroaction</a> rapides</strong> : le système perçoit tôt
+qu’il s’approche d’un seuil.</li>
+</ul>
+<p>Taleb va plus loin avec la notion d’<em>antifragilité</em> : certains systèmes ne se contentent
+pas de résister au désordre, ils en tirent profit, comme un organisme qui se renforce
+sous l’effet de contraintes modérées <cite class="citation">(<a href="#ref-taleb-2012" title="Taleb — Antifragile: Things That Gain from Disorder">Taleb, 2012</a>)</cite>. Le concept est stimulant mais plus
+débattu ; on peut le traiter comme une hypothèse utile plutôt que comme un résultat établi.</p>
+<p>En pratique, la résilience se paie en efficacité : une réserve est une ressource qui ne
+rapporte rien tant que rien ne va mal. La question n’est donc pas « plus de résilience ou
+pas », mais <strong>quel niveau de réserve justifient la fréquence et la gravité des chocs
+plausibles</strong>. On rejoint la <a class="terme" href="../18-glossaire/index.html#g-marge-securite" data-def="Écart volontaire entre ce que l’on prévoit et ce qu’il faut pour que tout se passe bien ; elle protège contre les erreurs d’estimation que l’on ne voit pas.">marge de sécurité</a>, appliquée non plus à une décision mais à
+un système entier.</p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Théo Brun (fictif) dépense chaque mois la totalité de son salaire. Tout va bien tant que
+rien ne change ; une réparation imprévue l’oblige à un crédit coûteux. Garder l’équivalent
+d’un ou deux mois de dépenses de côté réduit son « rendement » apparent, mais transforme
+une crise en simple contrariété.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Réserve ou rendement</h4>
+<p>Deux cents entreprises fictives placent une partie de leur capital en réserve (qui ne
+rapporte rien) et investissent le reste. Des chocs aléatoires surviennent ; une
+entreprise dont la réserve ne couvre pas un choc disparaît. Réglez la part de réserve,
+la fréquence et la gravité des chocs : comparez la survie et le capital final.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Une petite équipe fictive de quatre personnes assure le support d’un logiciel. Chaque
+personne est spécialiste d’un module, et personne ne connaît les modules des autres.
+L’équipe est très efficace.</p>
+<ol>
+<li>En quoi ce système est-il efficace mais peu résilient ?</li>
+<li>Proposez deux mesures pour améliorer sa résilience, et leur coût.</li>
+</ol>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<ol>
+<li>Tant que tout le monde est présent, chaque demande va au meilleur spécialiste : c’est
+efficace. Mais une absence ou un départ laisse un module sans personne capable de
+répondre : le choc n’est pas absorbé, il se transmet directement aux utilisateurs.</li>
+<li><em>Redondance</em> : former un second référent par module (coût : du temps de formation,
+un peu moins de spécialisation). <em>Réserve</em> : documenter les procédures courantes et
+garder une marge dans le planning (coût : du temps non consacré aux demandes). Dans les
+deux cas, on échange un peu d’efficacité contre une meilleure capacité d’absorption.</li>
+</ol>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Le mot est très polysémique.</strong> En psychologie, en ingénierie et en écologie, il ne désigne pas exactement la même chose ; il faut préciser : résilience de quoi, face à quoi.</li>
+<li><strong>On ne la mesure bien qu’après coup.</strong> Tant que le choc n’est pas survenu, la résilience reste une estimation fondée sur des propriétés (réserves, diversité), pas une observation.</li>
+<li><strong>Elle a un coût permanent.</strong> Réserves et redondances pèsent sur l’efficacité ; surdimensionner la protection face à des chocs improbables est aussi une erreur.</li>
+<li><strong>La persistance n’est pas toujours souhaitable.</strong> Un système résilient peut aussi être un système indésirable difficile à changer.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a> — la réserve face à l’incertitude</li>
+<li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a> — distance au point de bascule</li>
+<li><a href="../06-modeles-mentaux/complexite.html">Complexité</a> — modularité et propagation</li>
+<li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a> — l’efficacité qui fragilise</li>
+<li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a> — percevoir et corriger</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-holling-1973" title="Holling — Resilience and stability of ecological systems">Holling, 1973</a> ; <a href="#ref-walker-salt-2006" title="Walker et Salt — Resilience Thinking: Sustaining Ecosystems and People in a Changing World">Walker et Salt, 2006</a> ; <a href="#ref-taleb-2012" title="Taleb — Antifragile: Things That Gain from Disorder">Taleb, 2012</a>)</cite>.</p>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-boucle-retroaction">Boucle de rétroaction</a> · <a class="terme" href="../18-glossaire/index.html#g-effet-seuil">Effet de seuil</a> · <a class="terme" href="../18-glossaire/index.html#g-marge-securite">Marge de sécurité</a> · <a class="terme" href="../18-glossaire/index.html#g-resilience">Résilience</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-holling-1973"><span class="ref-auteurs">Holling, Crawford S.</span> (1973). Resilience and stability of ecological systems. <i>Annual Review of Ecology and Systematics</i>, 4, 1–23. <a class="externe" rel="noopener" href="https://doi.org/10.1146/annurev.es.04.110173.000245">doi:10.1146/annurev.es.04.110173.000245</a></li><li id="ref-taleb-2012"><span class="ref-auteurs">Taleb, Nassim Nicholas</span> (2012). <i>Antifragile: Things That Gain from Disorder</i>. Random House.</li><li id="ref-walker-salt-2006"><span class="ref-auteurs">Walker, Brian et Salt, David</span> (2006). <i>Resilience Thinking: Sustaining Ecosystems and People in a Changing World</i>. Island Press.</li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/rendements-decroissants.html"><span>Précédent</span>Rendements décroissants</a><a class="suiv" href="../06-modeles-mentaux/reversibilite.html"><span>Suivant</span>Réversibilité</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erreur de planification — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Erreur de planification</h1>
+  <p class="chapeau">Tout prend plus de temps que prévu, même quand on sait que tout prend plus de temps que prévu.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>L’<strong>erreur de planification</strong> est la tendance à sous-estimer le temps, le coût et les
+risques d’un projet, tout en sachant que les projets semblables ont souvent dérapé. On
+imagine le scénario où tout se passe normalement, étape par étape, et l’on oublie la somme
+des imprévus, chacun improbable, mais dont l’un au moins finit presque toujours par arriver.</p>
+<p><strong>Au travail.</strong> L’Atelier Ferrand (fictif) prépare le déménagement de son atelier. Chaque responsable
+estime sa partie : démontage, transport, raccordements, remise en service. La somme donne
+trois semaines. Inès Marchal (fictive) demande combien de temps ont pris les trois derniers
+déménagements d’ateliers comparables dans la région : entre cinq et huit semaines.
+L’équipe annonce six semaines aux clients, avec une date de repli à huit.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>Le terme vient de Kahneman et Tversky <cite class="citation">(<a href="#ref-kahneman-tversky-1979b" title="Kahneman et Tversky — Intuitive Prediction: Biases and Corrective Procedures">Kahneman et Tversky, 1979</a>)</cite> ; Buehler, Griffin et Ross l’ont étudié
+expérimentalement. Des étudiants devaient prévoir la date de remise d’un travail
+important : la plupart l’ont remis plus tard que prévu, et en moyenne plus tard même que
+leur estimation « si tout va mal ». Les participants connaissaient pourtant leurs retards
+passés, mais ne les jugeaient pas pertinents pour le cas présent, qui leur semblait
+différent <cite class="citation">(<a href="#ref-buehler-griffin-ross-1994" title="Buehler et al. — Exploring the “planning fallacy”: Why people underestimate their task completion times">Buehler et al., 1994</a>)</cite>.</p>
+<p>Kahneman et Lovallo expliquent l’erreur par la <strong>vue de l’intérieur</strong> : on construit un
+scénario à partir des particularités du projet, au lieu d’adopter la <strong>vue de
+l’extérieur</strong>, qui demande comment se sont terminés les projets comparables
+<cite class="citation">(<a href="#ref-kahneman-lovallo-1993" title="Kahneman et Lovallo — Timid choices and bold forecasts: A cognitive perspective on risk taking">Kahneman et Lovallo, 1993</a>)</cite>. Bent Flyvbjerg en a tiré une méthode pour les grands projets,
+la <strong>prévision par <a class="terme" href="../18-glossaire/index.html#g-classe-de-reference" data-def="Ensemble de cas comparables dont on connaît l’issue ; partir de leurs résultats (la « vue extérieure ») avant d’ajuster à son cas particulier (Flyvbjerg, 2006).">classe de référence</a></strong> : choisir un ensemble
+de projets semblables, regarder la distribution de leurs dépassements, placer son projet
+dans cette distribution, et n’ajuster qu’ensuite pour ses particularités
+<cite class="citation">(<a href="#ref-flyvbjerg-2006" title="Flyvbjerg — From Nobel Prize to project management: Getting risks right">Flyvbjerg, 2006</a>)</cite>.</p>
+<p>Pourquoi additionner des estimations « normales » ne marche pas (mécanisme statistique,
+indépendant du biais psychologique) :</p>
+<ul>
+<li>la durée d’une tâche est <strong>asymétrique</strong> : elle peut difficilement être deux fois plus
+courte que prévu, mais elle peut être trois fois plus longue ;</li>
+<li>la <strong>somme</strong> des durées typiques de chaque tâche est donc inférieure à la durée typique
+du projet, et l’écart grandit avec le nombre de tâches ;</li>
+<li>les retards sont souvent <strong>corrélés</strong> (même fournisseur, même équipe surchargée), ce qui
+épaissit encore la queue de la distribution.</li>
+</ul>
+<p>Remèdes qui ont fait leurs preuves au moins en partie : partir des durées <strong>réellement
+observées</strong> sur des projets semblables ; annoncer une fourchette avec une probabilité
+plutôt qu’une date ; garder une marge explicite ; imaginer à l’avance les causes d’échec
+(<a class="terme" href="../18-glossaire/index.html#g-premortem" data-def="Imaginer que le projet a échoué, puis écrire pourquoi. Le changement de perspective fait surgir des risques que l’optimisme masquait (Klein, 2007).">pré-mortem</a>). Savoir que le biais existe ne suffit pas à s’en protéger.</p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Théo (fictif) prévoit de repeindre son salon en un week-end. Il compte le temps de peinture,
+pas celui de déplacer les meubles, reboucher les trous, laisser sécher, acheter le rouleau
+oublié et nettoyer. À chaque fois, il finit le week-end suivant ; à chaque fois, il pense
+que cette fois-ci sera différente.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">La somme des imprévus</h4>
+<p>Un projet fictif compte plusieurs tâches, chacune estimée à 5 jours « en général ». La
+durée réelle de chaque tâche est tirée au hasard (graine affichée), avec une queue à
+droite. Réglez le nombre de tâches, l’incertitude, la part de risque commun et la marge :
+observez la probabilité de tenir l’échéance.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Une équipe fictive doit migrer un logiciel. Sa dernière estimation détaillée donne
+4 mois. Les cinq migrations comparables qu’elle connaît ont duré 5, 6, 6, 8 et 11 mois.
+Proposez une estimation selon la vue de l’extérieur, puis la façon de l’ajuster.</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p><em>Vue de l’extérieur</em> : la classe de référence va de 5 à 11 mois, médiane 6 mois. Aucune
+migration comparable n’a duré 4 mois : l’estimation détaillée est au-dessous de tout ce qui
+a été observé.</p>
+<p><em>Ajustement</em> : partir de 6 mois, puis ajuster modérément pour les différences réelles
+(projet plus petit, équipe déjà expérimentée), en se méfiant de l’impression que « ce
+projet-ci est différent ». Annoncer une fourchette (par exemple « 6 mois probablement, 8
+à 9 si des difficultés comparables aux pires cas surviennent ») et prévoir des points de
+contrôle. Cinq projets, c’est peu : la fourchette reste incertaine.</p>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Trouver une bonne classe de référence est difficile.</strong> Trop large, elle noie les spécificités ; trop étroite, elle ne contient presque rien.</li>
+<li><strong>Une estimation peut aussi être gonflée</strong> : dans certaines organisations, on surestime pour être sûr de tenir ; l’erreur n’est pas toujours dans le même sens.</li>
+<li><strong>Les dépassements ne viennent pas que du biais</strong> : incitations à annoncer des coûts bas pour obtenir un budget, changements de périmètre en cours de route.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a> — annoncer une probabilité</li>
+<li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a> — prévoir la queue de distribution</li>
+<li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a> — quand le projet dérape</li>
+<li><a href="../06-modeles-mentaux/incitations.html">Incitations</a> — annoncer bas pour être choisi</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-kahneman-tversky-1979b" title="Kahneman et Tversky — Intuitive Prediction: Biases and Corrective Procedures">Kahneman et Tversky, 1979</a> ; <a href="#ref-buehler-griffin-ross-1994" title="Buehler et al. — Exploring the “planning fallacy”: Why people underestimate their task completion times">Buehler et al., 1994</a> ; <a href="#ref-kahneman-lovallo-1993" title="Kahneman et Lovallo — Timid choices and bold forecasts: A cognitive perspective on risk taking">Kahneman et Lovallo, 1993</a> ; <a href="#ref-flyvbjerg-2006" title="Flyvbjerg — From Nobel Prize to project management: Getting risks right">Flyvbjerg, 2006</a>)</cite>.</p>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-classe-de-reference">Classe de référence</a> · <a class="terme" href="../18-glossaire/index.html#g-premortem">Prémortem</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-buehler-griffin-ross-1994"><span class="ref-auteurs">Buehler, Roger, Griffin, Dale et Ross, Michael</span> (1994). Exploring the “planning fallacy”: Why people underestimate their task completion times. <i>Journal of Personality and Social Psychology</i>, 67(3), 366–381. <a class="externe" rel="noopener" href="https://doi.org/10.1037/0022-3514.67.3.366">doi:10.1037/0022-3514.67.3.366</a></li><li id="ref-flyvbjerg-2006"><span class="ref-auteurs">Flyvbjerg, Bent</span> (2006). From Nobel Prize to project management: Getting risks right. <i>Project Management Journal</i>, 37(3), 5–15. <a class="externe" rel="noopener" href="https://doi.org/10.1177/875697280603700302">doi:10.1177/875697280603700302</a></li><li id="ref-kahneman-lovallo-1993"><span class="ref-auteurs">Kahneman, Daniel et Lovallo, Dan</span> (1993). Timid choices and bold forecasts: A cognitive perspective on risk taking. <i>Management Science</i>, 39(1), 17–31. <a class="externe" rel="noopener" href="https://doi.org/10.1287/mnsc.39.1.17">doi:10.1287/mnsc.39.1.17</a></li><li id="ref-kahneman-tversky-1979b"><span class="ref-auteurs">Kahneman, Daniel et Tversky, Amos</span> (1979). Intuitive Prediction: Biases and Corrective Procedures. <i>TIMS Studies in Management Science</i>, 12, 313-327. <span class="ref-note">Introduit l’expression « planning fallacy » et la vue extérieure.</span></li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/emergence.html"><span>Précédent</span>Émergence</a><a class="suiv" href="../06-modeles-mentaux/externalites.html"><span>Suivant</span>Externalités</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

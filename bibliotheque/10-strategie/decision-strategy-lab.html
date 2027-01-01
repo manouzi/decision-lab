@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construire une stratégie : partir de la fin, garder des portes ouvertes — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-10" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../10-strategie/index.html">10 · Construire une stratégie</a></p>
+  <ol class="rail-pages"><li class="courante" aria-current="page"><a href="../10-strategie/decision-strategy-lab.html">Construire une stratégie : partir de la fin, garder des portes ouvertes</a></li><li><a href="../10-strategie/decision-experiences-collectif-information.html">Trois expériences : le groupe, la coopération, l’information</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#partir-de-la-fin">Partir de la fin</a></li><li class="toc-2"><a href="#les-etapes-qui-gardent-des-portes-ouvertes">Les étapes qui gardent des portes ouvertes</a></li><li class="toc-2"><a href="#optimiser-pour-un-futur-ou-resister-a-plusieurs">Optimiser pour un futur, ou résister à plusieurs ?</a></li><li class="toc-2"><a href="#limites">Limites</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../10-strategie/index.html">Chapitre 10 · Construire une stratégie</a></p>
+  <h1>Construire une stratégie : partir de la fin, garder des portes ouvertes</h1>
+  <p class="chapeau">Décomposer un objectif lointain, planifier à rebours, repérer les étapes qui servent à plusieurs chemins, et comparer une stratégie taillée pour un futur à une stratégie qui résiste à plusieurs.</p>
+  <p class="meta-page">Lecture 15 min · Décision <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<p>L’Atelier Ferrand<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>, une menuiserie de quatre personnes, veut tirer dans cinq ans au moins
+40 % de son chiffre d’affaires de la rénovation de menuiseries anciennes. Plusieurs chemins y
+mènent : tout miser sur le patrimoine, industrialiser une partie de la production, aller jusqu’à
+former des apprentis… ou faire d’abord ce qui sert à tous les chemins et décider plus tard.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Ouvrir la stratégie de l&#x27;Atelier Ferrand dans le Strategy Lab</h4>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p><strong>Ce que c’est.</strong> Une stratégie relie un objectif lointain à des étapes datées, en tenant compte des
+dépendances, des ressources et des futurs possibles. Le Strategy Lab aide à voir plusieurs
+trajectoires, ce que chacune exige, et ce que chacune ferme.</p>
+<p><strong>Pourquoi c’est important.</strong> On surestime ce qu’on fera en un an et on sous-estime ce qui peut
+changer en cinq. Une stratégie optimisée pour le futur qu’on juge le plus probable peut être très
+mauvaise si un autre se réalise ; une stratégie robuste accepte d’être rarement la meilleure pour
+n’être jamais catastrophique.</p>
+<p><strong>Quand l’utiliser.</strong> Pour un objectif à plus d’un an, avec des décisions difficiles à défaire
+(embaucher, investir, s’engager).</p>
+</section>
+<h2 id="partir-de-la-fin">Partir de la fin <a class="header-anchor" href="#partir-de-la-fin">§</a></h2>
+<p>La <strong>planification à rebours</strong> part de l’échéance et remonte : chaque étape reçoit une date de
+début <em>au plus tard</em>. En comparant avec la date <em>au plus tôt</em> (dès que les prérequis sont
+terminés), on obtient la <strong>marge</strong> de chaque étape. Le plus long enchaînement fixe la date de fin
+la plus précoce possible.</p>
+<aside class="bloc bloc-attention"><div class="bloc-etiquette">Attention</div>
+<p>Une marge de huit mois sur cinq ans paraît confortable. Mais les durées prévues sont presque
+toujours trop optimistes <cite class="citation">(<a href="#ref-buehler-griffin-ross-1994" title="Buehler et al. — Exploring the “planning fallacy”: Why people underestimate their task completion times">Buehler et al., 1994</a> ; <a href="#ref-flyvbjerg-2006" title="Flyvbjerg — From Nobel Prize to project management: Getting risks right">Flyvbjerg, 2006</a>)</cite>. La question utile n’est pas
+« avons-nous de la marge ? » mais « où placer la marge de sécurité ? ».</p>
+</aside>
+<h2 id="les-etapes-qui-gardent-des-portes-ouvertes">Les étapes qui gardent des portes ouvertes <a class="header-anchor" href="#les-etapes-qui-gardent-des-portes-ouvertes">§</a></h2>
+<p>Une étape présente dans la plupart des trajectoires — la formation à la restauration, le
+chantier-pilote avec un architecte — peut être faite sans savoir encore quel chemin on prendra :
+c’est une étape <strong>charnière</strong>. À l’inverse, acheter une machine à commande numérique engage
+l’atelier dans une seule trajectoire, de façon difficilement réversible.</p>
+<aside class="statut statut-theorie" data-statut="theorie"><div class="statut-etiquette" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</div>
+<p>Garder une option a une valeur quand trois conditions sont réunies : les futurs sont contrastés,
+l’engagement est irréversible, et l’on apprendra quelque chose en attendant
+<cite class="citation">(<a href="#ref-arrow-fisher-1974" title="Arrow et Fisher — Environmental preservation, uncertainty, and irreversibility">Arrow et Fisher, 1974</a> ; <a href="#ref-dixit-pindyck-1994" title="Dixit et Pindyck — Investment under Uncertainty">Dixit et Pindyck, 1994</a>)</cite>. Si une trajectoire est la meilleure dans tous les
+futurs, attendre ne vaut rien.</p>
+</aside>
+<p>Dans l’exemple, faire d’abord le tronc commun puis choisir au mois 12 vaut 63,08 contre 62,75 pour
+un engagement immédiat : <strong>à peine 0,3 point</strong>. Avec un retard qui coûterait plus de 3,3 points,
+la flexibilité ne vaudrait plus rien. Ce résultat modeste est instructif : garder des options n’est
+pas toujours précieux, et le Strategy Lab le montre au lieu de le présumer.</p>
+<h2 id="optimiser-pour-un-futur-ou-resister-a-plusieurs">Optimiser pour un futur, ou résister à plusieurs ? <a class="header-anchor" href="#optimiser-pour-un-futur-ou-resister-a-plusieurs">§</a></h2>
+<table>
+<thead>
+<tr>
+<th>Si l’on parie sur…</th>
+<th>Trajectoire optimisée</th>
+<th>Regret si un autre futur arrive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>forte demande</td>
+<td>transmission (atelier-école)</td>
+<td>jusqu’à 25 points</td>
+</tr>
+<tr>
+<td>demande stable</td>
+<td>patrimoine d’abord</td>
+<td>jusqu’à 15 points</td>
+</tr>
+<tr>
+<td>crise du bâtiment</td>
+<td>industrialiser</td>
+<td>jusqu’à 35 points</td>
+</tr>
+</tbody>
+</table>
+<p>La trajectoire « tronc commun puis choix » n’est la meilleure dans aucun futur, mais son plus
+gros regret est le plus faible (14 points). C’est la définition d’une stratégie <strong>robuste</strong> au sens
+du regret. Une stratégie robuste au sens du pire cas serait, elle, « industrialiser ».</p>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<p><strong>Coût d’opportunité.</strong> Choisir une trajectoire, c’est renoncer à la meilleure des autres. Le Lab
+l’affiche en moyenne pondérée : choisir « industrialiser » fait abandonner environ 8 points par
+rapport à la meilleure alternative ; choisir « patrimoine d’abord » ne fait rien abandonner <em>en
+moyenne</em>, mais expose à un regret de 15 points en cas de crise.</p>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice — Conditions d&#x27;abandon</div>
+<p>Pourquoi fixer une condition d’abandon (« arrêter si moins de trois chantiers en douze mois
+viennent du réseau ») <em>avant</em> de commencer ?</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p>Parce qu’après avoir investi, on a tendance à continuer pour ne pas avoir « perdu » ce qui est
+déjà dépensé <cite class="citation">(<a href="#ref-staw-1976" title="Staw — Knee-deep in the big muddy: A study of escalating commitment to a chosen course of action">Staw, 1976</a> ; <a href="#ref-arkes-blumer-1985" title="Arkes et Blumer — The psychology of sunk cost">Arkes et Blumer, 1985</a>)</cite>. Une règle décidée à froid protège de cette
+escalade d’engagement.</p>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<ul>
+<li>Planification : méthode du chemin critique sur le graphe orienté acyclique des étapes
+(détection des cycles, au plus tôt par tri topologique, au plus tard à rebours depuis
+l’échéance, plus long chemin pondéré par les durées). Vérifiée sur un cas calculé à la main.</li>
+<li>Charge : heures réparties uniformément sur la durée de chaque étape, au plus tôt ; les mois
+au-dessus de la capacité sont signalés.</li>
+<li>Capacités par horizon (6 mois, 1, 3, 5 ans) : niveau actuel plus les apports des étapes
+terminées, réussite supposée.</li>
+<li>Optionalité d’une étape : nombre de trajectoires qui la contiennent et nombre d’étapes qu’elle
+rend possibles (descendants dans le graphe). Charnière : au moins trois quarts des trajectoires.</li>
+<li>Robustesse : table trajectoires × scénarios, maximin, regret minimax, valeur espérée ; valeur
+d’option à une période (même calcul que « attendre ou décider » du Decision Studio).</li>
+</ul>
+</section>
+<aside class="statut statut-interpretation" data-statut="interpretation"><div class="statut-etiquette" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</div>
+<p>Une bonne stratégie tient en peu de mots : un diagnostic, une orientation, des actions cohérentes
+<cite class="citation">(<a href="#ref-rumelt-2011" title="Rumelt — Good Strategy Bad Strategy: The Difference and Why It Matters">Rumelt, 2011</a>)</cite>. Le Strategy Lab ne remplace pas ce travail ; il rend visibles les dépendances, les
+engagements irréversibles et les futurs dans lesquels une stratégie échouerait.</p>
+</aside>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li>Les valeurs par scénario sont des jugements collectifs, pas des prévisions.</li>
+<li>Les durées sont supposées connues ; en réalité elles sont incertaines et corrélées.</li>
+<li>En cinq ans, de nouvelles options apparaîtront : les points de réévaluation servent à les
+intégrer.</li>
+</ul>
+<hr class="footnotes-sep" />
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Organisation fictive ; chiffres inventés. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+
+</div>
+
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-arkes-blumer-1985"><span class="ref-auteurs">Arkes, Hal R. et Blumer, Catherine</span> (1985). The psychology of sunk cost. <i>Organizational Behavior and Human Decision Processes</i>, 35(1), 124–140. <a class="externe" rel="noopener" href="https://doi.org/10.1016/0749-5978(85)90049-4">doi:10.1016/0749-5978(85)90049-4</a></li><li id="ref-arrow-fisher-1974"><span class="ref-auteurs">Arrow, Kenneth J. et Fisher, Anthony C.</span> (1974). Environmental preservation, uncertainty, and irreversibility. <i>Quarterly Journal of Economics</i>, 88(2), 312–319. <a class="externe" rel="noopener" href="https://doi.org/10.2307/1883074">doi:10.2307/1883074</a></li><li id="ref-buehler-griffin-ross-1994"><span class="ref-auteurs">Buehler, Roger, Griffin, Dale et Ross, Michael</span> (1994). Exploring the “planning fallacy”: Why people underestimate their task completion times. <i>Journal of Personality and Social Psychology</i>, 67(3), 366–381. <a class="externe" rel="noopener" href="https://doi.org/10.1037/0022-3514.67.3.366">doi:10.1037/0022-3514.67.3.366</a></li><li id="ref-dixit-pindyck-1994"><span class="ref-auteurs">Dixit, Avinash K. et Pindyck, Robert S.</span> (1994). <i>Investment under Uncertainty</i>. Princeton University Press.</li><li id="ref-flyvbjerg-2006"><span class="ref-auteurs">Flyvbjerg, Bent</span> (2006). From Nobel Prize to project management: Getting risks right. <i>Project Management Journal</i>, 37(3), 5–15. <a class="externe" rel="noopener" href="https://doi.org/10.1177/875697280603700302">doi:10.1177/875697280603700302</a></li><li id="ref-rumelt-2011"><span class="ref-auteurs">Rumelt, Richard P.</span> (2011). <i>Good Strategy Bad Strategy: The Difference and Why It Matters</i>. Crown Business.</li><li id="ref-staw-1976"><span class="ref-auteurs">Staw, Barry M.</span> (1976). Knee-deep in the big muddy: A study of escalating commitment to a chosen course of action. <i>Organizational Behavior and Human Performance</i>, 16(1), 27–44. <a class="externe" rel="noopener" href="https://doi.org/10.1016/0030-5073(76)90005-2">doi:10.1016/0030-5073(76)90005-2</a></li></ol></section>
+<nav class="suite"><a class="prec" href="../09-long-terme/decider-pour-le-long-terme.html"><span>Précédent</span>Décider pour le long terme</a><a class="suiv" href="../10-strategie/decision-experiences-collectif-information.html"><span>Suivant</span>Trois expériences : le groupe, la coopération, l’information</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

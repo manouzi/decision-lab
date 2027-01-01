@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR 302 — Journal des décisions : prévisions explicites, calibration, diagnostic à règles — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-14" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../14-journal-technique/index.html">14 · Journal des décisions techniques</a></p>
+  <ol class="rail-pages"><li><a href="../14-journal-technique/adr-001-socle-technique.html">ADR 001 — Socle technique : Python pour le calcul, interface sans build</a></li><li><a href="../14-journal-technique/adr-100-science-decision.html">ADR 100 — Science de la décision : méthodes, garde-fous et choix de calcul</a></li><li><a href="../14-journal-technique/adr-200-modele-allocation.html">ADR 200 — Modèle d’allocation du temps : mécanismes explicites, aucune stratégie favorisée</a></li><li><a href="../14-journal-technique/adr-201-nombres-aleatoires-communs.html">ADR 201 — Nombres aléatoires communs et écarts appariés</a></li><li><a href="../14-journal-technique/adr-202-futurs-copule-robustesse.html">ADR 202 — Future Simulator : copule gaussienne, analyseur d’expressions restreint, robustesse par loi de rechange</a></li><li><a href="../14-journal-technique/adr-203-format-experiences.html">ADR 203 — Format commun des expériences du Simulation Playground</a></li><li><a href="../14-journal-technique/adr-300-persistance-sauvegardes.html">ADR 300 — Persistance, sauvegardes, restauration, export</a></li><li><a href="../14-journal-technique/adr-301-protection-locale.html">ADR 301 — Protection du serveur local</a></li><li class="courante" aria-current="page"><a href="../14-journal-technique/adr-302-journal-calibration.html">ADR 302 — Journal des décisions : prévisions explicites, calibration, diagnostic à règles</a></li><li><a href="../14-journal-technique/adr-303-assistance-ia-desactivee.html">ADR 303 — Assistance par IA : interface seulement, désactivée par défaut</a></li><li><a href="../14-journal-technique/adr-304-calculs-bornes.html">ADR 304 — Calculs lourds bornés et mesurés</a></li><li><a href="../14-journal-technique/adr-305-exercices-calibration.html">ADR 305 — Exercices de calibration séparés des décisions réelles</a></li><li><a href="../14-journal-technique/adr-400-direction-artistique.html">ADR 400 — Direction artistique « Carnet-atlas »</a></li><li><a href="../14-journal-technique/adr-401-system-mapper-interface.html">ADR 401 — Interface du System Mapper : symbologie, zoom sémantique, interactions</a></li><li><a href="../14-journal-technique/adr-500-bibliotheque.html">ADR 500 — Une bibliothèque statique, générée, lisible hors ligne</a></li><li><a href="../14-journal-technique/adr-501-modeles-et-critique.html">ADR 501 : fiches de modèles en YAML, source unique de l’atelier et de la bibliothèque</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#decision">Décision</a></li><li class="toc-2"><a href="#alternatives-ecartees">Alternatives écartées</a></li><li class="toc-2"><a href="#sources">Sources</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="">
+<header class="ouverture">
+  <p class="surtitre"><a href="../14-journal-technique/index.html">Chapitre 14 · Journal des décisions techniques</a></p>
+  <h1>ADR 302 — Journal des décisions : prévisions explicites, calibration, diagnostic à règles</h1>
+  <p class="chapeau">Prévisions binaires datées, Brier et Murphy exacts, Wilson, seuil d’affichage, règles visibles.</p>
+  <p class="meta-page">Lecture 5 min · Architecture</p>
+</header>
+
+<div class="prose">
+<p><strong>Statut :</strong> accepté (2027-01-01). <strong>Décideur :</strong> architecture.</p>
+<h2 id="decision">Décision <a class="header-anchor" href="#decision">§</a></h2>
+<ul>
+<li>Résultats anticipés saisis aussi comme <strong>prévisions binaires</strong> « P(événement) = p d’ici
+une date », résolues plus tard (survenu, non survenu, indéterminé). Sans elles, aucune
+calibration n’est possible.</li>
+<li>Score de Brier ; décomposition de Murphy par <strong>valeur annoncée identique</strong> (identité
+BS = REL − RES + UNC exacte, vérifiable) ; courbe en 10 intervalles avec intervalle de
+Wilson à 95 %. Courbe masquée sous 20 prévisions résolues (<code>CALIBRATION_MIN</code>), avertissement
+sous 100. Exemples fictifs inclus par défaut mais décomptés et désactivables.</li>
+<li>Diagnostic : questionnaire de 8 questions, 6 règles affichées mot pour mot, une alerte de
+biais rétrospectif. Les règles produisent des <em>pistes</em> ; l’utilisateur coche lui-même les
+catégories retenues et écrit sa leçon.</li>
+<li>Le résultat et le diagnostic modifient l’entrée, mais la version d’origine reste dans
+l’historique : on peut vérifier que la prévision précède l’issue.</li>
+</ul>
+<h2 id="alternatives-ecartees">Alternatives écartées <a class="header-anchor" href="#alternatives-ecartees">§</a></h2>
+<p>Score logarithmique (pénalité infinie pour une certitude fausse : décourageant pour un
+débutant) ; regroupement en 10 intervalles pour la décomposition (identité inexacte, terme
+résiduel à expliquer) ; diagnostic automatique « verdict » (juge à la place de l’utilisateur).</p>
+<h2 id="sources">Sources <a class="header-anchor" href="#sources">§</a></h2>
+<p>Score de Brier <cite class="citation">(<a href="#ref-brier-1950" title="Brier — Verification of forecasts expressed in terms of probability">Brier, 1950</a>)</cite> ; décomposition de Murphy <cite class="citation">(<a href="#ref-murphy-1973" title="Murphy — A New Vector Partition of the Probability Score">Murphy, 1973</a>)</cite> ; intervalle de
+Wilson <cite class="citation">(<a href="#ref-wilson-1927" title="Wilson — Probable Inference, the Law of Succession, and Statistical Inference">Wilson, 1927</a>)</cite>.</p>
+
+</div>
+
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-brier-1950"><span class="ref-auteurs">Brier, Glenn W.</span> (1950). Verification of forecasts expressed in terms of probability. <i>Monthly Weather Review</i>, 78(1), 1–3. <a class="externe" rel="noopener" href="https://doi.org/10.1175/1520-0493(1950)078&lt;0001:VOFEIT&gt;2.0.CO;2">doi:10.1175/1520-0493(1950)078&lt;0001:VOFEIT&gt;2.0.CO;2</a></li><li id="ref-murphy-1973"><span class="ref-auteurs">Murphy, Allan H.</span> (1973). A New Vector Partition of the Probability Score. <i>Journal of Applied Meteorology</i>, 12(4), 595-600. <a class="externe" rel="noopener" href="https://doi.org/10.1175/1520-0450(1973)012&lt;0595:ANVPOT&gt;2.0.CO;2">doi:10.1175/1520-0450(1973)012&lt;0595:ANVPOT&gt;2.0.CO;2</a> <span class="ref-note">Décompose le score de Brier en fiabilité, résolution et incertitude.</span></li><li id="ref-wilson-1927"><span class="ref-auteurs">Wilson, Edwin B.</span> (1927). Probable Inference, the Law of Succession, and Statistical Inference. <i>Journal of the American Statistical Association</i>, 22(158), 209-212. <a class="externe" rel="noopener" href="https://doi.org/10.1080/01621459.1927.10502953">doi:10.1080/01621459.1927.10502953</a> <span class="ref-note">Intervalle de confiance de Wilson pour une proportion.</span></li></ol></section>
+<nav class="suite"><a class="prec" href="../14-journal-technique/adr-301-protection-locale.html"><span>Précédent</span>ADR 301 — Protection du serveur local</a><a class="suiv" href="../14-journal-technique/adr-303-assistance-ia-desactivee.html"><span>Suivant</span>ADR 303 — Assistance par IA : interface seulement, désactivée par défaut</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

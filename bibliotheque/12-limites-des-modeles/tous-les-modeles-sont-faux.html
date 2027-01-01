@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tous les modèles sont faux : comment s’en servir quand même — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-12" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../12-limites-des-modeles/index.html">12 · Comprendre les limites des modèles</a></p>
+  <ol class="rail-pages"><li class="courante" aria-current="page"><a href="../12-limites-des-modeles/tous-les-modeles-sont-faux.html">Tous les modèles sont faux : comment s’en servir quand même</a></li><li><a href="../12-limites-des-modeles/pedagogie-critique-produit-1.html">Critique du produit n° 1 : un nouveau venu face au laboratoire</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#une-simplification-assumee">Une simplification assumée</a></li><li class="toc-2"><a href="#cinq-facons-dont-un-modele-trompe">Cinq façons dont un modèle trompe</a></li><li class="toc-2"><a href="#ce-que-dit-la-recherche-sur-l-incertitude-des-modeles">Ce que dit la recherche sur l’incertitude des modèles</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../12-limites-des-modeles/index.html">Chapitre 12 · Comprendre les limites des modèles</a></p>
+  <h1>Tous les modèles sont faux : comment s’en servir quand même</h1>
+  <p class="chapeau">Un modèle simplifie toujours. La question n’est pas s’il est vrai, mais pour quelle question il est utile, et ce qu’il cache.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<p>Chaque expérience de ce laboratoire est un <strong>modèle jouet</strong> : quelques équations, des
+paramètres choisis, un tirage aléatoire identifié par une graine. Aucun ne décrit le monde.
+Cette page explique pourquoi ce n’est pas un défaut caché, mais une propriété de tout
+modèle — et comment en tirer parti sans se laisser tromper.</p>
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Un modèle est une simplification volontaire. Il est utile s’il aide à répondre à <strong>une
+question précise</strong> mieux qu’on ne le ferait sans lui. Il devient dangereux quand on oublie
+ses hypothèses, quand on prend ses chiffres pour des mesures, ou quand on l’utilise hors du
+domaine pour lequel il a été construit.</p>
+<p><strong>Pourquoi c’est important.</strong> Les résultats d’un modèle arrivent souvent avec une précision
+apparente (« 63,4 % ») qui n’a rien à voir avec la confiance qu’ils méritent.</p>
+<p><strong>Quand l’utiliser.</strong> Chaque fois qu’un chiffre sort d’un calcul, d’un tableur ou d’une
+simulation : demandez ses hypothèses, son domaine de validité, et ce qui se passe si l’on
+change les entrées.</p>
+</section>
+<h2 id="une-simplification-assumee">Une simplification assumée <a class="header-anchor" href="#une-simplification-assumee">§</a></h2>
+<aside class="statut statut-theorie" data-statut="theorie"><div class="statut-etiquette" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie <span class="statut-precision">Box, 1976</span></div>
+<p>Le statisticien George Box écrivait que, tous les modèles étant faux, on ne peut pas
+obtenir un modèle « correct » à force de le compliquer ; il faut plutôt chercher une
+description simple qui fasse ressortir l’essentiel, et se demander quelles erreurs sont
+importantes <cite class="citation">(<a href="#ref-box-1976" title="Box — Science and statistics">Box, 1976</a>)</cite>.</p>
+</aside>
+<p>Un plan de métro est faux : les distances, les courbes, l’échelle sont déformées. Il est
+pourtant excellent pour la question « quelles lignes prendre ? » et inutilisable pour la
+question « combien de temps à pied ? ». La qualité d’un modèle dépend de la <strong>question</strong>.</p>
+<aside class="statut statut-fait" data-statut="fait"><div class="statut-etiquette" title="Vérifié, appuyé sur une source fiable.">Fait établi <span class="statut-precision">Vérifier un modèle est impossible, le mettre à l&#x27;épreuve ne l&#x27;est pas</span></div>
+<p>Oreskes, Shrader-Frechette et Belitz ont montré qu’on ne peut pas « vérifier » ou
+« valider » au sens strict un modèle numérique d’un système naturel ouvert : l’accord avec
+des observations passées le confirme partiellement, sans prouver qu’il est juste
+<cite class="citation">(<a href="#ref-oreskes-1994" title="Oreskes et al. — Verification, validation, and confirmation of numerical models in the earth sciences">Oreskes et al., 1994</a>)</cite>.</p>
+</aside>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="cinq-facons-dont-un-modele-trompe">Cinq façons dont un modèle trompe <a class="header-anchor" href="#cinq-facons-dont-un-modele-trompe">§</a></h2>
+<ol>
+<li><strong>Hypothèses oubliées.</strong> Chaque expérience du laboratoire affiche ses hypothèses ; un
+tableur ne le fait jamais. Une croissance « de 5 % par an » est une hypothèse, pas une
+donnée.</li>
+<li><strong>Fausse précision.</strong> Une sortie avec trois décimales ne vaut pas mieux que l’entrée la
+plus grossière. Si l’on a estimé un taux « à peu près 20 % », annoncer 63,4 % au bout
+du calcul est trompeur.</li>
+<li><strong>La moyenne à la place de la distribution.</strong> Un plan construit sur les valeurs moyennes
+échoue en moyenne : c’est le « défaut des moyennes » de Savage <cite class="citation">(<a href="#ref-savage-2009" title="Savage — The Flaw of Averages: Why We Underestimate Risk in the Face of Uncertainty">Savage, 2009</a>)</cite>. Un
+délai moyen de dix jours n’empêche pas un délai de quarante.</li>
+<li><strong>Sortie du domaine.</strong> Un modèle ajusté sur une période calme ne dit rien d’une crise.
+Quand le comportement des acteurs dépend de la règle elle-même, la relation observée
+change dès qu’on s’en sert : c’est la critique de Lucas <cite class="citation">(<a href="#ref-lucas-1976" title="Lucas — Econometric policy evaluation: A critique">Lucas, 1976</a>)</cite>.</li>
+<li><strong>Incertitude profonde.</strong> Certaines situations n’ont pas de probabilités connues —
+Knight distinguait le <strong>risque</strong> (probabilités connues) de l’<strong>incertitude</strong>
+<cite class="citation">(<a href="#ref-knight-1921" title="Knight — Risk, Uncertainty and Profit">Knight, 1921</a>)</cite>. Un modèle probabiliste y donne une assurance qu’il n’a pas.</li>
+</ol>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Mettre un modèle à l&#x27;épreuve</h4>
+<p>Prenez n’importe quelle expérience du laboratoire, notez le résultat, puis changez une
+seule hypothèse de 10 %. Si la conclusion s’inverse, elle était fragile.</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Un tableur prévoit un chiffre d’affaires de 1 243 500 € dans cinq ans pour l’Atelier
+Ferrand (fictif), avec une croissance de 12 % par an. Citez trois questions à poser avant
+d’utiliser ce chiffre.</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<ul>
+<li>D’où vient le 12 % ? Sur quelle période, et celle-ci ressemble-t-elle aux cinq prochaines
+années ?</li>
+<li>Que devient le résultat avec 6 % ou 18 % ? (Sur cinq ans, le chiffre final baisse
+d’environ 24 % ou monte d’environ 30 %.)</li>
+<li>Quelle précision raisonnable ? « Entre 0,9 et 1,6 million, si rien ne change
+fondamentalement » est plus honnête que 1 243 500 €.</li>
+</ul>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="ce-que-dit-la-recherche-sur-l-incertitude-des-modeles">Ce que dit la recherche sur l’incertitude des modèles <a class="header-anchor" href="#ce-que-dit-la-recherche-sur-l-incertitude-des-modeles">§</a></h2>
+<p><strong>Même données, conclusions différentes.</strong> Vingt-neuf équipes d’analystes ont reçu les
+mêmes données et la même question (les arbitres donnent-ils plus de cartons rouges aux
+joueurs à la peau foncée ?). Vingt ont trouvé un effet significatif, neuf non, avec des
+estimations allant d’un effet nul à un effet presque triple <cite class="citation">(<a href="#ref-silberzahn-2018" title="Silberzahn et Uhlmann — Many analysts, one data set: Making transparent how variations in analytic choices affect results">Silberzahn et Uhlmann, 2018</a>)</cite>. Les choix
+d’analyse, tous défendables, pèsent autant que les données.</p>
+<p><strong>Flexibilité cachée.</strong> Des choix anodins (quelles variables, quelles exclusions, quand
+arrêter de collecter) suffisent à faire apparaître un résultat « significatif » là où il
+n’y a rien <cite class="citation">(<a href="#ref-simmons-2011" title="Simmons et al. — False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant">Simmons et al., 2011</a>)</cite>. Ioannidis en tire l’argument qu’une grande partie des
+résultats publiés dans certains domaines sont probablement faux <cite class="citation">(<a href="#ref-ioannidis-2005" title="Ioannidis — Why most published research findings are false">Ioannidis, 2005</a>)</cite> — une
+thèse discutée, mais qui a beaucoup contribué aux réformes.</p>
+<p><strong>Sensibilité.</strong> Saltelli et ses coauteurs plaident pour des analyses de sensibilité
+<strong>globales</strong> (faire varier toutes les entrées ensemble, pas une par une) et, plus
+largement, pour des modèles qui disent honnêtement ce qu’ils ignorent
+<cite class="citation">(<a href="#ref-saltelli-2008" title="Saltelli et al. — Global Sensitivity Analysis: The Primer">Saltelli et al., 2008</a> ; <a href="#ref-saltelli-2020" title="Saltelli et Bammer — Five ways to ensure that models serve society: a manifesto">Saltelli et Bammer, 2020</a>)</cite>.</p>
+<p><strong>Chaos.</strong> Certains systèmes déterministes simples amplifient des écarts infimes de
+conditions initiales, rendant la prévision impossible au-delà d’un horizon
+<cite class="citation">(<a href="#ref-lorenz-1963" title="Lorenz — Deterministic nonperiodic flow">Lorenz, 1963</a>)</cite>. Aucune amélioration du modèle n’y change rien.</p>
+<aside class="statut statut-interpretation" data-statut="interpretation"><div class="statut-etiquette" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</div>
+<p>D’où les règles de ce laboratoire : chaque résultat de simulation est accompagné de ses
+hypothèses, de ses limites, de sa graine et de son nombre de tirages ; les chiffres sont
+arrondis à la précision que les entrées justifient ; les expériences invitent à changer
+les hypothèses plutôt qu’à lire un chiffre. Un modèle sert à <strong>penser</strong>, pas à décider à
+votre place.</p>
+</aside>
+<p>Pour les risques extrêmes, rares et mal connus, voir la critique de Taleb
+<cite class="citation">(<a href="#ref-taleb-2007" title="Taleb — The Black Swan: The Impact of the Highly Improbable">Taleb, 2007</a>)</cite>, et pour la communication honnête de l’incertitude, Spiegelhalter
+<cite class="citation">(<a href="#ref-spiegelhalter-2019" title="Spiegelhalter — The Art of Statistics: Learning from Data">Spiegelhalter, 2019</a>)</cite>.</p>
+</section>
+
+</div>
+
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-box-1976"><span class="ref-auteurs">Box, George E. P.</span> (1976). Science and statistics. <i>Journal of the American Statistical Association</i>, 71(356), 791–799. <a class="externe" rel="noopener" href="https://doi.org/10.1080/01621459.1976.10480949">doi:10.1080/01621459.1976.10480949</a></li><li id="ref-ioannidis-2005"><span class="ref-auteurs">Ioannidis, John P. A.</span> (2005). Why most published research findings are false. <i>PLoS Medicine</i>, 2(8). <a class="externe" rel="noopener" href="https://doi.org/10.1371/journal.pmed.0020124">doi:10.1371/journal.pmed.0020124</a></li><li id="ref-knight-1921"><span class="ref-auteurs">Knight, Frank H.</span> (1921). <i>Risk, Uncertainty and Profit</i>. Houghton Mifflin.</li><li id="ref-lorenz-1963"><span class="ref-auteurs">Lorenz, Edward N.</span> (1963). Deterministic nonperiodic flow. <i>Journal of the Atmospheric Sciences</i>, 20(2), 130–141. <a class="externe" rel="noopener" href="https://doi.org/10.1175/1520-0469(1963)020&lt;0130:DNF&gt;2.0.CO;2">doi:10.1175/1520-0469(1963)020&lt;0130:DNF&gt;2.0.CO;2</a></li><li id="ref-lucas-1976"><span class="ref-auteurs">Lucas, Robert E.</span> (1976). Econometric policy evaluation: A critique. <i>Carnegie-Rochester Conference Series on Public Policy</i>, 1, 19–46. <a class="externe" rel="noopener" href="https://doi.org/10.1016/S0167-2231(76)80003-6">doi:10.1016/S0167-2231(76)80003-6</a></li><li id="ref-oreskes-1994"><span class="ref-auteurs">Oreskes, Naomi, Shrader-Frechette, Kristin et Belitz, Kenneth</span> (1994). Verification, validation, and confirmation of numerical models in the earth sciences. <i>Science</i>, 263(5147), 641–646. <a class="externe" rel="noopener" href="https://doi.org/10.1126/science.263.5147.641">doi:10.1126/science.263.5147.641</a></li><li id="ref-saltelli-2008"><span class="ref-auteurs">Saltelli, Andrea, Ratto, Marco, Andres, Terry, Campolongo, Francesca, Cariboni, Jessica, Gatelli, Debora, Saisana, Michaela et Tarantola, Stefano</span> (2008). <i>Global Sensitivity Analysis: The Primer</i>. Wiley.</li><li id="ref-saltelli-2020"><span class="ref-auteurs">Saltelli, Andrea et Bammer, Gabriele</span> (2020). Five ways to ensure that models serve society: a manifesto. <i>Nature</i>, 582, 482–484. <a class="externe" rel="noopener" href="https://doi.org/10.1038/d41586-020-01812-9">doi:10.1038/d41586-020-01812-9</a> <span class="ref-note">Article collectif ; seuls les deux premiers auteurs sont indiqués.</span></li><li id="ref-savage-2009"><span class="ref-auteurs">Savage, Sam L.</span> (2009). <i>The Flaw of Averages: Why We Underestimate Risk in the Face of Uncertainty</i>. Wiley.</li><li id="ref-silberzahn-2018"><span class="ref-auteurs">Silberzahn, Raphael et Uhlmann, Eric L.</span> (2018). Many analysts, one data set: Making transparent how variations in analytic choices affect results. <i>Advances in Methods and Practices in Psychological Science</i>, 1(3), 337–356. <a class="externe" rel="noopener" href="https://doi.org/10.1177/2515245917747646">doi:10.1177/2515245917747646</a> <span class="ref-note">Article collectif ; seuls les deux premiers auteurs sont indiqués.</span></li><li id="ref-simmons-2011"><span class="ref-auteurs">Simmons, Joseph P., Nelson, Leif D. et Simonsohn, Uri</span> (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. <i>Psychological Science</i>, 22(11), 1359–1366. <a class="externe" rel="noopener" href="https://doi.org/10.1177/0956797611417632">doi:10.1177/0956797611417632</a></li><li id="ref-spiegelhalter-2019"><span class="ref-auteurs">Spiegelhalter, David</span> (2019). <i>The Art of Statistics: Learning from Data</i>. Pelican.</li><li id="ref-taleb-2007"><span class="ref-auteurs">Taleb, Nassim Nicholas</span> (2007). <i>The Black Swan: The Impact of the Highly Improbable</i>. Random House.</li></ol></section>
+<nav class="suite"><a class="prec" href="../11-interactions-humaines/decider-a-plusieurs.html"><span>Précédent</span>Décider à plusieurs : quand le groupe aide, quand il nuit</a><a class="suiv" href="../12-limites-des-modeles/pedagogie-critique-produit-1.html"><span>Suivant</span>Critique du produit n° 1 : un nouveau venu face au laboratoire</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

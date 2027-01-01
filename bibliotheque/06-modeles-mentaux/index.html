@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer les modèles mentaux — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-chapitre ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  
+</aside>
+<main id="contenu">
+<article class="chapitre">
+<header class="ouverture">
+  <p class="surtitre">Chapitre 06</p>
+  <h1>Explorer les modèles mentaux</h1>
+  <p class="chapeau">Des outils de pensée éprouvés, avec leurs forces, leurs pièges et leurs conditions d’usage.</p>
+</header>
+<div class="prose intro"><p>Trente modèles mentaux, chacun lisible à trois niveaux, avec ses limites et ses sources. Les huit premiers ont une expérience riche ; tous ont une expérience manipulable dans l’atelier <a href="../../#application" class="lien-app">Mental Models</a>, qui propose aussi une carte des relations entre concepts. Ces pages sont produites à partir des mêmes fiches que l’atelier : elles ne peuvent pas diverger.</p>
+</div>
+<ol class="liste-pages"><li><a href="biais-survivance.html"><span class="pg-titre">Biais de survivance</span>
+  <span class="pg-resume">On n’entend jamais parler de ceux qui ont disparu.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="boucles-retroaction.html"><span class="pg-titre">Boucles de rétroaction</span>
+  <span class="pg-resume">Quand l’effet revient sur sa cause, le système se met à se comporter tout seul.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="cout-opportunite.html"><span class="pg-titre">Coût d’opportunité</span>
+  <span class="pg-resume">Le vrai prix d’un choix, c’est ce à quoi il vous fait renoncer.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="croissance-exponentielle.html"><span class="pg-titre">Croissance exponentielle</span>
+  <span class="pg-resume">Tout paraît calme jusqu’aux derniers doublements.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="effets-second-ordre.html"><span class="pg-titre">Effets de second ordre</span>
+  <span class="pg-resume">Et ensuite ? Les conséquences des conséquences.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="goodhart.html"><span class="pg-titre">Loi de Goodhart</span>
+  <span class="pg-resume">Quand une mesure devient une cible, elle cesse d’être une bonne mesure.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="raisonnement-bayesien.html"><span class="pg-titre">Raisonnement bayésien</span>
+  <span class="pg-resume">Ce que vous croyiez avant compte autant que ce que vous venez d’apprendre.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="regression-moyenne.html"><span class="pg-titre">Régression vers la moyenne</span>
+  <span class="pg-resume">Après un exploit, on fait généralement moins bien. Ce n’est pas une punition, c’est du hasard.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="biais-confirmation.html"><span class="pg-titre">Biais de confirmation</span>
+  <span class="pg-resume">On cherche, on lit et on retient surtout ce qui confirme ce que l’on croit déjà.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="complexite.html"><span class="pg-titre">Complexité</span>
+  <span class="pg-resume">Quand les interactions se multiplient plus vite que les éléments, le tout devient difficile à prévoir.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="couts-irrecuperables.html"><span class="pg-titre">Coûts irrécupérables</span>
+  <span class="pg-resume">Ce qui est dépensé est dépensé : seul l’avenir doit décider.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="dependance-chemin.html"><span class="pg-titre">Dépendance au chemin</span>
+  <span class="pg-resume">Avec les mêmes règles, de petits hasards du début peuvent décider durablement de l’issue.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="effet-levier.html"><span class="pg-titre">Effet de levier</span>
+  <span class="pg-resume">Le même effort produit des effets très différents selon l’endroit du système où on l’applique.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="effets-reseau.html"><span class="pg-titre">Effets de réseau</span>
+  <span class="pg-resume">Un service qui vaut d’autant plus que d’autres l’utilisent déjà.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="effets-seuil.html"><span class="pg-titre">Effets de seuil</span>
+  <span class="pg-resume">Longtemps rien ne bouge, puis tout bascule d’un coup, et revenir en arrière coûte bien plus cher.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="emergence.html"><span class="pg-titre">Émergence</span>
+  <span class="pg-resume">Des règles individuelles simples peuvent produire un résultat collectif que personne n’a voulu.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="erreur-planification.html"><span class="pg-titre">Erreur de planification</span>
+  <span class="pg-resume">Tout prend plus de temps que prévu, même quand on sait que tout prend plus de temps que prévu.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="externalites.html"><span class="pg-titre">Externalités</span>
+  <span class="pg-resume">Quand une partie du coût, ou du bénéfice, retombe sur quelqu’un qui n’a rien décidé.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="incitations.html"><span class="pg-titre">Incitations</span>
+  <span class="pg-resume">Montrez-moi comment on est récompensé, je vous dirai comment on se comporte.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="loi-contraintes.html"><span class="pg-titre">Loi des contraintes</span>
+  <span class="pg-resume">Le débit d’une chaîne est fixé par son maillon le plus lent ; améliorer les autres ne change rien.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="marge-securite.html"><span class="pg-titre">Marge de sécurité</span>
+  <span class="pg-resume">Prévoir plus que le nécessaire, parce que l’estimation du nécessaire est elle-même incertaine.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="optimisation-locale.html"><span class="pg-titre">Optimisation locale</span>
+  <span class="pg-resume">Le sommet le plus proche n’est pas forcément le plus haut.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="paradoxe-simpson.html"><span class="pg-titre">Paradoxe de Simpson</span>
+  <span class="pg-resume">Une tendance vraie dans chaque groupe peut s’inverser quand on les réunit.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="pensee-probabiliste.html"><span class="pg-titre">Pensée probabiliste</span>
+  <span class="pg-resume">Remplacer « cela va arriver » par « il y a 70 % de chances que cela arrive ».</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="premiers-principes.html"><span class="pg-titre">Raisonnement par premiers principes</span>
+  <span class="pg-resume">Décomposer un problème jusqu’à ce qui est sûr, puis reconstruire au lieu de copier.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="principal-agent.html"><span class="pg-titre">Problème principal-agent</span>
+  <span class="pg-resume">Celui qui agit pour vous n’a pas exactement vos intérêts, et vous ne voyez pas tout ce qu’il fait.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="rendements-decroissants.html"><span class="pg-titre">Rendements décroissants</span>
+  <span class="pg-resume">Chaque unité d’effort supplémentaire rapporte moins que la précédente : savoir s’arrêter est une compétence.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="resilience.html"><span class="pg-titre">Résilience</span>
+  <span class="pg-resume">Un système résilient n’évite pas les chocs : il les encaisse sans perdre ce qui le fait fonctionner.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="reversibilite.html"><span class="pg-titre">Réversibilité</span>
+  <span class="pg-resume">Une décision qu’on peut défaire se prend vite ; une décision définitive mérite qu’on attende d’en savoir plus.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li><li><a href="theorie-jeux.html"><span class="pg-titre">Théorie des jeux</span>
+  <span class="pg-resume">Votre meilleur choix dépend de ce que feront les autres, qui raisonnent sur ce que vous ferez.</span>
+  <span class="meta">15 min · Pédagogie</span></a></li></ol>
+
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

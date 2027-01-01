@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimisation locale — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-06" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../06-modeles-mentaux/index.html">06 · Explorer les modèles mentaux</a></p>
+  <ol class="rail-pages"><li><a href="../06-modeles-mentaux/biais-survivance.html">Biais de survivance</a></li><li><a href="../06-modeles-mentaux/boucles-retroaction.html">Boucles de rétroaction</a></li><li><a href="../06-modeles-mentaux/cout-opportunite.html">Coût d’opportunité</a></li><li><a href="../06-modeles-mentaux/croissance-exponentielle.html">Croissance exponentielle</a></li><li><a href="../06-modeles-mentaux/effets-second-ordre.html">Effets de second ordre</a></li><li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a></li><li><a href="../06-modeles-mentaux/raisonnement-bayesien.html">Raisonnement bayésien</a></li><li><a href="../06-modeles-mentaux/regression-moyenne.html">Régression vers la moyenne</a></li><li><a href="../06-modeles-mentaux/biais-confirmation.html">Biais de confirmation</a></li><li><a href="../06-modeles-mentaux/complexite.html">Complexité</a></li><li><a href="../06-modeles-mentaux/couts-irrecuperables.html">Coûts irrécupérables</a></li><li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a></li><li><a href="../06-modeles-mentaux/effet-levier.html">Effet de levier</a></li><li><a href="../06-modeles-mentaux/effets-reseau.html">Effets de réseau</a></li><li><a href="../06-modeles-mentaux/effets-seuil.html">Effets de seuil</a></li><li><a href="../06-modeles-mentaux/emergence.html">Émergence</a></li><li><a href="../06-modeles-mentaux/erreur-planification.html">Erreur de planification</a></li><li><a href="../06-modeles-mentaux/externalites.html">Externalités</a></li><li><a href="../06-modeles-mentaux/incitations.html">Incitations</a></li><li><a href="../06-modeles-mentaux/loi-contraintes.html">Loi des contraintes</a></li><li><a href="../06-modeles-mentaux/marge-securite.html">Marge de sécurité</a></li><li class="courante" aria-current="page"><a href="../06-modeles-mentaux/optimisation-locale.html">Optimisation locale</a></li><li><a href="../06-modeles-mentaux/paradoxe-simpson.html">Paradoxe de Simpson</a></li><li><a href="../06-modeles-mentaux/pensee-probabiliste.html">Pensée probabiliste</a></li><li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a></li><li><a href="../06-modeles-mentaux/principal-agent.html">Problème principal-agent</a></li><li><a href="../06-modeles-mentaux/rendements-decroissants.html">Rendements décroissants</a></li><li><a href="../06-modeles-mentaux/resilience.html">Résilience</a></li><li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a></li><li><a href="../06-modeles-mentaux/theorie-jeux.html">Théorie des jeux</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#comment-cela-fonctionne">Comment cela fonctionne</a></li><li class="toc-3"><a href="#au-quotidien">Au quotidien</a></li><li class="toc-2"><a href="#limites">Limites</a></li><li class="toc-2"><a href="#concepts-associes">Concepts associés</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../06-modeles-mentaux/index.html">Chapitre 06 · Explorer les modèles mentaux</a></p>
+  <h1>Optimisation locale</h1>
+  <p class="chapeau">Le sommet le plus proche n’est pas forcément le plus haut.</p>
+  <p class="meta-page">Lecture 15 min · Pédagogie <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Améliorer pas à pas, en gardant chaque changement qui fait mieux, est une méthode sûre et
+efficace. Elle a pourtant un piège : on finit au sommet de <strong>la colline la plus proche</strong>, où
+tout petit changement fait moins bien, alors qu’une montagne plus haute existe ailleurs.
+C’est un <strong>optimum local</strong>. Pour l’atteindre, il faudrait accepter de redescendre d’abord.</p>
+<p><strong>Au travail.</strong> L’Atelier Ferrand (fictif) améliore son formulaire de commande en ligne par tests successifs :
+couleur du bouton, ordre des champs, textes. Chaque test apporte un petit gain, puis plus
+rien. L’équipe conclut que le formulaire est optimal. Une nouvelle recrue propose de
+supprimer le formulaire au profit d’une commande par devis en un clic : c’est un autre
+sommet, que les petits tests ne pouvaient pas atteindre. Il reste à vérifier, par un essai
+limité, qu’il est réellement plus haut.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="comment-cela-fonctionne">Comment cela fonctionne <a class="header-anchor" href="#comment-cela-fonctionne">§</a></h2>
+<p>L’image vient de la biologie théorique et de l’informatique : on représente toutes les
+options possibles comme un <strong>paysage</strong> dont l’altitude est la performance. Stuart Kauffman
+a étudié des paysages « accidentés », où la performance d’un élément dépend de nombreux
+autres : plus les interactions sont nombreuses, plus le paysage compte de sommets locaux,
+et plus une recherche par petits pas reste bloquée loin du meilleur <cite class="citation">(<a href="#ref-kauffman-1993" title="Kauffman — The Origins of Order: Self-Organization and Selection in Evolution">Kauffman, 1993</a>)</cite>.
+Daniel Levinthal a transposé cette idée aux organisations : une entreprise qui s’adapte par
+améliorations proches se fixe sur une configuration correcte mais rarement la meilleure, et
+les changements radicaux deviennent risqués, car ils traversent des vallées
+<cite class="citation">(<a href="#ref-levinthal-1997" title="Levinthal — Adaptation on rugged landscapes">Levinthal, 1997</a>)</cite>.</p>
+<p>Ce que montre le modèle :</p>
+<ul>
+<li><strong>Le point d’arrivée dépend du point de départ.</strong> Deux équipes qui optimisent avec le même
+sérieux aboutissent à des solutions différentes.</li>
+<li><strong>Le gradient ne dit rien des autres sommets.</strong> Être au sommet local donne exactement les
+mêmes signaux qu’être au sommet global : tout changement proche dégrade.</li>
+<li><strong>Les parades coûtent quelque chose</strong> : explorer loin (pas plus grands, essais radicaux),
+repartir de plusieurs points de départ, accepter temporairement des solutions moins
+bonnes, ou repenser le problème depuis ses <a class="terme" href="../18-glossaire/index.html#g-premiers-principes" data-def="Reconstruire un problème à partir de ce que l’on tient pour vrai au plus bas niveau (contraintes physiques, coûts réels, besoins), plutôt que par analogie avec ce qui se fait déjà.">principes premiers</a>.</li>
+</ul>
+<p>En pratique, c’est un arbitrage entre <strong>exploitation</strong> (améliorer ce qui existe) et
+<strong>exploration</strong> (essayer autre chose), qu’on retrouve en gestion de produit, en carrière, en
+recherche. L’optimisation locale est souvent le bon choix : elle est sûre, rapide et
+rarement catastrophique. Le risque est de la prendre pour la seule méthode, et de conclure
+« on ne peut pas faire mieux » quand on a seulement cessé de trouver mieux <strong>à côté</strong>.</p>
+<p>Un cas voisin : optimiser localement <strong>la mauvaise cible</strong>. Une équipe qui améliore son
+indicateur sans voir qu’il s’éloigne de l’objectif réel est au sommet d’un paysage qui
+n’est pas le bon (voir <a class="terme" href="../18-glossaire/index.html#g-goodhart" data-def="Quand un indicateur devient un objectif, il cesse d’être un bon indicateur : les gens optimisent le chiffre plutôt que ce qu’il mesurait (Strathern, 1997).">loi de Goodhart</a>).</p>
+<h3 id="au-quotidien">Au quotidien <a class="header-anchor" href="#au-quotidien">§</a></h3>
+<p>Inès (fictive) a optimisé son trajet quotidien en voiture : meilleur horaire, meilleur
+itinéraire, meilleure place de parking. Elle ne gagne plus une minute. Elle n’a jamais
+essayé le vélo, car les premiers jours seraient plus lents et inconfortables, le temps
+de trouver un itinéraire et des habitudes. C’est peut-être un autre sommet, peut-être une
+vallée : seul un essai permet de le savoir.</p>
+<aside class="bloc bloc-experience"><div class="bloc-etiquette">Expérience interactive</div><h4 class="bloc-titre">Le grimpeur myope</h4>
+<p>Un paysage fictif est tiré au hasard (graine affichée). Un grimpeur part du point choisi et
+avance tant qu’un pas à gauche ou à droite fait monter. Déplacez le point de départ,
+changez la taille du pas, puis ajoutez des redémarrages aléatoires : combien en faut-il
+pour trouver le sommet le plus haut ?</p>
+<p class="bloc-action"><a class="lien-app" href="../../#application">Ouvrir l’expérience →</a></p></aside>
+<section class="bloc bloc-exercice"><div class="bloc-etiquette">Exercice</div>
+<p>Une équipe fictive a amélioré son processus de recrutement pendant deux ans par petites
+retouches et ne progresse plus. Comment savoir si elle est à un optimum local ? Proposez
+deux façons d’explorer sans tout risquer.</p>
+</section>
+<details class="bloc bloc-correction"><summary>Voir la correction</summary>
+<p><em>Indices d’un optimum local</em> : les petits changements n’apportent plus rien, mais d’autres
+organisations obtiennent de meilleurs résultats avec des processus très différents ; ou
+les hypothèses de départ n’ont jamais été remises en cause.</p>
+<p><em>Explorer sans tout risquer</em> : tester une approche radicalement différente sur une petite
+partie des postes (un « second départ ») ; étudier des organisations qui font autrement ;
+repartir de la question de fond (que cherche-t-on à prédire ?) plutôt que du processus
+existant. L’exploration doit être limitée et réversible, car beaucoup d’autres sommets
+seront plus bas.</p>
+</details>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="limites">Limites <a class="header-anchor" href="#limites">§</a></h2>
+<ul>
+<li><strong>Le paysage est inconnu.</strong> La métaphore suppose une carte que personne n’a ; on ne sait jamais si un sommet est global.</li>
+<li><strong>Le paysage bouge</strong> : l’environnement change, et le sommet d’hier peut devenir une vallée.</li>
+<li><strong>Explorer coûte</strong> : la plupart des sauts lointains tombent plus bas ; la métaphore ne dit pas combien explorer.</li>
+</ul>
+<h2 id="concepts-associes">Concepts associés <a class="header-anchor" href="#concepts-associes">§</a></h2>
+<ul>
+<li><a href="../06-modeles-mentaux/premiers-principes.html">Raisonnement par premiers principes</a> — changer de point de départ</li>
+<li><a href="../06-modeles-mentaux/dependance-chemin.html">Dépendance au chemin</a> — le départ décide</li>
+<li><a href="../06-modeles-mentaux/goodhart.html">Loi de Goodhart</a> — optimiser la mauvaise cible</li>
+<li><a href="../06-modeles-mentaux/reversibilite.html">Réversibilité</a> — explorer sans tout risquer</li>
+</ul>
+<p>Sources principales : <cite class="citation">(<a href="#ref-kauffman-1993" title="Kauffman — The Origins of Order: Self-Organization and Selection in Evolution">Kauffman, 1993</a> ; <a href="#ref-levinthal-1997" title="Levinthal — Adaptation on rugged landscapes">Levinthal, 1997</a>)</cite>.</p>
+</section>
+
+</div>
+<section class="termes-lies"><h2 id="termes">Termes employés</h2><p><a class="terme" href="../18-glossaire/index.html#g-goodhart">Loi de Goodhart</a> · <a class="terme" href="../18-glossaire/index.html#g-premiers-principes">Premiers principes</a></p></section>
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-kauffman-1993"><span class="ref-auteurs">Kauffman, Stuart A.</span> (1993). <i>The Origins of Order: Self-Organization and Selection in Evolution</i>. Oxford University Press.</li><li id="ref-levinthal-1997"><span class="ref-auteurs">Levinthal, Daniel A.</span> (1997). Adaptation on rugged landscapes. <i>Management Science</i>, 43(7), 934–950. <a class="externe" rel="noopener" href="https://doi.org/10.1287/mnsc.43.7.934">doi:10.1287/mnsc.43.7.934</a></li></ol></section>
+<nav class="suite"><a class="prec" href="../06-modeles-mentaux/marge-securite.html"><span>Précédent</span>Marge de sécurité</a><a class="suiv" href="../06-modeles-mentaux/paradoxe-simpson.html"><span>Suivant</span>Paradoxe de Simpson</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

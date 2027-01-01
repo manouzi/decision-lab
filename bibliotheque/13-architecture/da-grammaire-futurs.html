@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammaire visuelle des futurs simulés — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-13" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../13-architecture/index.html">13 · Architecture de Decision Lab</a></p>
+  <ol class="rail-pages"><li><a href="../13-architecture/architecture-exploitation-5-minutes.html">Exploitation en 5 minutes : démarrer, arrêter, sauvegarder, restaurer, exporter</a></li><li><a href="../13-architecture/architecture-vue-ensemble.html">Architecture de Decision Lab : vue d’ensemble</a></li><li><a href="../13-architecture/architecture-journal.html">Le journal des décisions et la calibration</a></li><li><a href="../13-architecture/da-recette-migration.html">Passer un module au design system : la recette</a></li><li class="courante" aria-current="page"><a href="../13-architecture/da-grammaire-futurs.html">Grammaire visuelle des futurs simulés</a></li><li><a href="../13-architecture/da-design-system.html">Le design system « Carnet-atlas »</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#six-regles">Six règles</a></li><li class="toc-2"><a href="#composants-et-correspondance-avec-simulation-futurs-py">Composants et correspondance avec simulation/futurs.py</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="apprenant directeur expert">
+<header class="ouverture">
+  <p class="surtitre"><a href="../13-architecture/index.html">Chapitre 13 · Architecture de Decision Lab</a></p>
+  <h1>Grammaire visuelle des futurs simulés</h1>
+  <p class="chapeau">Comment le Future Simulator montre une distribution sans fausse précision : fourchettes, fréquences, seuil, robustesse, et la question « et si c’était faux ? ».</p>
+  <p class="meta-page">Lecture 5 min · Direction artistique <span class="niveaux-dispo"><button type="button" class="puce-niveau puce-directeur" data-choix="directeur">Directeur</button><button type="button" class="puce-niveau puce-apprenant" data-choix="apprenant">Apprenant</button><button type="button" class="puce-niveau puce-expert" data-choix="expert">Expert</button></span></p>
+</header>
+<p class="avis-niveau" hidden>Certaines sections sont masquées par le niveau choisi. <button type="button" data-choix="tous">Tout afficher</button></p>
+<div class="prose">
+<section class="niveau niveau-directeur" data-niveau="directeur"><header class="niveau-entete"><span class="niveau-nom">Directeur</span><span class="niveau-question">À quoi cela sert, pourquoi c’est important, quand l’utiliser.</span></header>
+<p>Le simulateur de futurs est l’écran où la fausse précision guette le plus : un seul nombre,
+affiché en gros, se lit comme une promesse. Cette grammaire donne à l’incertitude <strong>la même
+dignité visuelle que la médiane</strong>, et distingue deux doutes différents : l’erreur de simulation,
+petite et calculable, et le doute sur le modèle, souvent bien plus grand. La vitrine vivante
+est à l’onglet « Futurs » de <code>#/design</code>.</p>
+</section>
+<section class="niveau niveau-apprenant" data-niveau="apprenant"><header class="niveau-entete"><span class="niveau-nom">Apprenant</span><span class="niveau-question">Comment cela fonctionne, l’intuition, un exemple, une expérience.</span></header>
+<h2 id="six-regles">Six règles <a class="header-anchor" href="#six-regles">§</a></h2>
+<ol>
+<li><strong>Jamais une médiane seule.</strong> Le composant <code>Fourchette</code> affiche P10, P50 et P90 au même
+corps, sur une règle où la médiane est placée à sa position réelle : une distribution
+asymétrique se voit au premier coup d’œil.</li>
+<li><strong>Une probabilité s’écrit en fréquence</strong> : « 63 futurs sur 100 », jamais « 63,4 % ».
+Les fréquences naturelles sont mieux comprises que les pourcentages
+<cite class="citation">(<a href="#ref-gigerenzer-hoffrage-1995" title="Gigerenzer et Hoffrage — How to improve Bayesian reasoning without instruction: Frequency formats">Gigerenzer et Hoffrage, 1995</a>)</cite>.</li>
+<li><strong>Deux incertitudes, deux formes.</strong> L’intervalle de tirage (Wilson) ne mesure que l’erreur
+due au nombre de tirages ; il est écrit en petit avec la mention « erreur de simulation
+seulement ». Le doute sur le modèle se montre par la robustesse : que devient la conclusion
+si chaque hypothèse fragile était fausse ?</li>
+<li><strong>L’échec se lit sans couleur</strong> : les futurs en échec sont hachurés et étiquetés « échec »,
+le seuil est un trait plein légendé.</li>
+<li><strong>« Et si c’était faux ? » superpose, n’efface pas</strong> : la variante apparaît en contour
+pointillé par-dessus la distribution de référence, et les chiffres rappellent la référence
+(« contre 178 à 326 h si l’hypothèse tient »).</li>
+<li><strong>Prédire avant de voir</strong> : dans une expérience, la fourchette n’apparaît qu’après la
+<code>Prediction</code> de l’utilisateur.</li>
+</ol>
+</section>
+<section class="niveau niveau-expert" data-niveau="expert"><header class="niveau-entete"><span class="niveau-nom">Expert</span><span class="niveau-question">Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.</span></header>
+<h2 id="composants-et-correspondance-avec-simulation-futurs-py">Composants et correspondance avec <code>simulation/futurs.py</code> <a class="header-anchor" href="#composants-et-correspondance-avec-simulation-futurs-py">§</a></h2>
+<table>
+<thead>
+<tr>
+<th>Résultat de <code>POST /api/futurs/simuler</code></th>
+<th>Affichage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resultat.sortie</code> (quantiles, <code>histogramme</code>)</td>
+<td><code>Fourchette</code> (p10, p50, p90) + <code>histogramme(el, {classes}, {quantiles: false, reperes})</code></td>
+</tr>
+<tr>
+<td><code>resultat.reussite</code> (<code>p</code>, <code>bas</code>, <code>haut</code>, <code>libelle</code>)</td>
+<td>« k futurs sur 100 » + <code>frequences(el, {p, bas, haut})</code> + option <code>seuil</code> de l’histogramme</td>
+</tr>
+<tr>
+<td><code>resultat.sensibilite</code> (<code>mediane_si_bas</code>, <code>mediane_si_haut</code>)</td>
+<td><code>tornade(el, {base, barres: [{nom, bas, haut}]})</code></td>
+</tr>
+<tr>
+<td><code>resultat.robustesse</code> (<code>p_reference</code>, <code>hypotheses[].p_reussite</code>, <code>bascule</code>)</td>
+<td><code>ecarts(el, {reference, seuil: 0.5, lignes: [{nom, valeur, bascule}]})</code></td>
+</tr>
+<tr>
+<td>variable avec <code>alternative</code> (« et si cette hypothèse était fausse ? »)</td>
+<td>bascule qui relance la simulation et passe <code>comparaison: {classes, libelle}</code> à l’histogramme</td>
+</tr>
+<tr>
+<td><code>resultat.temporel</code></td>
+<td><code>bandes(el, {points: [{x, p05, p25, p50, p75, p95}]})</code></td>
+</tr>
+<tr>
+<td><code>resultat.evenement_rare</code></td>
+<td>phrase en fréquence (« environ 1 futur sur 400 »), avec la règle de trois si zéro occurrence</td>
+</tr>
+<tr>
+<td><code>hypotheses</code>, <code>limites</code>, <code>maillon_faible</code>, <code>graine</code>, <code>tirages</code></td>
+<td><code>BlocHypotheses reponse={…}</code> sous les résultats</td>
+</tr>
+</tbody>
+</table>
+<p>Options ajoutées à <code>@ui/graphiques.js</code> :</p>
+<ul>
+<li><code>histogramme(…, { seuil: { x, reussite: &quot;au-dessus&quot; | &quot;en-dessous&quot;, libelle }, comparaison: { valeurs | classes, libelle } })</code> ;</li>
+<li><code>frequences(el, { p, bas, haut }, { libelleReussite, libelleEchec })</code> : grille de cent points,
+pleins (réussite même à la borne basse), pointillés (zone d’incertitude), vides ;</li>
+<li><code>ecarts(el, { reference, seuil, lignes })</code> : haltères, le triangle ▲ et le mot « bascule »
+marquent une hypothèse qui fait franchir le seuil de conclusion.</li>
+</ul>
+<aside class="bloc bloc-attention"><div class="bloc-etiquette">Attention</div>
+<p>Arrondir à l’affichage selon l’ordre de grandeur (<code>formatNombre</code>) : 252 h, et non 252,37 h. Un
+chiffre après la virgule suggère une précision que le modèle n’a pas.</p>
+</aside>
+</section>
+
+</div>
+
+<section class="bibliographie"><h2 id="sources">Sources</h2><ol><li id="ref-gigerenzer-hoffrage-1995"><span class="ref-auteurs">Gigerenzer, Gerd et Hoffrage, Ulrich</span> (1995). How to improve Bayesian reasoning without instruction: Frequency formats. <i>Psychological Review</i>, 102(4), 684–704. <a class="externe" rel="noopener" href="https://doi.org/10.1037/0033-295X.102.4.684">doi:10.1037/0033-295X.102.4.684</a></li></ol></section>
+<nav class="suite"><a class="prec" href="../13-architecture/da-recette-migration.html"><span>Précédent</span>Passer un module au design system : la recette</a><a class="suiv" href="../13-architecture/da-design-system.html"><span>Suivant</span>Le design system « Carnet-atlas »</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>

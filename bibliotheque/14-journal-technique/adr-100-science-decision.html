@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADR 100 — Science de la décision : méthodes, garde-fous et choix de calcul — Bibliothèque Decision Lab</title>
+<link rel="stylesheet" href="../_statique/jetons.css">
+<link rel="stylesheet" href="../_statique/biblio.css">
+<script>document.documentElement.dataset.niveau=(function(){try{var q=new URLSearchParams(location.search).get("niveau");if(q)localStorage.setItem("dl-niveau",q);return localStorage.getItem("dl-niveau")||"tous"}catch(x){return"tous"}})();try{if(localStorage.getItem("dl-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(x){}</script>
+</head>
+<body class="page-lecture ch-14" data-prefixe="../">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <a class="marque" href="../index.html"><span class="marque-sigle">DL</span><span class="marque-nom">Bibliothèque</span></a>
+  <div class="recherche" role="search">
+    <input id="recherche" type="search" placeholder="Rechercher  ( / )" autocomplete="off" aria-label="Rechercher dans la bibliothèque">
+    <div id="resultats" class="resultats" hidden></div>
+  </div>
+  <div class="selecteur-niveau" role="group" aria-label="Niveau de lecture">
+    <span class="selecteur-titre">Lire en</span>
+    <button type="button" data-choix="tous" title="Tous les niveaux">Tous</button><button type="button" data-choix="directeur" title="À quoi cela sert, pourquoi c’est important, quand l’utiliser.">Directeur</button><button type="button" data-choix="apprenant" title="Comment cela fonctionne, l’intuition, un exemple, une expérience.">Apprenant</button><button type="button" data-choix="expert" title="Mécanismes, hypothèses, limites, alternatives, erreurs à éviter.">Expert</button>
+  </div>
+  <a class="vers-app lien-app" href="../../#application">Présentation</a>
+</header>
+<div class="cadre">
+<aside class="rail">
+  <p class="rail-titre"><a href="../14-journal-technique/index.html">14 · Journal des décisions techniques</a></p>
+  <ol class="rail-pages"><li><a href="../14-journal-technique/adr-001-socle-technique.html">ADR 001 — Socle technique : Python pour le calcul, interface sans build</a></li><li class="courante" aria-current="page"><a href="../14-journal-technique/adr-100-science-decision.html">ADR 100 — Science de la décision : méthodes, garde-fous et choix de calcul</a></li><li><a href="../14-journal-technique/adr-200-modele-allocation.html">ADR 200 — Modèle d’allocation du temps : mécanismes explicites, aucune stratégie favorisée</a></li><li><a href="../14-journal-technique/adr-201-nombres-aleatoires-communs.html">ADR 201 — Nombres aléatoires communs et écarts appariés</a></li><li><a href="../14-journal-technique/adr-202-futurs-copule-robustesse.html">ADR 202 — Future Simulator : copule gaussienne, analyseur d’expressions restreint, robustesse par loi de rechange</a></li><li><a href="../14-journal-technique/adr-203-format-experiences.html">ADR 203 — Format commun des expériences du Simulation Playground</a></li><li><a href="../14-journal-technique/adr-300-persistance-sauvegardes.html">ADR 300 — Persistance, sauvegardes, restauration, export</a></li><li><a href="../14-journal-technique/adr-301-protection-locale.html">ADR 301 — Protection du serveur local</a></li><li><a href="../14-journal-technique/adr-302-journal-calibration.html">ADR 302 — Journal des décisions : prévisions explicites, calibration, diagnostic à règles</a></li><li><a href="../14-journal-technique/adr-303-assistance-ia-desactivee.html">ADR 303 — Assistance par IA : interface seulement, désactivée par défaut</a></li><li><a href="../14-journal-technique/adr-304-calculs-bornes.html">ADR 304 — Calculs lourds bornés et mesurés</a></li><li><a href="../14-journal-technique/adr-305-exercices-calibration.html">ADR 305 — Exercices de calibration séparés des décisions réelles</a></li><li><a href="../14-journal-technique/adr-400-direction-artistique.html">ADR 400 — Direction artistique « Carnet-atlas »</a></li><li><a href="../14-journal-technique/adr-401-system-mapper-interface.html">ADR 401 — Interface du System Mapper : symbologie, zoom sémantique, interactions</a></li><li><a href="../14-journal-technique/adr-500-bibliotheque.html">ADR 500 — Une bibliothèque statique, générée, lisible hors ligne</a></li><li><a href="../14-journal-technique/adr-501-modeles-et-critique.html">ADR 501 : fiches de modèles en YAML, source unique de l’atelier et de la bibliothèque</a></li></ol>
+  <nav class="toc" aria-label="Sur cette page"><p class="rail-titre">Sur cette page</p><ol><li class="toc-2"><a href="#contexte">Contexte</a></li><li class="toc-2"><a href="#decisions">Décisions</a></li><li class="toc-2"><a href="#erreurs-corrigees-musee-des-erreurs">Erreurs corrigées (musée des erreurs)</a></li><li class="toc-2"><a href="#consequences-et-limites">Conséquences et limites</a></li></ol></nav>
+</aside>
+<main id="contenu">
+<article class="page" data-niveaux="">
+<header class="ouverture">
+  <p class="surtitre"><a href="../14-journal-technique/index.html">Chapitre 14 · Journal des décisions techniques</a></p>
+  <h1>ADR 100 — Science de la décision : méthodes, garde-fous et choix de calcul</h1>
+  <p class="chapeau">Pourquoi le Decision Studio juxtapose plusieurs méthodes, comment il protège les critères qualitatifs, et quelles erreurs ont été corrigées en route.</p>
+  <p class="meta-page">Lecture 5 min · Décision</p>
+</header>
+
+<div class="prose">
+<h2 id="contexte">Contexte <a class="header-anchor" href="#contexte">§</a></h2>
+<p>Le mandat demande d’outiller la décision sans tout transformer en score, d’afficher les
+hypothèses, de montrer quand le classement change et de répondre à la question « qu’est-ce qui
+devrait être différent pour que je choisisse une autre option ? ».</p>
+<h2 id="decisions">Décisions <a class="header-anchor" href="#decisions">§</a></h2>
+<ol>
+<li><strong>Plusieurs méthodes côte à côte, aucune « officielle ».</strong> Somme pondérée, tirages de poids,
+Pareto, surclassement simplifié, lexicographique, seuils de satisfaction. Le désaccord entre
+méthodes est présenté comme une information.</li>
+<li><strong>Contrainte ≠ poids.</strong> Les contraintes éliminent avant tout calcul ; l’option éliminée reste
+affichée avec son score et la raison de son élimination.</li>
+<li><strong>Qualitatif protégé.</strong> Un critère qualitatif n’entre dans aucun calcul. Un critère ordinal
+n’entre dans la somme pondérée qu’avec <code>conversion_numerique: true</code>, décidé par l’utilisateur.</li>
+<li><strong>Neutralité de l’interface.</strong> Options toujours dans l’ordre de saisie ; séries de couleurs
+d’égale intensité ; aucune mise en avant de l’option en tête ; prédiction demandée avant
+l’affichage des résultats.</li>
+<li><strong>Recalcul complet pour « et si ? ».</strong> La valeur d’évaluation nécessaire pour passer en tête
+est cherchée par dichotomie avec recalcul, dans le <code>domaine</code> déclaré du critère.</li>
+<li><strong>Données auxiliaires dans le document de décision</strong> (<code>incertitude</code>, <code>arbre</code>, <code>cout_benefice</code>,
+<code>ahp</code>) : une décision reste un seul document versionné (consigné dans CONTRATS §5).</li>
+<li><strong>Strategy Lab sur NetworkX</strong> : graphe orienté acyclique des étapes, chemin critique, et
+réutilisation du module d’incertitude pour la robustesse et la valeur d’option.</li>
+</ol>
+<h2 id="erreurs-corrigees-musee-des-erreurs">Erreurs corrigées (musée des erreurs) <a class="header-anchor" href="#erreurs-corrigees-musee-des-erreurs">§</a></h2>
+<ul>
+<li><em>Bornes de normalisation supposées fixes.</em> La première version calculait la valeur nécessaire
+en gardant les bornes ; un test par recalcul a montré que si l’option modifiée était la pire
+sur ce critère, la borne bougeait et la valeur proposée ne suffisait pas. Corrigé par dichotomie
+avec recalcul.</li>
+<li><em>Valeurs impossibles proposées.</em> La vue « et si ? » proposait une probabilité de 2,7 et une
+énergie de 131 sur 100. Ajout du <code>domaine</code> par critère ; au-delà, « aucune valeur possible ne
+suffit ».</li>
+<li><em>Charge tronquée.</em> Les heures des étapes finissant après l’échéance disparaissaient du graphe
+de charge. Le tableau s’étend désormais jusqu’à la fin au plus tôt.</li>
+<li><em>Texte interprété comme balise.</em> Avec htm, le caractère « &lt; » écrit en texte dans un gabarit
+est lu comme une balise : l’écrire comme expression (<code>${&quot;&lt;&quot;}</code>).</li>
+</ul>
+<h2 id="consequences-et-limites">Conséquences et limites <a class="header-anchor" href="#consequences-et-limites">§</a></h2>
+<p>Les calculs supposent la neutralité face au risque et des évaluations indépendantes ; le
+surclassement est une version simplifiée d’ELECTRE (ni seuils d’indifférence ni de préférence
+par critère). Les tirages de poids dépendent de la loi choisie, affichée avec la graine.</p>
+
+</div>
+
+
+<nav class="suite"><a class="prec" href="../14-journal-technique/adr-001-socle-technique.html"><span>Précédent</span>ADR 001 — Socle technique : Python pour le calcul, interface sans build</a><a class="suiv" href="../14-journal-technique/adr-200-modele-allocation.html"><span>Suivant</span>ADR 200 — Modèle d’allocation du temps : mécanismes explicites, aucune stratégie favorisée</a></nav>
+</article>
+</main>
+</div>
+<footer class="pied">
+  <p>Bibliothèque de Decision Lab — version publique, sans l’application.
+  <a href="../references.html">Toutes les sources</a> · <a href="../18-glossaire/index.html">Glossaire</a> · <a href="../16-experiences/index.html">Expériences</a></p>
+  <p class="pied-legende"><span class="pastille pastille-fait" title="Vérifié, appuyé sur une source fiable.">Fait établi</span> <span class="pastille pastille-theorie" title="Cadre explicatif reconnu, qui peut être discuté ou dépassé.">Théorie</span> <span class="pastille pastille-hypothese" title="Supposé, plausible, à tester.">Hypothèse</span> <span class="pastille pastille-interpretation" title="Lecture de l’auteur : un point de vue, pas un résultat.">Interprétation</span></p>
+</footer>
+<script src="../_statique/biblio.js"></script>
+</body>
+</html>
